@@ -1,0 +1,416 @@
+@page "/admin/dashboard"
+@layout KuaforSistemi.Web.Areas.Admin.Shared._AdminLayout
+@* Dashboard *@
+
+<div class="page-header">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Kuaför işletme yönetim sistemi genel bakış</p>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Dashboard</li>
+        </ol>
+    </nav>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Toplam Müşteri
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">2,456</div>
+                        <div class="text-xs text-success">
+                            <i class="fas fa-arrow-up"></i> %12.5 artış
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Aylık Gelir
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">₺485,750</div>
+                        <div class="text-xs text-success">
+                            <i class="fas fa-arrow-up"></i> %8.2 artış
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-lira-sign fa-2x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                            Bugünkü Randevular
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">45</div>
+                        <div class="text-xs text-info">
+                            <i class="fas fa-calendar"></i> 12 tamamlandı
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-calendar-alt fa-2x text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Bekleyen Siparişler
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+                        <div class="text-xs text-warning">
+                            <i class="fas fa-exclamation-triangle"></i> Acil: 3
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-shopping-cart fa-2x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row mb-4">
+    <!-- Sales Chart -->
+    <div class="col-xl-8 col-lg-7">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Aylık Satış Grafiği</h6>
+                <div class="dropdown no-arrow">
+                    <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right shadow">
+                        <a class="dropdown-item" href="#">Raporu İndir</a>
+                        <a class="dropdown-item" href="#">Detaylı Görünüm</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="chart-area">
+                    <canvas id="salesChart" width="100%" height="40"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie Chart -->
+    <div class="col-xl-4 col-lg-5">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Hizmet Dağılımı</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-pie pt-4 pb-2">
+                    <canvas id="serviceChart"></canvas>
+                </div>
+                <div class="mt-4 text-center small">
+                    <span class="mr-2">
+                        <i class="fas fa-circle text-primary"></i> Saç Kesimi
+                    </span>
+                    <span class="mr-2">
+                        <i class="fas fa-circle text-success"></i> Saç Boyama
+                    </span>
+                    <span class="mr-2">
+                        <i class="fas fa-circle text-info"></i> Sakal Tıraşı
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tables Row -->
+<div class="row">
+    <!-- Recent Orders -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Son Siparişler</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Sipariş No</th>
+                                <th>Müşteri</th>
+                                <th>Tutar</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>SIP-2024-001</td>
+                                <td>Ahmet Yılmaz</td>
+                                <td>₺429.90</td>
+                                <td><span class="badge bg-success">Teslim Edildi</span></td>
+                            </tr>
+                            <tr>
+                                <td>SIP-2024-002</td>
+                                <td>Fatma Kaya</td>
+                                <td>₺349.90</td>
+                                <td><span class="badge bg-warning">Kargoda</span></td>
+                            </tr>
+                            <tr>
+                                <td>SIP-2024-003</td>
+                                <td>Mehmet Demir</td>
+                                <td>₺285.50</td>
+                                <td><span class="badge bg-info">Hazırlanıyor</span></td>
+                            </tr>
+                            <tr>
+                                <td>SIP-2024-004</td>
+                                <td>Ayşe Öz</td>
+                                <td>₺195.75</td>
+                                <td><span class="badge bg-primary">Onaylandı</span></td>
+                            </tr>
+                            <tr>
+                                <td>SIP-2024-005</td>
+                                <td>Ali Veli</td>
+                                <td>₺520.00</td>
+                                <td><span class="badge bg-secondary">Beklemede</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center">
+                    <a class="btn btn-primary btn-sm" href="/Admin/Siparisler">Tümünü Gör</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Appointments -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Bugünkü Randevular</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Saat</th>
+                                <th>Müşteri</th>
+                                <th>Hizmet</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>09:00</td>
+                                <td>Zeynep Ak</td>
+                                <td>Saç Kesimi</td>
+                                <td><span class="badge bg-success">Tamamlandı</span></td>
+                            </tr>
+                            <tr>
+                                <td>10:30</td>
+                                <td>Murat Yıldız</td>
+                                <td>Sakal Tıraşı</td>
+                                <td><span class="badge bg-success">Tamamlandı</span></td>
+                            </tr>
+                            <tr>
+                                <td>11:00</td>
+                                <td>Elif Şen</td>
+                                <td>Saç Boyama</td>
+                                <td><span class="badge bg-warning">Devam Ediyor</span></td>
+                            </tr>
+                            <tr>
+                                <td>14:00</td>
+                                <td>Can Özkan</td>
+                                <td>Saç Kesimi</td>
+                                <td><span class="badge bg-info">Bekliyor</span></td>
+                            </tr>
+                            <tr>
+                                <td>15:30</td>
+                                <td>Selin Aydın</td>
+                                <td>Saç Bakımı</td>
+                                <td><span class="badge bg-secondary">Planlandı</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center">
+                    <a class="btn btn-primary btn-sm" href="/Admin/Randevular">Tümünü Gör</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Hızlı İşlemler</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-2 col-sm-4 mb-3">
+                        <a href="/Admin/Randevular/Yeni" class="btn btn-outline-primary btn-lg w-100">
+                            <i class="fas fa-plus-circle fa-2x mb-2"></i><br>
+                            Yeni Randevu
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-sm-4 mb-3">
+                        <a href="/Admin/Musteriler/Yeni" class="btn btn-outline-success btn-lg w-100">
+                            <i class="fas fa-user-plus fa-2x mb-2"></i><br>
+                            Müşteri Ekle
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-sm-4 mb-3">
+                        <a href="/Admin/Urunler/Yeni" class="btn btn-outline-info btn-lg w-100">
+                            <i class="fas fa-box-open fa-2x mb-2"></i><br>
+                            Ürün Ekle
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-sm-4 mb-3">
+                        <a href="/Admin/Stok" class="btn btn-outline-warning btn-lg w-100">
+                            <i class="fas fa-warehouse fa-2x mb-2"></i><br>
+                            Stok Kontrol
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-sm-4 mb-3">
+                        <a href="/Admin/Raporlar" class="btn btn-outline-secondary btn-lg w-100">
+                            <i class="fas fa-chart-line fa-2x mb-2"></i><br>
+                            Raporlar
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-sm-4 mb-3">
+                        <a href="/Admin/Ayarlar" class="btn btn-outline-dark btn-lg w-100">
+                            <i class="fas fa-cogs fa-2x mb-2"></i><br>
+                            Ayarlar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+        // Sales Chart
+        const salesCtx = document.getElementById('salesChart').getContext('2d');
+        const salesChart = new Chart(salesCtx, {
+            type: 'line',
+            data: {
+                labels: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+                datasets: [{
+                    label: 'Satış (₺)',
+                    data: [12000, 19000, 15000, 25000, 22000, 30000, 28000, 35000, 32000, 40000, 38000, 45000],
+                    borderColor: '#6f42c1',
+                    backgroundColor: 'rgba(111, 66, 193, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '₺' + value.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Service Distribution Chart
+        const serviceCtx = document.getElementById('serviceChart').getContext('2d');
+        const serviceChart = new Chart(serviceCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Saç Kesimi', 'Saç Boyama', 'Sakal Tıraşı', 'Saç Bakımı', 'Diğer'],
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: ['#6f42c1', '#198754', '#0dcaf0', '#ffc107', '#6c757d'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Auto refresh data every 30 seconds
+        setInterval(function() {
+            // Here you would typically fetch new data from your API
+            console.log('Refreshing dashboard data...');
+        }, 30000);
+    </script>
+
+    <style>
+        .border-left-primary {
+            border-left: 0.25rem solid #6f42c1 !important;
+        }
+        .border-left-success {
+            border-left: 0.25rem solid #198754 !important;
+        }
+        .border-left-info {
+            border-left: 0.25rem solid #0dcaf0 !important;
+        }
+        .border-left-warning {
+            border-left: 0.25rem solid #ffc107 !important;
+        }
+        .text-xs {
+            font-size: 0.7rem;
+        }
+        .chart-area {
+            position: relative;
+            height: 320px;
+        }
+        .chart-pie {
+            position: relative;
+            height: 245px;
+        }
+    </style>

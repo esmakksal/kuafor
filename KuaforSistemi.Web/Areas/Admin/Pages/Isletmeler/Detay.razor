@@ -1,0 +1,574 @@
+@page "/admin/isletmeler/detay/{id:int}"
+@layout KuaforSistemi.Web.Areas.Admin.Shared._AdminLayout
+@* İşletme Detayı *@
+
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="page-title">İşletme Detayı</h1>
+            <p class="page-subtitle">İşletme bilgileri ve istatistikleri</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/Admin">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="/Admin/Isletmeler">İşletmeler</a></li>
+                    <li class="breadcrumb-item active">Detay</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <a href="/Admin/Isletmeler/Duzenle/@Id" class="btn btn-warning me-2">
+                <i class="fas fa-edit me-2"></i>Düzenle
+            </a>
+            <a href="/Admin/Isletmeler" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Geri Dön
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Business Info Card -->
+<div class="row mb-4">
+    <div class="col-xl-4 col-lg-5">
+        <div class="card shadow mb-4">
+            <div class="card-body text-center">
+                <img class="img-profile rounded-circle mb-4" 
+                     src="/images/businesses/salon1.jpg" 
+                     style="width: 120px; height: 120px; object-fit: cover;"
+                     onerror="this.src='/images/default-business.jpg'">
+                <h4 class="font-weight-bold">Güzellik Merkezi</h4>
+                <p class="text-muted mb-3">Premium Salon</p>
+                
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="border-right">
+                            <h5 class="font-weight-bold text-primary">4.8</h5>
+                            <small class="text-muted">Puan</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border-right">
+                            <h5 class="font-weight-bold text-success">156</h5>
+                            <small class="text-muted">Müşteri</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <h5 class="font-weight-bold text-info">89</h5>
+                        <small class="text-muted">Randevu</small>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="text-start">
+                    <div class="mb-2">
+                        <span class="badge bg-success">Aktif</span>
+                        <span class="badge bg-info ms-2">Online Randevu</span>
+                    </div>
+                    
+                    <div class="mb-2">
+                        <i class="fas fa-user text-muted me-2"></i>
+                        <strong>Sahip:</strong> Ahmet Yılmaz
+                    </div>
+                    
+                    <div class="mb-2">
+                        <i class="fas fa-phone text-muted me-2"></i>
+                        <strong>Telefon:</strong> 0532 123 45 67
+                    </div>
+                    
+                    <div class="mb-2">
+                        <i class="fas fa-envelope text-muted me-2"></i>
+                        <strong>E-posta:</strong> info@guzellikmerkezi.com
+                    </div>
+                    
+                    <div class="mb-2">
+                        <i class="fas fa-map-marker-alt text-muted me-2"></i>
+                        <strong>Şehir:</strong> İstanbul / Kadıköy
+                    </div>
+                    
+                    <div class="mb-2">
+                        <i class="fas fa-calendar text-muted me-2"></i>
+                        <strong>Kayıt:</strong> 15.01.2024
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-8 col-lg-7">
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Aylık Gelir
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">₺48,750</div>
+                                <div class="text-xs text-success">
+                                    <i class="fas fa-arrow-up"></i> %15.2 artış
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-lira-sign fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    Toplam Randevu
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">1,245</div>
+                                <div class="text-xs text-success">
+                                    <i class="fas fa-arrow-up"></i> %8.5 artış
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-calendar-alt fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                    Müşteri Memnuniyeti
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">%94.5</div>
+                                <div class="text-xs text-success">
+                                    <i class="fas fa-arrow-up"></i> %2.1 artış
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-smile fa-2x text-info"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                    Ortalama Hizmet Süresi
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">75 dk</div>
+                                <div class="text-xs text-danger">
+                                    <i class="fas fa-arrow-down"></i> %3.2 azalış
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-clock fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Business Details -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">İşletme Bilgileri</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>İşletme Adı:</strong></td>
+                                <td>Güzellik Merkezi</td>
+                            </tr>
+                            <tr>
+                                <td><strong>İşletme Tipi:</strong></td>
+                                <td>Premium Salon</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vergi No:</strong></td>
+                                <td>1234567890</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Çalışan Sayısı:</strong></td>
+                                <td>8 Kişi</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hizmet Sayısı:</strong></td>
+                                <td>15 Hizmet</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>Çalışma Saatleri:</strong></td>
+                                <td>09:00 - 19:00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tatil Günleri:</strong></td>
+                                <td>Pazar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ödeme Yöntemleri:</strong></td>
+                                <td>Nakit, Kart, Online</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Diller:</strong></td>
+                                <td>Türkçe, İngilizce</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Özellikler:</strong></td>
+                                <td>WiFi, Klima, Otopark</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <h6 class="font-weight-bold">Adres Bilgileri</h6>
+                        <p class="text-muted mb-2">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            Atatürk Mah. Cumhuriyet Cad. No:123 Kat:2 Daire:5, Kadıköy/İstanbul 34710
+                        </p>
+                        
+                        <h6 class="font-weight-bold mt-3">Açıklama</h6>
+                        <p class="text-muted">
+                            Modern ekipmanlar ve deneyimli personel ile hizmet veren premium güzellik merkezi. 
+                            Saç bakımı, cilt bakımı ve estetik hizmetler konusunda uzman kadromuzla 
+                            müşterilerimize en kaliteli hizmeti sunmaktayız.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabs Section -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <ul class="nav nav-tabs card-header-tabs" id="businessTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="services-tab" data-bs-toggle="tab" data-bs-target="#services" type="button" role="tab">
+                    <i class="fas fa-concierge-bell me-2"></i>Hizmetler
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="staff-tab" data-bs-toggle="tab" data-bs-target="#staff" type="button" role="tab">
+                    <i class="fas fa-users me-2"></i>Personel
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="appointments-tab" data-bs-toggle="tab" data-bs-target="#appointments" type="button" role="tab">
+                    <i class="fas fa-calendar me-2"></i>Randevular
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">
+                    <i class="fas fa-star me-2"></i>Değerlendirmeler
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="gallery-tab" data-bs-toggle="tab" data-bs-target="#gallery" type="button" role="tab">
+                    <i class="fas fa-images me-2"></i>Galeri
+                </button>
+            </li>
+        </ul>
+    </div>
+    <div class="card-body">
+        <div class="tab-content" id="businessTabsContent">
+            <!-- Services Tab -->
+            <div class="tab-pane fade show active" id="services" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="font-weight-bold">Sunulan Hizmetler</h6>
+                    <button class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus me-1"></i>Hizmet Ekle
+                    </button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Hizmet Adı</th>
+                                <th>Kategori</th>
+                                <th>Süre</th>
+                                <th>Fiyat</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Saç Kesimi</td>
+                                <td>Saç Bakımı</td>
+                                <td>60 dk</td>
+                                <td>₺150</td>
+                                <td><span class="badge bg-success">Aktif</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning me-1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Saç Boyama</td>
+                                <td>Saç Bakımı</td>
+                                <td>120 dk</td>
+                                <td>₺300</td>
+                                <td><span class="badge bg-success">Aktif</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning me-1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Staff Tab -->
+            <div class="tab-pane fade" id="staff" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="font-weight-bold">Çalışan Personel</h6>
+                    <button class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus me-1"></i>Personel Ekle
+                    </button>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <img class="rounded-circle mb-3" src="/images/staff/staff1.jpg" 
+                                     style="width: 80px; height: 80px; object-fit: cover;"
+                                     onerror="this.src='/images/default-avatar.jpg'">
+                                <h6 class="font-weight-bold">Ayşe Yılmaz</h6>
+                                <p class="text-muted small">Kuaför</p>
+                                <div class="d-flex justify-content-center">
+                                    <span class="badge bg-success me-2">Aktif</span>
+                                    <span class="badge bg-info">5 Yıl Deneyim</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <img class="rounded-circle mb-3" src="/images/staff/staff2.jpg" 
+                                     style="width: 80px; height: 80px; object-fit: cover;"
+                                     onerror="this.src='/images/default-avatar.jpg'">
+                                <h6 class="font-weight-bold">Mehmet Kaya</h6>
+                                <p class="text-muted small">Berber</p>
+                                <div class="d-flex justify-content-center">
+                                    <span class="badge bg-success me-2">Aktif</span>
+                                    <span class="badge bg-info">8 Yıl Deneyim</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Appointments Tab -->
+            <div class="tab-pane fade" id="appointments" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="font-weight-bold">Son Randevular</h6>
+                    <button class="btn btn-sm btn-primary">
+                        <i class="fas fa-calendar-plus me-1"></i>Randevu Ekle
+                    </button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Tarih/Saat</th>
+                                <th>Müşteri</th>
+                                <th>Hizmet</th>
+                                <th>Personel</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>25.02.2024 14:00</td>
+                                <td>Zeynep Ak</td>
+                                <td>Saç Kesimi</td>
+                                <td>Ayşe Yılmaz</td>
+                                <td><span class="badge bg-success">Tamamlandı</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-info">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>26.02.2024 10:30</td>
+                                <td>Ali Demir</td>
+                                <td>Sakal Tıraşı</td>
+                                <td>Mehmet Kaya</td>
+                                <td><span class="badge bg-warning">Bekliyor</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-info">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Reviews Tab -->
+            <div class="tab-pane fade" id="reviews" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="font-weight-bold">Müşteri Değerlendirmeleri</h6>
+                    <div class="d-flex align-items-center">
+                        <span class="me-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <strong>4.8</strong> (156 değerlendirme)
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <img class="rounded-circle me-3" src="/images/customers/customer1.jpg" 
+                                     style="width: 40px; height: 40px; object-fit: cover;"
+                                     onerror="this.src='/images/default-avatar.jpg'">
+                                <div>
+                                    <h6 class="mb-0">Elif Şen</h6>
+                                    <small class="text-muted">2 gün önce</small>
+                                </div>
+                                <div class="ms-auto">
+                                    <div class="text-warning">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mb-0">Harika bir hizmet aldım. Personel çok ilgili ve profesyonel. Kesinlikle tavsiye ederim!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <img class="rounded-circle me-3" src="/images/customers/customer2.jpg" 
+                                     style="width: 40px; height: 40px; object-fit: cover;"
+                                     onerror="this.src='/images/default-avatar.jpg'">
+                                <div>
+                                    <h6 class="mb-0">Can Özkan</h6>
+                                    <small class="text-muted">1 hafta önce</small>
+                                </div>
+                                <div class="ms-auto">
+                                    <div class="text-warning">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mb-0">Güzel bir salon, temiz ve hijyenik. Fiyatlar da uygun. Tekrar geleceğim.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gallery Tab -->
+            <div class="tab-pane fade" id="gallery" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="font-weight-bold">İşletme Galerisi</h6>
+                    <button class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus me-1"></i>Fotoğraf Ekle
+                    </button>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <img src="/images/gallery/salon1.jpg" class="card-img-top" style="height: 200px; object-fit: cover;">
+                            <div class="card-body p-2">
+                                <small class="text-muted">Salon İç Mekan</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <img src="/images/gallery/salon2.jpg" class="card-img-top" style="height: 200px; object-fit: cover;">
+                            <div class="card-body p-2">
+                                <small class="text-muted">Çalışma Alanı</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <img src="/images/gallery/salon3.jpg" class="card-img-top" style="height: 200px; object-fit: cover;">
+                            <div class="card-body p-2">
+                                <small class="text-muted">Bekleme Salonu</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int Id { get; set; }
+}
+
+    <script>
+        // Initialize tabs
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching functionality is handled by Bootstrap
+            
+            // Load business data
+            loadBusinessData(@Id);
+        });
+        
+        function loadBusinessData(id) {
+            // Here you would typically load business data from API
+            console.log('Loading business data for ID:', id);
+        }
+    </script>

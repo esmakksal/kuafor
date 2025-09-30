@@ -1,0 +1,291 @@
+@page "/main/dashboard"
+
+<PageTitle>Dashboard - Kuaför Sistemi</PageTitle>
+
+<div class="col-lg-12">
+    <div class="gap2 no-top">
+        <div class="central-meta no-margin">
+            <div class="row">
+                <!-- Sol Sidebar -->
+                <div class="col-lg-3">
+                    <aside class="sidebar static left">
+                        <!-- Hızlı İstatistikler -->
+                        <div class="widget">
+                            <h4 class="widget-title">Bugünkü Özet</h4>
+                            <div class="pit-reg-complete">
+                                <div class="reg-comp-meta">
+                                    <ul>
+                                        <li><i class="fa fa-calendar bg-blue"></i> <span>Bugünkü Randevular</span> 
+                                            <a href="/randevular" title="" class="underline">12</a>
+                                        </li>
+                                        <li><i class="fa fa-users bg-green"></i> <span>Yeni Müşteriler</span> 
+                                            <a href="/musteriler" title="" class="underline">3</a>
+                                        </li>
+                                        <li><i class="fa fa-shopping-bag bg-purple"></i> <span>Günlük Satış</span> 
+                                            <a href="/siparisler" title="" class="underline">₺2,450</a>
+                                        </li>
+                                        <li><i class="fa fa-chart-line bg-red"></i> <span>Aylık Gelir</span>
+                                            <a href="/raporlar" title="" class="underline">₺45,200</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hızlı İşlemler -->
+                        <div class="widget">
+                            <h4 class="widget-title">Hızlı İşlemler</h4>
+                            <ul class="naves">
+                                <li>
+                                    <i class="ti-plus"></i>
+                                    <a href="/randevular/ekle" title="">Yeni Randevu</a>
+                                </li>
+                                <li>
+                                    <i class="ti-user"></i>
+                                    <a href="/musteriler/ekle" title="">Yeni Müşteri</a>
+                                </li>
+                                <li>
+                                    <i class="ti-shopping-cart"></i>
+                                    <a href="/urunler/ekle" title="">Yeni Ürün</a>
+                                </li>
+                                <li>
+                                    <i class="ti-cut"></i>
+                                    <a href="/hizmetler/ekle" title="">Yeni Hizmet</a>
+                                </li>
+                                <li>
+                                    <i class="ti-bar-chart"></i>
+                                    <a href="/raporlar" title="">Raporları Görüntüle</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Stok Uyarıları -->
+                        <div class="widget">
+                            <h4 class="widget-title">Stok Uyarıları <span class="bg-red">3</span></h4>
+                            <ul class="recent-photos">
+                                <li style="background: #ff6b6b; color: white; padding: 10px; margin: 5px 0; border-radius: 5px;">
+                                    <strong>Şampuan Premium</strong><br>
+                                    <small>Kalan: 2 adet - Minimum: 10</small>
+                                </li>
+                                <li style="background: #ffa726; color: white; padding: 10px; margin: 5px 0; border-radius: 5px;">
+                                    <strong>Saç Kremi</strong><br>
+                                    <small>Kalan: 5 adet - Minimum: 15</small>
+                                </li>
+                                <li style="background: #ff6b6b; color: white; padding: 10px; margin: 5px 0; border-radius: 5px;">
+                                    <strong>Fön Makinesi</strong><br>
+                                    <small>Kalan: 1 adet - Minimum: 3</small>
+                                </li>
+                            </ul>
+                            <a href="/stok" class="main-btn" style="width: 100%; text-align: center; margin-top: 10px;">Stok Yönetimi</a>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- Ana İçerik -->
+                <div class="col-lg-6">
+                    <!-- Hoş Geldin Mesajı -->
+                    <div class="central-meta item">
+                        <div class="classic-post" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px;">
+                            <div class="classic-pst-meta" style="padding: 30px;">
+                                <h2 style="color: white; margin-bottom: 15px;">
+                                    <i class="fa fa-sun-o"></i> Günaydın! Hoş Geldiniz
+                                </h2>
+                                <p style="font-size: 16px; opacity: 0.9;">
+                                    Bugün <strong>12 randevunuz</strong> var ve <strong>3 yeni müşteri</strong> kaydı bulunuyor.
+                                    İşletmeniz harika gidiyor! 🎉
+                                </p>
+                                <div style="margin-top: 20px;">
+                                    <a href="/randevular" class="main-btn" style="background: rgba(255,255,255,0.2); border: 2px solid white; color: white; margin-right: 10px;">
+                                        Randevuları Görüntüle
+                                    </a>
+                                    <a href="/musteriler" class="main-btn" style="background: rgba(255,255,255,0.2); border: 2px solid white; color: white;">
+                                        Müşterileri Görüntüle
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bugünkü Randevular -->
+                    <div class="central-meta">
+                        <span class="create-post">Bugünkü Randevular <a href="/randevular" title="">Tümünü Gör</a></span>
+                        <div class="load-more">
+                            <!-- Randevu 1 -->
+                            <div class="central-meta item">
+                                <div class="classic-post">
+                                    <div class="classic-pst-meta">
+                                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                                            <div style="display: flex; align-items: center;">
+                                                <img src="images/resources/friend-avatar.jpg" alt="" style="width: 50px; height: 50px; border-radius: 50%; margin-right: 15px;">
+                                                <div>
+                                                    <h5 style="margin: 0; color: #333;">Ayşe Yılmaz</h5>
+                                                    <p style="margin: 0; color: #666; font-size: 14px;">Saç Kesimi + Fön</p>
+                                                </div>
+                                            </div>
+                                            <div style="text-align: right;">
+                                                <span style="background: #4CAF50; color: white; padding: 5px 10px; border-radius: 15px; font-size: 12px;">
+                                                    09:00
+                                                </span>
+                                                <p style="margin: 5px 0 0 0; font-size: 12px; color: #666;">₺150</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Randevu 2 -->
+                            <div class="central-meta item">
+                                <div class="classic-post">
+                                    <div class="classic-pst-meta">
+                                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                                            <div style="display: flex; align-items: center;">
+                                                <img src="images/resources/friend-avatar2.jpg" alt="" style="width: 50px; height: 50px; border-radius: 50%; margin-right: 15px;">
+                                                <div>
+                                                    <h5 style="margin: 0; color: #333;">Mehmet Kaya</h5>
+                                                    <p style="margin: 0; color: #666; font-size: 14px;">Sakal Tıraşı</p>
+                                                </div>
+                                            </div>
+                                            <div style="text-align: right;">
+                                                <span style="background: #FF9800; color: white; padding: 5px 10px; border-radius: 15px; font-size: 12px;">
+                                                    10:30
+                                                </span>
+                                                <p style="margin: 5px 0 0 0; font-size: 12px; color: #666;">₺75</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Randevu 3 -->
+                            <div class="central-meta item">
+                                <div class="classic-post">
+                                    <div class="classic-pst-meta">
+                                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                                            <div style="display: flex; align-items: center;">
+                                                <img src="images/resources/friend-avatar3.jpg" alt="" style="width: 50px; height: 50px; border-radius: 50%; margin-right: 15px;">
+                                                <div>
+                                                    <h5 style="margin: 0; color: #333;">Fatma Özkan</h5>
+                                                    <p style="margin: 0; color: #666; font-size: 14px;">Boya + Kesim</p>
+                                                </div>
+                                            </div>
+                                            <div style="text-align: right;">
+                                                <span style="background: #2196F3; color: white; padding: 5px 10px; border-radius: 15px; font-size: 12px;">
+                                                    14:00
+                                                </span>
+                                                <p style="margin: 5px 0 0 0; font-size: 12px; color: #666;">₺300</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Sidebar -->
+                <div class="col-lg-3">
+                    <aside class="sidebar static right">
+                        <!-- Aylık Performans -->
+                        <div class="widget">
+                            <h4 class="widget-title">Aylık Performans</h4>
+                            <div class="pit-reg-complete">
+                                <div class="progresdiv" data-percent="78">
+                                    <svg class="progres" width="90" height="90" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                                        <circle r="50" cx="50" cy="50" fill="transparent" stroke-dasharray="502.4" stroke-dashoffset="0"></circle>
+                                        <circle class="bar" r="50" cx="50" cy="50" fill="transparent" stroke-dasharray="502.4" stroke-dashoffset="0"></circle>
+                                    </svg>
+                                </div>
+                                <div class="reg-comp-meta">
+                                    <p>Bu ay hedeflerinizin %78'ini tamamladınız</p>
+                                    <ul>
+                                        <li><i class="fa fa-calendar bg-green"></i> <span>Randevu Hedefi</span> 
+                                            <a href="#" title="" class="underline">245/300</a>
+                                        </li>
+                                        <li><i class="fa fa-money bg-blue"></i> <span>Gelir Hedefi</span> 
+                                            <a href="#" title="" class="underline">₺45K/₺60K</a>
+                                        </li>
+                                        <li><i class="fa fa-users bg-purple"></i> <span>Yeni Müşteri</span> 
+                                            <a href="#" title="" class="underline">28/40</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Popüler Hizmetler -->
+                        <div class="widget">
+                            <h4 class="widget-title">Popüler Hizmetler</h4>
+                            <ul class="recent-photos">
+                                <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee;">
+                                    <div>
+                                        <strong>Saç Kesimi</strong><br>
+                                        <small style="color: #666;">Bu ay 45 kez</small>
+                                    </div>
+                                    <span style="background: #4CAF50; color: white; padding: 3px 8px; border-radius: 10px; font-size: 12px;">₺100</span>
+                                </li>
+                                <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee;">
+                                    <div>
+                                        <strong>Saç Boyama</strong><br>
+                                        <small style="color: #666;">Bu ay 32 kez</small>
+                                    </div>
+                                    <span style="background: #FF9800; color: white; padding: 3px 8px; border-radius: 10px; font-size: 12px;">₺250</span>
+                                </li>
+                                <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee;">
+                                    <div>
+                                        <strong>Fön</strong><br>
+                                        <small style="color: #666;">Bu ay 28 kez</small>
+                                    </div>
+                                    <span style="background: #2196F3; color: white; padding: 3px 8px; border-radius: 10px; font-size: 12px;">₺75</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Son Satışlar -->
+                        <div class="widget">
+                            <h4 class="widget-title">Son Satışlar</h4>
+                            <ul class="recent-photos">
+                                <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #eee;">
+                                    <div>
+                                        <strong>Şampuan Premium</strong><br>
+                                        <small style="color: #666;">2 saat önce</small>
+                                    </div>
+                                    <span style="color: #4CAF50; font-weight: bold;">₺85</span>
+                                </li>
+                                <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #eee;">
+                                    <div>
+                                        <strong>Saç Kremi</strong><br>
+                                        <small style="color: #666;">4 saat önce</small>
+                                    </div>
+                                    <span style="color: #4CAF50; font-weight: bold;">₺65</span>
+                                </li>
+                                <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px;">
+                                    <div>
+                                        <strong>Saç Maskesi</strong><br>
+                                        <small style="color: #666;">6 saat önce</small>
+                                    </div>
+                                    <span style="color: #4CAF50; font-weight: bold;">₺120</span>
+                                </li>
+                            </ul>
+                            <a href="/siparisler" class="main-btn" style="width: 100%; text-align: center; margin-top: 10px;">Tüm Satışlar</a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        // Dashboard verilerini yükle
+        await LoadDashboardData();
+    }
+
+    private async Task LoadDashboardData()
+    {
+        // API'den dashboard verilerini çek
+        // Bu kısım API entegrasyonu tamamlandığında doldurulacak
+        await Task.Delay(100); // Geçici
+    }
+}

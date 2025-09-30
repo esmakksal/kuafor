@@ -1,0 +1,6 @@
+@KuaforSistemi.API_HostAddress = http://localhost:5193
+
+GET {{KuaforSistemi.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

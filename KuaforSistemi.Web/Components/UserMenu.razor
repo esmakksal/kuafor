@@ -1,0 +1,112 @@
+@using KuaforSistemi.Web.Services
+@using KuaforSistemi.Core.DTOs
+@inject IAuthStateService AuthStateService
+@inject NavigationManager Navigation
+
+@if (isLoading)
+{
+    <li class="nav-item">
+        <span class="nav-link">
+            <i class="fa fa-spinner fa-spin"></i>
+        </span>
+    </li>
+}
+else if (isAuthenticated && currentUser != null)
+{
+    <!-- Authenticated User Menu -->
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+            <img src="/images/default-avatar.jpg" alt="Avatar" class="rounded-circle me-2" width="30" height="30">
+            <span class="d-none d-md-inline">@currentUser.FullName </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="/Profil">
+                <i class="fas fa-user me-2"></i>Profilim
+            </a></li>
+            <li><a class="dropdown-item" href="/Siparislerim">
+                <i class="fas fa-shopping-bag me-2"></i>Siparişlerim
+            </a></li>
+            <li><a class="dropdown-item" href="/Randevularim">
+                <i class="fas fa-calendar me-2"></i>Randevularım
+            </a></li>
+            <li><a class="dropdown-item" href="/Favorilerim">
+                <i class="fas fa-heart me-2"></i>Favorilerim
+            </a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="/Ayarlar">
+                <i class="fas fa-cog me-2"></i>Ayarlar
+            </a></li>
+            <li><button class="dropdown-item" @onclick="HandleLogout">
+                <i class="fas fa-sign-out-alt me-2"></i>Çıkış Yap
+            </button></li>
+        </ul>
+    </li>
+}
+else
+{
+    <!-- Guest User Menu -->
+    <li class="nav-item me-2">
+        <a class="nav-link" href="/login">
+            <i class="fas fa-sign-in-alt me-1"></i>Giriş Yap
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="btn btn-primary btn-sm" href="/register">
+            <i class="fas fa-user-plus me-1"></i>Kayıt Ol
+        </a>
+    </li>
+}
+
+@code {
+    private bool isAuthenticated = false;
+    private bool isLoading = true;
+    private UserDto? currentUser;
+
+    protected override async Task OnInitializedAsync()
+    {
+        AuthStateService.AuthStateChanged += OnAuthStateChanged;
+        await CheckAuthStatus();
+    }
+
+    private async Task CheckAuthStatus()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        isAuthenticated = await AuthStateService.IsAuthenticatedAsync();
+        if (isAuthenticated)
+        {
+            currentUser = await AuthStateService.GetCurrentUserAsync();
+        }
+
+        isLoading = false;
+        StateHasChanged();
+    }
+
+    private async void OnAuthStateChanged(bool authenticated)
+    {
+        isAuthenticated = authenticated;
+        
+        if (authenticated)
+        {
+            currentUser = await AuthStateService.GetCurrentUserAsync();
+        }
+        else
+        {
+            currentUser = null;
+        }
+        
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task HandleLogout()
+    {
+        await AuthStateService.LogoutAsync();
+        Navigation.NavigateTo("/");
+    }
+
+    public void Dispose()
+    {
+        AuthStateService.AuthStateChanged -= OnAuthStateChanged;
+    }
+}

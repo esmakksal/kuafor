@@ -1,0 +1,399 @@
+@page "/urunler"
+
+<PageTitle>Ürünler - Kuaför Sistemi</PageTitle>
+
+<KuaforSistemi.Web.Components.AuthGuard>
+
+<div class="col-lg-12">
+    <div class="gap2 no-top">
+        <div class="central-meta no-margin">
+            <ul class="nave-area">
+                <li><a href="/urunler" title=""><i class="fa-regular fa-house"></i> Tümü</a></li>
+                <li><a href="/urunler?kategori=sac-bakim" title=""><i class="fa-regular fa-heart"></i> Saç Bakım</a></li>
+                <li><a href="/urunler?kategori=makyaj" title=""><i class="fa-regular fa-star"></i> Makyaj</a></li>
+                <li><a href="/urunler?kategori=parfum" title=""><i class="fa-regular fa-gem"></i> Parfüm</a></li>
+                <li><a href="/urunler?kategori=aletler" title=""><i class="fa-regular fa-tools"></i> Aletler</a></li>
+                <li><a href="/urunler?kategori=aksesuar" title=""><i class="fa-regular fa-shopping-bag"></i> Aksesuar</a></li>
+                <li><a href="#" title=""><i class="fa-regular fa-clone"></i> Kategoriler</a>
+                    <ul class="mega-menu">
+                        <li><a href="/urunler?kategori=sac-bakim" title="" data-ripple=""><i class="fa fa-cut"><img src="images/resources/blur-image.jpg" alt=""></i><span>Saç Bakım</span></a></li>
+                        <li><a href="/urunler?kategori=sac-sekillendirme" title="" data-ripple=""><i class="fa fa-magic"><img src="images/resources/blur-image2.jpg" alt=""></i><span>Şekillendirme</span></a></li>
+                        <li><a href="/urunler?kategori=makyaj" title="" data-ripple=""><i class="fa fa-paint-brush"><img src="images/resources/blur-image3.jpg" alt=""></i><span>Makyaj</span></a></li>
+                        <li><a href="/urunler?kategori=parfum" title="" data-ripple=""><i class="fa fa-leaf"><img src="images/resources/blur-image.jpg" alt=""></i><span>Parfüm</span></a></li>
+                        <li><a href="/urunler?kategori=aletler" title="" data-ripple=""><i class="fa fa-wrench"><img src="images/resources/blur-image4.jpg" alt=""></i><span>Profesyonel Aletler</span></a></li>
+                        <li><a href="/urunler?kategori=aksesuar" title="" data-ripple=""><i class="fa fa-star"><img src="images/resources/blur-image.jpg" alt=""></i><span>Aksesuar</span></a></li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="align-right user-ben">
+                <li class="search-for">
+                    <a href="#" title="" class="circle-btn search-data" data-ripple=""><i class="ti-search"></i></a>
+                    <form method="post" class="searchees">
+                        <span class="cancel-search"><i class="ti-close"></i></span>
+                        <input type="text" placeholder="Ürün ara..." @bind="searchTerm" @onkeyup="SearchProducts">
+                        <button type="submit"></button>
+                    </form>
+                </li>
+                <li class="more">
+                    <a href="#" title="" class="circle-btn" data-ripple=""><i class="fa fa-ellipsis-h"></i></a>
+                    <ul class="more-dropdown">
+                        <li><a href="/raporlar/urun">İstatistikler</a></li>
+                        <li><a href="/urunler/kategori">Kategoriler</a></li>
+                        <li><a href="/stok">Stok Durumu</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="/urunler/favoriler" title="Favoriler" class="circle-btn" data-ripple=""><i class="fa fa-star"></i></a>
+                </li>
+                <li><a href="/urunler/ekle" title="" class="main-btn create-pst" data-ripple="">Yeni Ürün Ekle</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Sol Sidebar -->
+        <div class="col-lg-3">
+            <aside class="sidebar static left">
+                <div class="widget">
+                    <h4 class="widget-title">Kategoriler <a class="see-all" href="#" title="">tümünü gör</a></h4>
+                    <ul class="recent-photos">
+                        <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee;">
+                            <a href="/urunler?kategori=sac-bakim" style="display: flex; align-items: center;">
+                                <i class="fa fa-cut" style="margin-right: 10px; color: #667eea;"></i>
+                                <span>Saç Bakım</span>
+                            </a>
+                            <span class="badge bg-blue">24</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee;">
+                            <a href="/urunler?kategori=makyaj" style="display: flex; align-items: center;">
+                                <i class="fa fa-paint-brush" style="margin-right: 10px; color: #ff6b6b;"></i>
+                                <span>Makyaj</span>
+                            </a>
+                            <span class="badge bg-red">18</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee;">
+                            <a href="/urunler?kategori=parfum" style="display: flex; align-items: center;">
+                                <i class="fa fa-leaf" style="margin-right: 10px; color: #4ecdc4;"></i>
+                                <span>Parfüm</span>
+                            </a>
+                            <span class="badge bg-green">12</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee;">
+                            <a href="/urunler?kategori=aletler" style="display: flex; align-items: center;">
+                                <i class="fa fa-wrench" style="margin-right: 10px; color: #ffa726;"></i>
+                                <span>Aletler</span>
+                            </a>
+                            <span class="badge bg-orange">8</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px;">
+                            <a href="/urunler?kategori=aksesuar" style="display: flex; align-items: center;">
+                                <i class="fa fa-star" style="margin-right: 10px; color: #ab47bc;"></i>
+                                <span>Aksesuar</span>
+                            </a>
+                            <span class="badge bg-purple">15</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="widget">
+                    <h4 class="widget-title">Fiyat Aralığı</h4>
+                    <div style="padding: 20px;">
+                        <div style="margin-bottom: 15px;">
+                            <label>Min Fiyat:</label>
+                            <input type="number" @bind="minPrice" @bind:event="oninput" class="form-control" placeholder="₺0" style="margin-top: 5px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label>Max Fiyat:</label>
+                            <input type="number" @bind="maxPrice" @bind:event="oninput" class="form-control" placeholder="₺1000" style="margin-top: 5px;">
+                        </div>
+                        <button class="main-btn" style="width: 100%;" @onclick="FilterProducts">Filtrele</button>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h4 class="widget-title">Stok Durumu</h4>
+                    <ul class="recent-photos">
+                        <li style="background: #4CAF50; color: white; padding: 10px; margin: 5px 0; border-radius: 5px;">
+                            <strong>Stokta Var</strong><br>
+                            <small>62 ürün</small>
+                        </li>
+                        <li style="background: #FF9800; color: white; padding: 10px; margin: 5px 0; border-radius: 5px;">
+                            <strong>Az Stok</strong><br>
+                            <small>8 ürün</small>
+                        </li>
+                        <li style="background: #f44336; color: white; padding: 10px; margin: 5px 0; border-radius: 5px;">
+                            <strong>Stok Yok</strong><br>
+                            <small>3 ürün</small>
+                        </li>
+                    </ul>
+                    <a href="/stok" class="main-btn" style="width: 100%; text-align: center; margin-top: 10px;">Stok Yönetimi</a>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Ana İçerik -->
+        <div class="col-lg-6">
+            @if (isLoading)
+            {
+                <div class="central-meta item">
+                    <div class="classic-post" style="text-align: center; padding: 50px;">
+                        <i class="fa fa-spinner fa-spin fa-2x"></i>
+                        <p style="margin-top: 15px;">Ürünler yükleniyor...</p>
+                    </div>
+                </div>
+            }
+            else if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="central-meta item">
+                    <div class="classic-post" style="text-align: center; padding: 50px;">
+                        <i class="fa fa-exclamation-triangle fa-2x" style="color: #f44336;"></i>
+                        <h4 style="margin-top: 15px; color: #666;">@errorMessage</h4>
+                        <p style="color: #999;">Lütfen daha sonra tekrar deneyin.</p>
+                        <button class="main-btn" style="margin-top: 15px;" @onclick="LoadProducts">Tekrar Dene</button>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="load-more">
+                    @foreach (var urun in filteredProducts)
+                    {
+                        <div class="central-meta item">
+                            <div class="classic-post">
+                                <figure>
+                                    <img src="@(string.IsNullOrEmpty(urun.ResimUrl) ? "images/resources/classic1.jpg" : urun.ResimUrl)" alt="@urun.Ad">
+                                    @if (urun.StokMiktari <= 5)
+                                    {
+                                        <span class="red">Az Stok</span>
+                                    }
+                                    else if (urun.YeniUrun)
+                                    {
+                                        <span class="yellow">Yeni</span>
+                                    }
+                                    else if (urun.Populer)
+                                    {
+                                        <span>Popüler</span>
+                                    }
+                                </figure>
+                                <div class="classic-pst-meta">
+                                    <div class="more">
+                                        <div class="more-post-optns"><i class="ti-more-alt"></i>
+                                            <ul>
+                                                <li><i class="fa-sharp fa-regular fa-square-pen"></i> <a href="/urunler/duzenle/@urun.Id">Düzenle</a></li>
+                                                <li><i class="fa-regular fa-copy"></i> <a href="/urunler/kopyala/@urun.Id">Kopyala</a></li>
+                                                <li><i class="fa-regular fa-star"></i> Favorilere Ekle</li>
+                                                <li><i class="fa-regular fa-chart-bar"></i> İstatistikleri Gör</li>
+                                                <li class="bad-report"><i class="fa-regular fa-trash"></i> <a href="#" @onclick="() => DeleteProduct(urun.Id)">Sil</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <h4>
+                                        <i class="fa fa-check-circle" title="verified" style="color: #4CAF50;"></i> 
+                                        <a href="/urunler/detay/@urun.Id" title="">@urun.Ad</a>
+                                    </h4>
+                                    <p>@(urun.KisaAciklama?.Length > 100 ? urun.KisaAciklama.Substring(0, 100) + "..." : urun.KisaAciklama)</p>
+                                    <span class="prise">₺@urun.GecerliFiyat.ToString("N2")</span>
+                                    @if (urun.IndirimVarMi)
+                                    {
+                                        <span class="old-price" style="text-decoration: line-through; color: #999; margin-left: 10px;">₺@urun.Fiyat.ToString("N2")</span>
+                                    }
+                                    <div class="location-area">
+                                        <i>Stok: @urun.StokMiktari adet</i>
+                                        <span><i class="fa-regular fa-tag"></i> @urun.KategoriAdi</span>
+                                        <a href="#" class="main-btn" title="" @onclick="() => AddToCart(urun.Id)">Sepete Ekle</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                @if (!filteredProducts.Any())
+                {
+                    <div class="central-meta item">
+                        <div class="classic-post" style="text-align: center; padding: 50px;">
+                            <i class="fa fa-search fa-2x" style="color: #ccc;"></i>
+                            <h4 style="margin-top: 15px; color: #666;">Ürün bulunamadı</h4>
+                            <p style="color: #999;">Arama kriterlerinizi değiştirmeyi deneyin.</p>
+                            <a href="/urunler/ekle" class="main-btn" style="margin-top: 15px;">Yeni Ürün Ekle</a>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+
+        <!-- Sağ Sidebar -->
+        <div class="col-lg-3">
+            <aside class="sidebar static right">
+                <div class="widget">
+                    <h4 class="widget-title">En Çok Satanlar</h4>
+                    <ul class="recent-photos">
+                        <li style="display: flex; align-items: center; padding: 10px; border-bottom: 1px solid #eee;">
+                            <img src="images/resources/classic1.jpg" alt="" style="width: 50px; height: 50px; border-radius: 5px; margin-right: 10px;">
+                            <div style="flex: 1;">
+                                <strong>Şampuan Premium</strong><br>
+                                <small style="color: #666;">Bu ay 45 satış</small><br>
+                                <span style="color: #4CAF50; font-weight: bold;">₺85</span>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: center; padding: 10px; border-bottom: 1px solid #eee;">
+                            <img src="images/resources/classic2.jpg" alt="" style="width: 50px; height: 50px; border-radius: 5px; margin-right: 10px;">
+                            <div style="flex: 1;">
+                                <strong>Saç Kremi Onarıcı</strong><br>
+                                <small style="color: #666;">Bu ay 32 satış</small><br>
+                                <span style="color: #4CAF50; font-weight: bold;">₺65</span>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: center; padding: 10px;">
+                            <img src="images/resources/classic3.jpg" alt="" style="width: 50px; height: 50px; border-radius: 5px; margin-right: 10px;">
+                            <div style="flex: 1;">
+                                <strong>Saç Maskesi</strong><br>
+                                <small style="color: #666;">Bu ay 28 satış</small><br>
+                                <span style="color: #4CAF50; font-weight: bold;">₺120</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="widget">
+                    <h4 class="widget-title">Hızlı İşlemler</h4>
+                    <ul class="naves">
+                        <li>
+                            <i class="ti-plus"></i>
+                            <a href="/urunler/ekle" title="">Yeni Ürün Ekle</a>
+                        </li>
+                        <li>
+                            <i class="ti-import"></i>
+                            <a href="/urunler/toplu-ekle" title="">Toplu Ürün Ekle</a>
+                        </li>
+                        <li>
+                            <i class="ti-export"></i>
+                            <a href="/urunler/export" title="">Ürünleri Dışa Aktar</a>
+                        </li>
+                        <li>
+                            <i class="ti-bar-chart"></i>
+                            <a href="/raporlar/urun" title="">Ürün Raporları</a>
+                        </li>
+                        <li>
+                            <i class="ti-settings"></i>
+                            <a href="/ayarlar/urun" title="">Ürün Ayarları</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="widget">
+                    <h4 class="widget-title">Son Eklenenler</h4>
+                    <ul class="recent-photos">
+                    @foreach (var yeniUrun in products.Where(p => p.YeniUrun).Take(3))
+                    {
+                        <li style="display: flex; align-items: center; padding: 8px; border-bottom: 1px solid #eee;">
+                            <img src="@(string.IsNullOrEmpty(yeniUrun.ResimUrl) ? "images/resources/classic1.jpg" : yeniUrun.ResimUrl)" alt="" style="width: 40px; height: 40px; border-radius: 5px; margin-right: 10px;">
+                            <div style="flex: 1;">
+                                <strong>@yeniUrun.Ad</strong><br>
+                                <small style="color: #666;">@yeniUrun.KayitTarihi.ToString("dd.MM.yyyy")</small><br>
+                                <span style="color: #4CAF50; font-weight: bold;">₺@yeniUrun.GecerliFiyat.ToString("N2")</span>
+                            </div>
+                        </li>
+                    }
+                    </ul>
+                    <a href="/urunler?filter=yeni" class="main-btn" style="width: 100%; text-align: center; margin-top: 10px;">Tüm Yeniler</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</div>
+
+</KuaforSistemi.Web.Components.AuthGuard>
+
+@using KuaforSistemi.Web.Services
+@using KuaforSistemi.Core.DTOs
+@inject IUrunApiService UrunApiService
+
+@code {
+    private List<UrunListDto> products = new();
+    private List<UrunListDto> filteredProducts = new();
+    private string searchTerm = "";
+    private decimal? minPrice;
+    private decimal? maxPrice;
+    private bool isLoading = true;
+    private string? errorMessage;
+    private int currentPage = 1;
+    private int pageSize = 10;
+    private int totalCount = 0;
+    private int totalPages = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProducts();
+        isLoading = false;
+    }
+
+    private async Task LoadProducts()
+    {
+        try
+        {
+            var searchDto = new UrunSearchDto
+            {
+                SearchTerm = searchTerm,
+                MinFiyat = minPrice,
+                MaxFiyat = maxPrice,
+                Page = currentPage,
+                PageSize = pageSize
+            };
+
+            var response = await UrunApiService.GetUrunlerAsync(searchDto);
+            
+            if (response.Success && response.Data != null)
+            {
+                products = response.Data.Items;
+                filteredProducts = products.ToList();
+                totalCount = response.Data.TotalCount;
+                totalPages = response.Data.TotalPages;
+                errorMessage = null;
+            }
+            else
+            {
+                errorMessage = response.Message ?? "Ürünler yüklenirken bir hata oluştu";
+                products = new List<UrunListDto>();
+                filteredProducts = new List<UrunListDto>();
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Ürünler yüklenirken bir hata oluştu";
+            products = new List<UrunListDto>();
+            filteredProducts = new List<UrunListDto>();
+            // Log the error
+            Console.WriteLine($"Error loading products: {ex.Message}");
+        }
+    }
+
+    private async Task SearchProducts()
+    {
+        await FilterProducts();
+    }
+
+    private async Task FilterProducts()
+    {
+        // API'den yeniden veri çek (filtreleme server-side yapılacak)
+        currentPage = 1; // Filtreleme yapılırken ilk sayfaya dön
+        await LoadProducts();
+        StateHasChanged();
+    }
+
+    private async Task AddToCart(int productId)
+    {
+        // Sepete ekleme işlemi
+        // API çağrısı yapılacak
+        await Task.Delay(100);
+        // Başarı mesajı göster
+    }
+
+    private async Task DeleteProduct(int productId)
+    {
+        // Ürün silme işlemi
+        // API çağrısı yapılacak
+        products.RemoveAll(p => p.Id == productId);
+        await FilterProducts();
+    }
+}

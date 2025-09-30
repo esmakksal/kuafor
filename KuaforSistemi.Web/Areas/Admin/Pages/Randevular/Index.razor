@@ -1,0 +1,817 @@
+@page "/admin/randevular"
+@layout KuaforSistemi.Web.Areas.Admin.Shared._AdminLayout
+@* Randevu Yönetimi *@
+
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="page-title">Randevu Yönetimi</h1>
+            <p class="page-subtitle">Randevuları görüntüleyin ve yönetin</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/Admin">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Randevular</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#addAppointmentModal">
+                <i class="fas fa-plus me-2"></i>Yeni Randevu
+            </button>
+            <div class="btn-group" role="group">
+                <button class="btn btn-outline-primary" onclick="changeView('month')">
+                    <i class="fas fa-calendar me-1"></i>Ay
+                </button>
+                <button class="btn btn-outline-primary" onclick="changeView('week')">
+                    <i class="fas fa-calendar-week me-1"></i>Hafta
+                </button>
+                <button class="btn btn-outline-primary" onclick="changeView('day')">
+                    <i class="fas fa-calendar-day me-1"></i>Gün
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Bugünkü Randevular
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+                        <div class="text-xs text-success">
+                            <i class="fas fa-arrow-up"></i> 12 tamamlandı
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-calendar-day fa-2x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Bu Hafta
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">89</div>
+                        <div class="text-xs text-success">
+                            <i class="fas fa-arrow-up"></i> %15.2 artış
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-calendar-week fa-2x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Bekleyen Onay
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">5</div>
+                        <div class="text-xs text-warning">
+                            <i class="fas fa-clock"></i> Onay gerekli
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-hourglass-half fa-2x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                            Doluluk Oranı
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">%78</div>
+                        <div class="text-xs text-info">
+                            <i class="fas fa-chart-line"></i> Bugün için
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-percentage fa-2x text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Filters -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold text-primary">Hızlı Filtreler</h6>
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-secondary" onclick="showAllAppointments()">
+                    Tümü
+                </button>
+                <button class="btn btn-sm btn-outline-success" onclick="filterByStatus('Tamamlandı')">
+                    Tamamlanan
+                </button>
+                <button class="btn btn-sm btn-outline-warning" onclick="filterByStatus('Bekliyor')">
+                    Bekleyen
+                </button>
+                <button class="btn btn-sm btn-outline-danger" onclick="filterByStatus('İptal')">
+                    İptal
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="form-label">Kuaför/Personel</label>
+                    <select class="form-control" id="filterStaff" onchange="filterCalendar()">
+                        <option value="">Tüm Personel</option>
+                        <option value="1">Ayşe Yılmaz</option>
+                        <option value="2">Mehmet Kaya</option>
+                        <option value="3">Fatma Demir</option>
+                        <option value="4">Ali Özkan</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="form-label">Hizmet</label>
+                    <select class="form-control" id="filterService" onchange="filterCalendar()">
+                        <option value="">Tüm Hizmetler</option>
+                        <option value="1">Saç Kesimi</option>
+                        <option value="2">Saç Boyama</option>
+                        <option value="3">Sakal Tıraşı</option>
+                        <option value="4">Saç Bakımı</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="form-label">İşletme</label>
+                    <select class="form-control" id="filterBusiness" onchange="filterCalendar()">
+                        <option value="">Tüm İşletmeler</option>
+                        <option value="1">Güzellik Merkezi</option>
+                        <option value="2">Modern Kuaför</option>
+                        <option value="3">Elit Hair Studio</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="form-label">Tarih Aralığı</label>
+                    <select class="form-control" id="filterDateRange" onchange="filterCalendar()">
+                        <option value="today">Bugün</option>
+                        <option value="week">Bu Hafta</option>
+                        <option value="month" selected>Bu Ay</option>
+                        <option value="custom">Özel Tarih</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Calendar -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold text-primary">Randevu Takvimi</h6>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Legend -->
+                <div class="d-flex gap-3 small">
+                    <span><i class="fas fa-circle text-success me-1"></i>Tamamlandı</span>
+                    <span><i class="fas fa-circle text-warning me-1"></i>Bekliyor</span>
+                    <span><i class="fas fa-circle text-info me-1"></i>Devam Ediyor</span>
+                    <span><i class="fas fa-circle text-danger me-1"></i>İptal</span>
+                </div>
+                
+                <button class="btn btn-sm btn-outline-primary" onclick="refreshCalendar()">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div id="calendar"></div>
+    </div>
+</div>
+
+<!-- Today's Appointments -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Bugünkü Randevular</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Saat</th>
+                        <th>Müşteri</th>
+                        <th>Hizmet</th>
+                        <th>Kuaför</th>
+                        <th>Süre</th>
+                        <th>Durum</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="font-weight-bold">09:00</div>
+                            <small class="text-muted">60 dk</small>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle me-2" src="/images/customers/customer1.jpg" 
+                                     style="width: 30px; height: 30px; object-fit: cover;"
+                                     onerror="this.src='/images/default-avatar.jpg'">
+                                <div>
+                                    <div class="font-weight-bold">Zeynep Ak</div>
+                                    <small class="text-muted">0532 123 45 67</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>Saç Kesimi</div>
+                            <small class="text-muted">₺150</small>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle me-2" src="/images/staff/staff1.jpg" 
+                                     style="width: 25px; height: 25px; object-fit: cover;"
+                                     onerror="this.src='/images/default-avatar.jpg'">
+                                <span>Ayşe Yılmaz</span>
+                            </div>
+                        </td>
+                        <td>60 dk</td>
+                        <td><span class="badge bg-success">Tamamlandı</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-info" onclick="viewAppointment(1)" title="Detay">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-warning" onclick="editAppointment(1)" title="Düzenle">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-success" onclick="completeAppointment(1)" title="Tamamla">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="font-weight-bold">10:30</div>
+                            <small class="text-muted">45 dk</small>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle me-2" src="/images/customers/customer2.jpg" 
+                                     style="width: 30px; height: 30px; object-fit: cover;"
+                                     onerror="this.src='/images/default-avatar.jpg'">
+                                <div>
+                                    <div class="font-weight-bold">Murat Yıldız</div>
+                                    <small class="text-muted">0533 987 65 43</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>Sakal Tıraşı</div>
+                            <small class="text-muted">₺80</small>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle me-2" src="/images/staff/staff2.jpg" 
+                                     style="width: 25px; height: 25px; object-fit: cover;"
+                                     onerror="this.src='/images/default-avatar.jpg'">
+                                <span>Mehmet Kaya</span>
+                            </div>
+                        </td>
+                        <td>45 dk</td>
+                        <td><span class="badge bg-info">Devam Ediyor</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-info" onclick="viewAppointment(2)" title="Detay">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-warning" onclick="editAppointment(2)" title="Düzenle">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-success" onclick="completeAppointment(2)" title="Tamamla">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="font-weight-bold">14:00</div>
+                            <small class="text-muted">120 dk</small>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle me-2" src="/images/customers/customer3.jpg" 
+                                     style="width: 30px; height: 30px; object-fit: cover;"
+                                     onerror="this.src='/images/default-avatar.jpg'">
+                                <div>
+                                    <div class="font-weight-bold">Elif Şen</div>
+                                    <small class="text-muted">0534 555 77 88</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>Saç Boyama</div>
+                            <small class="text-muted">₺300</small>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle me-2" src="/images/staff/staff1.jpg" 
+                                     style="width: 25px; height: 25px; object-fit: cover;"
+                                     onerror="this.src='/images/default-avatar.jpg'">
+                                <span>Ayşe Yılmaz</span>
+                            </div>
+                        </td>
+                        <td>120 dk</td>
+                        <td><span class="badge bg-warning">Bekliyor</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-info" onclick="viewAppointment(3)" title="Detay">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-warning" onclick="editAppointment(3)" title="Düzenle">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-success" onclick="startAppointment(3)" title="Başlat">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Appointment Modal -->
+<div class="modal fade" id="addAppointmentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Yeni Randevu Oluştur</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addAppointmentForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Müşteri *</label>
+                                <select class="form-control" name="musteriId" required>
+                                    <option value="">Müşteri Seçin</option>
+                                    <option value="1">Zeynep Ak - 0532 123 45 67</option>
+                                    <option value="2">Murat Yıldız - 0533 987 65 43</option>
+                                    <option value="3">Elif Şen - 0534 555 77 88</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">İşletme *</label>
+                                <select class="form-control" name="isletmeId" required onchange="loadBusinessServices()">
+                                    <option value="">İşletme Seçin</option>
+                                    <option value="1">Güzellik Merkezi</option>
+                                    <option value="2">Modern Kuaför</option>
+                                    <option value="3">Elit Hair Studio</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Hizmet *</label>
+                                <select class="form-control" name="hizmetId" required onchange="updateServiceInfo()">
+                                    <option value="">Önce işletme seçin</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Kuaför/Personel *</label>
+                                <select class="form-control" name="kullaniciId" required>
+                                    <option value="">Personel Seçin</option>
+                                    <option value="1">Ayşe Yılmaz</option>
+                                    <option value="2">Mehmet Kaya</option>
+                                    <option value="3">Fatma Demir</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Tarih *</label>
+                                <input type="date" class="form-control" name="randevuTarihi" required onchange="loadAvailableSlots()">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Saat *</label>
+                                <select class="form-control" name="randevuSaati" required>
+                                    <option value="">Önce tarih seçin</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Süre</label>
+                                <input type="text" class="form-control" name="sure" readonly placeholder="Hizmet seçin">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Fiyat</label>
+                                <input type="text" class="form-control" name="fiyat" readonly placeholder="Hizmet seçin">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Durum</label>
+                                <select class="form-control" name="durum">
+                                    <option value="Onaylandı">Onaylandı</option>
+                                    <option value="Bekliyor">Bekliyor</option>
+                                    <option value="Tamamlandı">Tamamlandı</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label">Notlar</label>
+                        <textarea class="form-control" name="notlar" rows="3" placeholder="Randevu ile ilgili özel notlar..."></textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="hatirlatmaGonder" id="hatirlatmaGonder" checked>
+                                <label class="form-check-label" for="hatirlatmaGonder">
+                                    SMS Hatırlatması Gönder
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="emailGonder" id="emailGonder" checked>
+                                <label class="form-check-label" for="emailGonder">
+                                    E-posta Onayı Gönder
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-primary" onclick="saveAppointment()">Randevu Oluştur</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- FullCalendar CSS & JS -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/locales/tr.global.min.js"></script>
+
+    <script>
+        let calendar;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCalendar();
+            
+            // Set default date to today
+            document.querySelector('[name="randevuTarihi"]').value = new Date().toISOString().split('T')[0];
+        });
+
+        function initializeCalendar() {
+            const calendarEl = document.getElementById('calendar');
+            
+            calendar = new FullCalendar.Calendar(calendarEl, {
+                locale: 'tr',
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                height: 'auto',
+                events: getAppointmentEvents(),
+                eventClick: function(info) {
+                    viewAppointmentDetails(info.event);
+                },
+                dateClick: function(info) {
+                    openAddAppointmentModal(info.date);
+                },
+                eventDidMount: function(info) {
+                    // Add tooltip
+                    info.el.setAttribute('title', info.event.extendedProps.tooltip);
+                }
+            });
+            
+            calendar.render();
+        }
+
+        function getAppointmentEvents() {
+            // Mock appointment data
+            return [
+                {
+                    id: '1',
+                    title: 'Zeynep Ak - Saç Kesimi',
+                    start: '2024-02-26T09:00:00',
+                    end: '2024-02-26T10:00:00',
+                    backgroundColor: '#28a745',
+                    borderColor: '#28a745',
+                    extendedProps: {
+                        customer: 'Zeynep Ak',
+                        service: 'Saç Kesimi',
+                        staff: 'Ayşe Yılmaz',
+                        status: 'Tamamlandı',
+                        price: '₺150',
+                        tooltip: 'Zeynep Ak - Saç Kesimi (Tamamlandı)'
+                    }
+                },
+                {
+                    id: '2',
+                    title: 'Murat Yıldız - Sakal Tıraşı',
+                    start: '2024-02-26T10:30:00',
+                    end: '2024-02-26T11:15:00',
+                    backgroundColor: '#17a2b8',
+                    borderColor: '#17a2b8',
+                    extendedProps: {
+                        customer: 'Murat Yıldız',
+                        service: 'Sakal Tıraşı',
+                        staff: 'Mehmet Kaya',
+                        status: 'Devam Ediyor',
+                        price: '₺80',
+                        tooltip: 'Murat Yıldız - Sakal Tıraşı (Devam Ediyor)'
+                    }
+                },
+                {
+                    id: '3',
+                    title: 'Elif Şen - Saç Boyama',
+                    start: '2024-02-26T14:00:00',
+                    end: '2024-02-26T16:00:00',
+                    backgroundColor: '#ffc107',
+                    borderColor: '#ffc107',
+                    extendedProps: {
+                        customer: 'Elif Şen',
+                        service: 'Saç Boyama',
+                        staff: 'Ayşe Yılmaz',
+                        status: 'Bekliyor',
+                        price: '₺300',
+                        tooltip: 'Elif Şen - Saç Boyama (Bekliyor)'
+                    }
+                }
+            ];
+        }
+
+        function changeView(viewType) {
+            if (calendar) {
+                calendar.changeView(viewType === 'month' ? 'dayGridMonth' : 
+                                  viewType === 'week' ? 'timeGridWeek' : 'timeGridDay');
+            }
+        }
+
+        function filterCalendar() {
+            // Implement filtering logic
+            const staff = document.getElementById('filterStaff').value;
+            const service = document.getElementById('filterService').value;
+            const business = document.getElementById('filterBusiness').value;
+            
+            console.log('Filtering calendar:', { staff, service, business });
+            
+            // Reload calendar with filters
+            if (calendar) {
+                calendar.refetchEvents();
+            }
+        }
+
+        function filterByStatus(status) {
+            console.log('Filtering by status:', status);
+            // Implement status filtering
+        }
+
+        function showAllAppointments() {
+            // Clear all filters and show all appointments
+            document.getElementById('filterStaff').value = '';
+            document.getElementById('filterService').value = '';
+            document.getElementById('filterBusiness').value = '';
+            filterCalendar();
+        }
+
+        function refreshCalendar() {
+            if (calendar) {
+                calendar.refetchEvents();
+                showToast('Takvim yenilendi', 'success');
+            }
+        }
+
+        // Appointment actions
+        function viewAppointment(id) {
+            // Open appointment details modal
+            console.log('Viewing appointment:', id);
+        }
+
+        function editAppointment(id) {
+            // Open edit appointment modal
+            console.log('Editing appointment:', id);
+        }
+
+        function completeAppointment(id) {
+            if (confirm('Bu randevuyu tamamlandı olarak işaretlemek istediğinizden emin misiniz?')) {
+                showToast('Randevu tamamlandı olarak işaretlendi', 'success');
+                refreshCalendar();
+            }
+        }
+
+        function startAppointment(id) {
+            if (confirm('Bu randevuyu başlatmak istediğinizden emin misiniz?')) {
+                showToast('Randevu başlatıldı', 'info');
+                refreshCalendar();
+            }
+        }
+
+        function viewAppointmentDetails(event) {
+            const props = event.extendedProps;
+            alert(`Randevu Detayları:\n\nMüşteri: ${props.customer}\nHizmet: ${props.service}\nPersonel: ${props.staff}\nDurum: ${props.status}\nFiyat: ${props.price}`);
+        }
+
+        function openAddAppointmentModal(date) {
+            if (date) {
+                document.querySelector('[name="randevuTarihi"]').value = date.toISOString().split('T')[0];
+            }
+            
+            const modal = new bootstrap.Modal(document.getElementById('addAppointmentModal'));
+            modal.show();
+        }
+
+        // Modal functions
+        function loadBusinessServices() {
+            const businessId = document.querySelector('[name="isletmeId"]').value;
+            const serviceSelect = document.querySelector('[name="hizmetId"]');
+            
+            // Clear current options
+            serviceSelect.innerHTML = '<option value="">Hizmet Seçin</option>';
+            
+            if (businessId) {
+                // Mock services for selected business
+                const services = [
+                    { id: 1, name: 'Saç Kesimi', duration: '60 dk', price: '₺150' },
+                    { id: 2, name: 'Saç Boyama', duration: '120 dk', price: '₺300' },
+                    { id: 3, name: 'Sakal Tıraşı', duration: '45 dk', price: '₺80' },
+                    { id: 4, name: 'Saç Bakımı', duration: '90 dk', price: '₺200' }
+                ];
+                
+                services.forEach(service => {
+                    const option = document.createElement('option');
+                    option.value = service.id;
+                    option.textContent = `${service.name} - ${service.price}`;
+                    option.dataset.duration = service.duration;
+                    option.dataset.price = service.price;
+                    serviceSelect.appendChild(option);
+                });
+            }
+        }
+
+        function updateServiceInfo() {
+            const serviceSelect = document.querySelector('[name="hizmetId"]');
+            const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+            
+            if (selectedOption && selectedOption.value) {
+                document.querySelector('[name="sure"]').value = selectedOption.dataset.duration || '';
+                document.querySelector('[name="fiyat"]').value = selectedOption.dataset.price || '';
+            } else {
+                document.querySelector('[name="sure"]').value = '';
+                document.querySelector('[name="fiyat"]').value = '';
+            }
+            
+            // Load available time slots
+            loadAvailableSlots();
+        }
+
+        function loadAvailableSlots() {
+            const date = document.querySelector('[name="randevuTarihi"]').value;
+            const staffId = document.querySelector('[name="kullaniciId"]').value;
+            const timeSelect = document.querySelector('[name="randevuSaati"]');
+            
+            // Clear current options
+            timeSelect.innerHTML = '<option value="">Saat Seçin</option>';
+            
+            if (date && staffId) {
+                // Mock available time slots
+                const slots = [
+                    '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+                    '13:00', '13:30', '14:00', '14:30', '15:00', '15:30',
+                    '16:00', '16:30', '17:00', '17:30', '18:00'
+                ];
+                
+                slots.forEach(slot => {
+                    const option = document.createElement('option');
+                    option.value = slot;
+                    option.textContent = slot;
+                    timeSelect.appendChild(option);
+                });
+            }
+        }
+
+        function saveAppointment() {
+            const form = document.getElementById('addAppointmentForm');
+            const formData = new FormData(form);
+            
+            // Validate required fields
+            const requiredFields = ['musteriId', 'isletmeId', 'hizmetId', 'kullaniciId', 'randevuTarihi', 'randevuSaati'];
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                const input = form.querySelector(`[name="${field}"]`);
+                if (!input.value.trim()) {
+                    input.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+            
+            if (!isValid) {
+                showToast('Lütfen gerekli alanları doldurun', 'error');
+                return;
+            }
+            
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                document.getElementById('addAppointmentModal').querySelector('.btn-close').click();
+                form.reset();
+                showToast('Randevu başarıyla oluşturuldu', 'success');
+                refreshCalendar();
+            }, 2000);
+        }
+
+        // Utility functions
+        function showLoading() {
+            document.body.style.cursor = 'wait';
+        }
+
+        function hideLoading() {
+            document.body.style.cursor = 'default';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show position-fixed`;
+            toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            toast.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 3000);
+        }
+    </script>

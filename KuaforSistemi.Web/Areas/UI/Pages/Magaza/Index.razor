@@ -1,0 +1,1288 @@
+@page "/Magaza"
+@page "/Magaza/{categoryId:int?}"
+@layout KuaforSistemi.Web.Areas.UI.Shared._UILayout
+@* Mağaza *@
+
+<!-- Page Header -->
+<section class="section bg-light py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active">Mağaza</li>
+                    </ol>
+                </nav>
+                <h1 class="display-5 fw-bold mb-3">Güzellik Mağazası</h1>
+                <p class="lead text-muted">Profesyonel güzellik ve bakım ürünleri</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3 mb-4">
+                <div class="filters-sidebar">
+                    <!-- Search -->
+                    <div class="filter-section">
+                        <h6 class="filter-title">Ürün Ara</h6>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="productSearch" placeholder="Ürün adı...">
+                            <button class="btn btn-outline-secondary" type="button" onclick="searchProducts()">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="filter-section">
+                        <h6 class="filter-title">Kategoriler</h6>
+                        <div class="category-list">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cat-all" checked onchange="filterByCategory('all')">
+                                <label class="form-check-label" for="cat-all">
+                                    Tümü <span class="text-muted">(245)</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cat-hair" onchange="filterByCategory('hair')">
+                                <label class="form-check-label" for="cat-hair">
+                                    Saç Bakımı <span class="text-muted">(89)</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cat-skin" onchange="filterByCategory('skin')">
+                                <label class="form-check-label" for="cat-skin">
+                                    Cilt Bakımı <span class="text-muted">(67)</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cat-makeup" onchange="filterByCategory('makeup')">
+                                <label class="form-check-label" for="cat-makeup">
+                                    Makyaj <span class="text-muted">(54)</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cat-nail" onchange="filterByCategory('nail')">
+                                <label class="form-check-label" for="cat-nail">
+                                    Tırnak Bakımı <span class="text-muted">(35)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brands -->
+                    <div class="filter-section">
+                        <h6 class="filter-title">Markalar</h6>
+                        <div class="brand-list">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="brand-loreal" onchange="filterByBrand('loreal')">
+                                <label class="form-check-label" for="brand-loreal">L'Oreal</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="brand-wella" onchange="filterByBrand('wella')">
+                                <label class="form-check-label" for="brand-wella">Wella</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="brand-matrix" onchange="filterByBrand('matrix')">
+                                <label class="form-check-label" for="brand-matrix">Matrix</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="brand-schwarzkopf" onchange="filterByBrand('schwarzkopf')">
+                                <label class="form-check-label" for="brand-schwarzkopf">Schwarzkopf</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="filter-section">
+                        <h6 class="filter-title">Fiyat Aralığı</h6>
+                        <div class="price-range">
+                            <div class="row">
+                                <div class="col-6">
+                                    <input type="number" class="form-control form-control-sm" id="minPrice" placeholder="Min ₺">
+                                </div>
+                                <div class="col-6">
+                                    <input type="number" class="form-control form-control-sm" id="maxPrice" placeholder="Max ₺">
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-primary btn-sm w-100 mt-2" onclick="filterByPrice()">
+                                Filtrele
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Rating -->
+                    <div class="filter-section">
+                        <h6 class="filter-title">Değerlendirme</h6>
+                        <div class="rating-filter">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="rating" id="rating-5" onchange="filterByRating(5)">
+                                <label class="form-check-label" for="rating-5">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    ve üzeri
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="rating" id="rating-4" onchange="filterByRating(4)">
+                                <label class="form-check-label" for="rating-4">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="far fa-star text-warning"></i>
+                                    ve üzeri
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="rating" id="rating-3" onchange="filterByRating(3)">
+                                <label class="form-check-label" for="rating-3">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="far fa-star text-warning"></i>
+                                    <i class="far fa-star text-warning"></i>
+                                    ve üzeri
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clear Filters -->
+                    <div class="filter-section">
+                        <button class="btn btn-outline-secondary w-100" onclick="clearFilters()">
+                            <i class="fas fa-times me-2"></i>Filtreleri Temizle
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Area -->
+            <div class="col-lg-9">
+                <!-- Toolbar -->
+                <div class="products-toolbar mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="results-info">
+                                <span id="resultsCount">245</span> ürün gösteriliyor
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center justify-content-md-end">
+                                <!-- View Toggle -->
+                                <div class="view-toggle me-3">
+                                    <button class="btn btn-outline-secondary btn-sm active" onclick="toggleView('grid')" id="gridViewBtn">
+                                        <i class="fas fa-th"></i>
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="toggleView('list')" id="listViewBtn">
+                                        <i class="fas fa-list"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Sort -->
+                                <select class="form-select form-select-sm" style="width: auto;" onchange="sortProducts(this.value)">
+                                    <option value="default">Varsayılan</option>
+                                    <option value="name-asc">İsim (A-Z)</option>
+                                    <option value="name-desc">İsim (Z-A)</option>
+                                    <option value="price-asc">Fiyat (Düşük-Yüksek)</option>
+                                    <option value="price-desc">Fiyat (Yüksek-Düşük)</option>
+                                    <option value="rating">En Yüksek Puan</option>
+                                    <option value="newest">En Yeni</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9">
+                <!-- Products Grid -->
+                <div class="products-container" id="productsContainer">
+                    @if (isLoading)
+                    {
+                        <div class="text-center py-5">
+                            <i class="fa fa-spinner fa-spin fa-2x"></i>
+                            <p class="mt-3">Ürünler yükleniyor...</p>
+                        </div>
+                    }
+                    else if (!string.IsNullOrEmpty(errorMessage))
+                    {
+                        <div class="text-center py-5">
+                            <i class="fa fa-exclamation-triangle fa-2x text-danger"></i>
+                            <h4 class="mt-3">@errorMessage</h4>
+                            <button class="btn btn-primary mt-3" @onclick="LoadInitialData">Tekrar Dene</button>
+                        </div>
+                    }
+                    else if (!products.Any())
+                    {
+                        <div class="text-center py-5">
+                            <i class="fa fa-search fa-2x text-muted"></i>
+                            <h4 class="mt-3">Ürün bulunamadı</h4>
+                            <p class="text-muted">Arama kriterlerinizi değiştirmeyi deneyin.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="row" id="productsGrid">
+                            @foreach (var product in products)
+                            {
+                                <div class="col-lg-4 col-md-6 mb-4 product-item" 
+                                     data-category="@product.KategoriAdi" 
+                                     data-brand="@product.MarkaAdi" 
+                                     data-price="@product.GecerliFiyat" 
+                                     data-rating="@(product.OrtalamaPuan ?? 0)">
+                                    <div class="card product-card h-100">
+                                        <div class="position-relative">
+                                            <img src="@(string.IsNullOrEmpty(product.ResimUrl) ? "/images/default-product.jpg" : product.ResimUrl)" 
+                                                 class="card-img-top" 
+                                                 alt="@product.Ad"
+                                                 onerror="this.src='/images/default-product.jpg'">
+                                            
+                                            @if (product.IndirimVarMi)
+                                            {
+                                                var indirimYuzdesi = Math.Round(((product.Fiyat - product.GecerliFiyat) / product.Fiyat) * 100);
+                                                <span class="badge bg-danger position-absolute top-0 start-0 m-2">%@indirimYuzdesi İndirim</span>
+                                            }
+                                            else if (product.YeniUrun)
+                                            {
+                                                <span class="badge bg-success position-absolute top-0 start-0 m-2">Yeni</span>
+                                            }
+                                            else if (product.Populer)
+                                            {
+                                                <span class="badge bg-warning position-absolute top-0 start-0 m-2">Popüler</span>
+                                            }
+                                            
+                                            <button class="btn-wishlist" data-product-id="@product.Id">
+                                                <i class="far fa-heart"></i>
+                                            </button>
+                                            <div class="product-overlay">
+                                                <button class="btn btn-primary btn-sm" onclick="quickView(@product.Id)">
+                                                    <i class="fas fa-eye me-1"></i>Hızlı Görüntüle
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <h6 class="card-title">@product.Ad</h6>
+                                            <p class="card-text text-muted small">@product.KisaAciklama</p>
+                                            
+                                            @if (product.OrtalamaPuan.HasValue)
+                                            {
+                                                <div class="rating mb-2">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        if (i <= (double)(product.OrtalamaPuan ?? 0))
+                                                        {
+                                                            <i class="fas fa-star text-warning"></i>
+                                                        }
+                                                        else if (i - 0.5 <= (double)(product.OrtalamaPuan ?? 0))
+                                                        {
+                                                            <i class="fas fa-star-half-alt text-warning"></i>
+                                                        }
+                                                        else
+                                                        {
+                                                            <i class="far fa-star text-warning"></i>
+                                                        }
+                                                    }
+                                                    <span class="ms-1 text-muted small">(@product.OrtalamaPuan.Value.ToString("F1"))</span>
+                                                </div>
+                                            }
+                                            
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <span class="product-price">₺@product.GecerliFiyat.ToString("N2")</span>
+                                                    @if (product.IndirimVarMi)
+                                                    {
+                                                        <span class="product-price-old ms-1">₺@product.Fiyat.ToString("N2")</span>
+                                                    }
+                                                </div>
+                                                <button class="btn btn-primary btn-sm add-to-cart" data-product-id="@product.Id">
+                                                    <i class="fas fa-cart-plus"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        
+                        <!-- Pagination -->
+                        @if (totalPages > 1)
+                        {
+                            <div class="col-12">
+                                <nav aria-label="Products pagination" class="mt-4">
+                                    <ul class="pagination justify-content-center">
+                                        <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                                            <button class="page-link" @onclick="() => ChangePage(currentPage - 1)" disabled="@(currentPage == 1)">Önceki</button>
+                                        </li>
+                                        
+                                        @for (int i = Math.Max(1, currentPage - 2); i <= Math.Min(totalPages, currentPage + 2); i++)
+                                        {
+                                            <li class="page-item @(i == currentPage ? "active" : "")">
+                                                <button class="page-link" @onclick="() => ChangePage(i)">@i</button>
+                                            </li>
+                                        }
+                                        
+                                        <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                                            <button class="page-link" @onclick="() => ChangePage(currentPage + 1)" disabled="@(currentPage == totalPages)">Sonraki</button>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        }
+                    }
+                </div>
+                                <div class="position-relative">
+                                    <img src="/images/products/wella-boya.jpg" class="card-img-top" alt="Wella Saç Boyası"
+                                         onerror="this.src='/images/default-product.jpg'">
+                                    <button class="btn-wishlist" data-product-id="2">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <div class="product-overlay">
+                                        <button class="btn btn-primary btn-sm" onclick="quickView(2)">
+                                            <i class="fas fa-eye me-1"></i>Hızlı Görüntüle
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title">Wella Koleston Saç Boyası</h6>
+                                    <p class="card-text text-muted small">60ml - Kalıcı renk</p>
+                                    <div class="rating mb-2">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star-half-alt text-warning"></i>
+                                        <span class="ms-1 text-muted small">(4.5)</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="product-price">₺125.00</span>
+                                        </div>
+                                        <button class="btn btn-primary btn-sm add-to-cart" data-product-id="2">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="hair" data-brand="matrix" data-price="95.00" data-rating="4.7">
+                            <div class="card product-card h-100">
+                                <div class="position-relative">
+                                    <img src="/images/products/matrix-serum.jpg" class="card-img-top" alt="Matrix Serum"
+                                         onerror="this.src='/images/default-product.jpg'">
+                                    <span class="badge bg-success position-absolute top-0 start-0 m-2">Yeni</span>
+                                    <button class="btn-wishlist" data-product-id="3">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <div class="product-overlay">
+                                        <button class="btn btn-primary btn-sm" onclick="quickView(3)">
+                                            <i class="fas fa-eye me-1"></i>Hızlı Görüntüle
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title">Matrix Biolage Serum</h6>
+                                    <p class="card-text text-muted small">50ml - Onarıcı bakım</p>
+                                    <div class="rating mb-2">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star-half-alt text-warning"></i>
+                                        <span class="ms-1 text-muted small">(4.7)</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="product-price">₺95.00</span>
+                                        </div>
+                                        <button class="btn btn-primary btn-sm add-to-cart" data-product-id="3">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="hair" data-brand="schwarzkopf" data-price="85.00" data-rating="4.3">
+                            <div class="card product-card h-100">
+                                <div class="position-relative">
+                                    <img src="/images/products/schwarzkopf-maske.jpg" class="card-img-top" alt="Schwarzkopf Maske"
+                                         onerror="this.src='/images/default-product.jpg'">
+                                    <button class="btn-wishlist" data-product-id="4">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <div class="product-overlay">
+                                        <button class="btn btn-primary btn-sm" onclick="quickView(4)">
+                                            <i class="fas fa-eye me-1"></i>Hızlı Görüntüle
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title">Schwarzkopf Onarıcı Maske</h6>
+                                    <p class="card-text text-muted small">200ml - Yoğun bakım</p>
+                                    <div class="rating mb-2">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="far fa-star text-warning"></i>
+                                        <span class="ms-1 text-muted small">(4.3)</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="product-price">₺85.00</span>
+                                        </div>
+                                        <button class="btn btn-primary btn-sm add-to-cart" data-product-id="4">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 5 -->
+                        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="skin" data-brand="loreal" data-price="75.00" data-rating="4.6">
+                            <div class="card product-card h-100">
+                                <div class="position-relative">
+                                    <img src="/images/products/loreal-krem.jpg" class="card-img-top" alt="L'Oreal Krem"
+                                         onerror="this.src='/images/default-product.jpg'">
+                                    <button class="btn-wishlist" data-product-id="5">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <div class="product-overlay">
+                                        <button class="btn btn-primary btn-sm" onclick="quickView(5)">
+                                            <i class="fas fa-eye me-1"></i>Hızlı Görüntüle
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title">L'Oreal Nemlendirici Krem</h6>
+                                    <p class="card-text text-muted small">50ml - Günlük bakım</p>
+                                    <div class="rating mb-2">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star-half-alt text-warning"></i>
+                                        <span class="ms-1 text-muted small">(4.6)</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="product-price">₺75.00</span>
+                                        </div>
+                                        <button class="btn btn-primary btn-sm add-to-cart" data-product-id="5">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 6 -->
+                        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="makeup" data-brand="loreal" data-price="45.00" data-rating="4.4">
+                            <div class="card product-card h-100">
+                                <div class="position-relative">
+                                    <img src="/images/products/loreal-ruj.jpg" class="card-img-top" alt="L'Oreal Ruj"
+                                         onerror="this.src='/images/default-product.jpg'">
+                                    <span class="badge bg-warning position-absolute top-0 start-0 m-2">Popüler</span>
+                                    <button class="btn-wishlist" data-product-id="6">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <div class="product-overlay">
+                                        <button class="btn btn-primary btn-sm" onclick="quickView(6)">
+                                            <i class="fas fa-eye me-1"></i>Hızlı Görüntüle
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title">L'Oreal Mat Ruj</h6>
+                                    <p class="card-text text-muted small">3.7g - Uzun süre kalıcı</p>
+                                    <div class="rating mb-2">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="far fa-star text-warning"></i>
+                                        <span class="ms-1 text-muted small">(4.4)</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="product-price">₺45.00</span>
+                                        </div>
+                                        <button class="btn btn-primary btn-sm add-to-cart" data-product-id="6">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <!-- Pagination -->
+                <nav aria-label="Products pagination" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Önceki</a>
+                        </li>
+                        <li class="page-item active">
+                            <a class="page-link" href="#">1</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">2</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">3</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Sonraki</a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+        }
+</section>
+
+<!-- Quick View Modal -->
+<div class="modal fade" id="quickViewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Ürün Detayı</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <img id="quickViewImage" src="" class="img-fluid rounded" alt="Ürün">
+                    </div>
+                    <div class="col-md-6">
+                        <h4 id="quickViewTitle">-</h4>
+                        <p id="quickViewDescription" class="text-muted">-</p>
+                        <div id="quickViewRating" class="mb-3">-</div>
+                        <div class="price-section mb-3">
+                            <span id="quickViewPrice" class="h4 text-success">-</span>
+                            <span id="quickViewOldPrice" class="text-muted text-decoration-line-through ms-2">-</span>
+                        </div>
+                        <div class="quantity-section mb-3">
+                            <label class="form-label">Adet</label>
+                            <div class="input-group" style="width: 150px;">
+                                <button class="btn btn-outline-secondary" type="button" onclick="decreaseQuantity()">-</button>
+                                <input type="number" class="form-control text-center" id="quickViewQuantity" value="1" min="1">
+                                <button class="btn btn-outline-secondary" type="button" onclick="increaseQuantity()">+</button>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary btn-lg" onclick="addToCartFromQuickView()">
+                                <i class="fas fa-cart-plus me-2"></i>Sepete Ekle
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="toggleWishlistFromQuickView()">
+                                <i class="far fa-heart me-2"></i>Favorilere Ekle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@using KuaforSistemi.Web.Services
+@using KuaforSistemi.Core.DTOs
+@inject IUrunApiService UrunApiService
+@inject IKategoriApiService KategoriApiService
+@inject IMarkaApiService MarkaApiService
+
+@code {
+    [Parameter] public int? CategoryId { get; set; }
+    
+    private List<UrunListDto> products = new();
+    private List<KategoriDto> kategoriler = new();
+    private List<MarkaDto> markalar = new();
+    private bool isLoading = true;
+    private string? errorMessage;
+    private int currentPage = 1;
+    private int pageSize = 12;
+    private int totalCount = 0;
+    private int totalPages = 0;
+    
+    // Filter parameters
+    private string searchTerm = "";
+    private int? selectedKategoriId;
+    private int? selectedMarkaId;
+    private decimal? minPrice;
+    private decimal? maxPrice;
+    private int? selectedRating;
+    private List<string> selectedCategories = new();
+    private List<string> selectedBrands = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        selectedKategoriId = CategoryId;
+        await LoadInitialData();
+    }
+
+    private async Task LoadInitialData()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            // Paralel olarak kategoriler, markalar ve ürünleri yükle
+            var kategoriTask = KategoriApiService.GetKategorilerAsync();
+            var markaTask = MarkaApiService.GetMarkalarAsync();
+            var urunTask = LoadProducts();
+
+            await Task.WhenAll(kategoriTask, markaTask, urunTask);
+
+            var kategoriResponse = await kategoriTask;
+            var markaResponse = await markaTask;
+
+            if (kategoriResponse.Success && kategoriResponse.Data != null)
+            {
+                kategoriler = kategoriResponse.Data;
+            }
+
+            if (markaResponse.Success && markaResponse.Data != null)
+            {
+                markalar = markaResponse.Data;
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Veriler yüklenirken bir hata oluştu";
+            Console.WriteLine($"Error loading initial data: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task LoadProducts()
+    {
+        try
+        {
+            var searchDto = new UrunSearchDto
+            {
+                SearchTerm = searchTerm,
+                KategoriId = selectedKategoriId,
+                MarkaId = selectedMarkaId,
+                MinFiyat = minPrice,
+                MaxFiyat = maxPrice,
+                Page = currentPage,
+                PageSize = pageSize
+            };
+
+            var response = await UrunApiService.GetUrunlerAsync(searchDto);
+            
+            if (response.Success && response.Data != null)
+            {
+                products = response.Data.Items;
+                totalCount = response.Data.TotalCount;
+                totalPages = response.Data.TotalPages;
+                errorMessage = null;
+            }
+            else
+            {
+                errorMessage = response.Message ?? "Ürünler yüklenirken bir hata oluştu";
+                products = new List<UrunListDto>();
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Ürünler yüklenirken bir hata oluştu";
+            products = new List<UrunListDto>();
+            Console.WriteLine($"Error loading products: {ex.Message}");
+        }
+    }
+
+    private async Task ChangePage(int page)
+    {
+        if (page < 1 || page > totalPages || page == currentPage)
+            return;
+
+        currentPage = page;
+        await LoadProducts();
+        StateHasChanged();
+    }
+
+    private async Task ApplyFilters()
+    {
+        currentPage = 1; // Reset to first page when filtering
+        await LoadProducts();
+        StateHasChanged();
+    }
+}
+
+    <script>
+        let currentView = 'grid';
+        let currentSort = 'default';
+        let currentFilters = {
+            categories: [],
+            brands: [],
+            minPrice: null,
+            maxPrice: null,
+            rating: null,
+            search: ''
+        };
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // If category ID is provided, filter by it
+            const categoryId = @(CategoryId ?? 0);
+            if (categoryId > 0) {
+                filterByCategory(getCategoryName(categoryId));
+            }
+
+            // Initialize wishlist states
+            updateWishlistStates();
+        });
+
+        // Search products
+        function searchProducts() {
+            const query = document.getElementById('productSearch').value.trim();
+            currentFilters.search = query;
+            applyFilters();
+        }
+
+        // Filter functions
+        function filterByCategory(category) {
+            const checkbox = document.getElementById(`cat-${category}`);
+            
+            if (category === 'all') {
+                // Clear all category filters
+                currentFilters.categories = [];
+                document.querySelectorAll('.category-list input[type="checkbox"]').forEach(cb => {
+                    cb.checked = cb.id === 'cat-all';
+                });
+            } else {
+                // Uncheck "all" if specific category is selected
+                document.getElementById('cat-all').checked = false;
+                
+                if (checkbox.checked) {
+                    if (!currentFilters.categories.includes(category)) {
+                        currentFilters.categories.push(category);
+                    }
+                } else {
+                    currentFilters.categories = currentFilters.categories.filter(c => c !== category);
+                }
+            }
+            
+            applyFilters();
+        }
+
+        function filterByBrand(brand) {
+            const checkbox = document.getElementById(`brand-${brand}`);
+            
+            if (checkbox.checked) {
+                if (!currentFilters.brands.includes(brand)) {
+                    currentFilters.brands.push(brand);
+                }
+            } else {
+                currentFilters.brands = currentFilters.brands.filter(b => b !== brand);
+            }
+            
+            applyFilters();
+        }
+
+        function filterByPrice() {
+            const minPrice = parseFloat(document.getElementById('minPrice').value) || null;
+            const maxPrice = parseFloat(document.getElementById('maxPrice').value) || null;
+            
+            currentFilters.minPrice = minPrice;
+            currentFilters.maxPrice = maxPrice;
+            
+            applyFilters();
+        }
+
+        function filterByRating(rating) {
+            currentFilters.rating = rating;
+            applyFilters();
+        }
+
+        function clearFilters() {
+            // Reset all filters
+            currentFilters = {
+                categories: [],
+                brands: [],
+                minPrice: null,
+                maxPrice: null,
+                rating: null,
+                search: ''
+            };
+            
+            // Reset form elements
+            document.getElementById('productSearch').value = '';
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            
+            document.querySelectorAll('.filter-section input[type="checkbox"]').forEach(cb => {
+                cb.checked = cb.id === 'cat-all';
+            });
+            
+            document.querySelectorAll('.filter-section input[type="radio"]').forEach(rb => {
+                rb.checked = false;
+            });
+            
+            applyFilters();
+        }
+
+        // Apply all filters
+        function applyFilters() {
+            const products = document.querySelectorAll('.product-item');
+            let visibleCount = 0;
+            
+            products.forEach(product => {
+                let visible = true;
+                
+                // Category filter
+                if (currentFilters.categories.length > 0) {
+                    const productCategory = product.dataset.category;
+                    if (!currentFilters.categories.includes(productCategory)) {
+                        visible = false;
+                    }
+                }
+                
+                // Brand filter
+                if (currentFilters.brands.length > 0) {
+                    const productBrand = product.dataset.brand;
+                    if (!currentFilters.brands.includes(productBrand)) {
+                        visible = false;
+                    }
+                }
+                
+                // Price filter
+                const productPrice = parseFloat(product.dataset.price);
+                if (currentFilters.minPrice && productPrice < currentFilters.minPrice) {
+                    visible = false;
+                }
+                if (currentFilters.maxPrice && productPrice > currentFilters.maxPrice) {
+                    visible = false;
+                }
+                
+                // Rating filter
+                if (currentFilters.rating) {
+                    const productRating = parseFloat(product.dataset.rating);
+                    if (productRating < currentFilters.rating) {
+                        visible = false;
+                    }
+                }
+                
+                // Search filter
+                if (currentFilters.search) {
+                    const productTitle = product.querySelector('.card-title').textContent.toLowerCase();
+                    if (!productTitle.includes(currentFilters.search.toLowerCase())) {
+                        visible = false;
+                    }
+                }
+                
+                // Show/hide product
+                if (visible) {
+                    product.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+            
+            // Update results count
+            document.getElementById('resultsCount').textContent = visibleCount;
+        }
+
+        // Sort products
+        function sortProducts(sortBy) {
+            currentSort = sortBy;
+            const container = document.getElementById('productsGrid');
+            const products = Array.from(container.querySelectorAll('.product-item'));
+            
+            products.sort((a, b) => {
+                switch (sortBy) {
+                    case 'name-asc':
+                        return a.querySelector('.card-title').textContent.localeCompare(b.querySelector('.card-title').textContent);
+                    case 'name-desc':
+                        return b.querySelector('.card-title').textContent.localeCompare(a.querySelector('.card-title').textContent);
+                    case 'price-asc':
+                        return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+                    case 'price-desc':
+                        return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+                    case 'rating':
+                        return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Re-append sorted products
+            products.forEach(product => container.appendChild(product));
+        }
+
+        // View toggle
+        function toggleView(view) {
+            currentView = view;
+            const container = document.getElementById('productsContainer');
+            const gridBtn = document.getElementById('gridViewBtn');
+            const listBtn = document.getElementById('listViewBtn');
+            
+            if (view === 'grid') {
+                container.classList.remove('list-view');
+                gridBtn.classList.add('active');
+                listBtn.classList.remove('active');
+            } else {
+                container.classList.add('list-view');
+                listBtn.classList.add('active');
+                gridBtn.classList.remove('active');
+            }
+        }
+
+        // Quick view
+        function quickView(productId) {
+            // Get product data (in real app, this would come from API)
+            const productData = getProductData(productId);
+            
+            // Populate modal
+            document.getElementById('quickViewImage').src = productData.image;
+            document.getElementById('quickViewTitle').textContent = productData.name;
+            document.getElementById('quickViewDescription').textContent = productData.description;
+            document.getElementById('quickViewRating').innerHTML = renderStars(productData.rating);
+            document.getElementById('quickViewPrice').textContent = '₺' + productData.price;
+            
+            if (productData.oldPrice) {
+                document.getElementById('quickViewOldPrice').textContent = '₺' + productData.oldPrice;
+                document.getElementById('quickViewOldPrice').style.display = 'inline';
+            } else {
+                document.getElementById('quickViewOldPrice').style.display = 'none';
+            }
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('quickViewModal'));
+            modal.show();
+        }
+
+        function getProductData(productId) {
+            const products = {
+                1: {
+                    id: 1,
+                    name: 'L\'Oreal Profesyonel Şampuan',
+                    description: '500ml - Tüm saç tipleri için profesyonel şampuan',
+                    price: 36.40,
+                    oldPrice: 45.50,
+                    rating: 4.8,
+                    image: '/images/products/loreal-sampuan.jpg'
+                },
+                2: {
+                    id: 2,
+                    name: 'Wella Koleston Saç Boyası',
+                    description: '60ml - Kalıcı renk veren saç boyası',
+                    price: 125.00,
+                    rating: 4.5,
+                    image: '/images/products/wella-boya.jpg'
+                }
+                // Add more products as needed
+            };
+            return products[productId] || products[1];
+        }
+
+        // Quantity controls
+        function increaseQuantity() {
+            const input = document.getElementById('quickViewQuantity');
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decreaseQuantity() {
+            const input = document.getElementById('quickViewQuantity');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        // Add to cart from quick view
+        function addToCartFromQuickView() {
+            const quantity = parseInt(document.getElementById('quickViewQuantity').value);
+            const productId = 1; // This should be dynamic
+            
+            // Add to cart with quantity
+            for (let i = 0; i < quantity; i++) {
+                KuaforSistemi.addToCart(productId);
+            }
+            
+            // Close modal
+            bootstrap.Modal.getInstance(document.getElementById('quickViewModal')).hide();
+        }
+
+        // Wishlist from quick view
+        function toggleWishlistFromQuickView() {
+            const productId = 1; // This should be dynamic
+            const button = document.querySelector(`[data-product-id="${productId}"] .btn-wishlist`);
+            KuaforSistemi.toggleWishlist(productId, button);
+        }
+
+        // Update wishlist states
+        function updateWishlistStates() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+            
+            document.querySelectorAll('.btn-wishlist').forEach(button => {
+                const productId = button.dataset.productId;
+                if (wishlist.includes(productId)) {
+                    button.classList.add('active');
+                    button.innerHTML = '<i class="fas fa-heart"></i>';
+                }
+            });
+        }
+
+        // Helper functions
+        function getCategoryName(categoryId) {
+            const categories = {
+                1: 'hair',
+                2: 'skin',
+                3: 'makeup',
+                4: 'nail'
+            };
+            return categories[categoryId] || 'all';
+        }
+
+        function renderStars(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star text-warning"></i>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt text-warning"></i>';
+            }
+            
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star text-warning"></i>';
+            }
+            
+            stars += ` <span class="ms-1 text-muted small">(${rating})</span>`;
+            return stars;
+        }
+    </script>
+
+    <style>
+        /* Filter Sidebar */
+        .filters-sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .form-check {
+            margin-bottom: 0.5rem;
+        }
+
+        .form-check-label {
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* Products Toolbar */
+        .products-toolbar {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .results-info {
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .view-toggle .btn {
+            border-radius: 0;
+            border-right: none;
+        }
+
+        .view-toggle .btn:first-child {
+            border-top-left-radius: 0.375rem;
+            border-bottom-left-radius: 0.375rem;
+        }
+
+        .view-toggle .btn:last-child {
+            border-top-right-radius: 0.375rem;
+            border-bottom-right-radius: 0.375rem;
+            border-right: 1px solid #dee2e6;
+        }
+
+        /* Product Cards */
+        .product-card {
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .btn-wishlist {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .btn-wishlist:hover,
+        .btn-wishlist.active {
+            background: #dc3545;
+            color: white;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        .product-price-old {
+            text-decoration: line-through;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .rating {
+            font-size: 0.9rem;
+        }
+
+        /* List View */
+        .list-view .product-item {
+            margin-bottom: 1rem;
+        }
+
+        .list-view .product-card {
+            flex-direction: row;
+        }
+
+        .list-view .product-card .card-img-top {
+            width: 150px;
+            height: 120px;
+            border-radius: 10px 0 0 10px;
+        }
+
+        .list-view .product-card .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Quick View Modal */
+        .modal-lg {
+            max-width: 800px;
+        }
+
+        .quantity-section .input-group {
+            max-width: 120px;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .filters-sidebar {
+                position: static;
+                margin-bottom: 2rem;
+            }
+
+            .products-toolbar .row {
+                text-align: center;
+            }
+
+            .products-toolbar .col-md-6:first-child {
+                margin-bottom: 1rem;
+            }
+
+            .view-toggle {
+                margin-bottom: 1rem;
+            }
+
+            .list-view .product-card {
+                flex-direction: column;
+            }
+
+            .list-view .product-card .card-img-top {
+                width: 100%;
+                height: 200px;
+                border-radius: 10px 10px 0 0;
+            }
+        }
+    </style>

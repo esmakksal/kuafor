@@ -1,0 +1,621 @@
+@page "/"
+@layout KuaforSistemi.Web.Areas.UI.Shared._UILayout
+@using KuaforSistemi.Web.Services
+@using KuaforSistemi.Core.DTOs
+@inject IUrunApiService UrunApiService
+@inject IKategoriApiService KategoriApiService
+@inject NavigationManager Navigation
+
+<PageTitle>Kuaför Sistemi - Ana Sayfa</PageTitle>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Güzelliğinizi Keşfedin</h1>
+                        <p class="hero-subtitle">Profesyonel kuaför hizmetleri ve kaliteli güzellik ürünleri ile kendinizi şımartın</p>
+                        <div class="hero-buttons">
+                            <a href="/Magaza" class="btn btn-primary btn-lg me-3">
+                                <i class="fas fa-shopping-bag me-2"></i>Alışverişe Başla
+                            </a>
+                            <a href="/randevu/al" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-calendar me-2"></i>Randevu Al
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <img src="/images/hero-salon.jpg" alt="Kuaför Salonu" class="img-fluid rounded-3 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="section-title">Neden Bizi Seçmelisiniz?</h2>
+                <p class="section-subtitle">Müşteri memnuniyeti odaklı hizmet anlayışımız</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h4>Profesyonel Kuaförler</h4>
+                    <p>Deneyimli ve sertifikalı kuaförlerimizle en iyi hizmeti alın</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4>Kaliteli Ürünler</h4>
+                    <p>Dünyaca ünlü markalardan orijinal güzellik ürünleri</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>Hızlı Teslimat</h4>
+                    <p>Siparişleriniz aynı gün kargo ile elinizde</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Güvenli Alışveriş</h4>
+                    <p>SSL sertifikası ile güvenli ödeme sistemi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Categories -->
+<section class="categories-section py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="section-title">Popüler Kategoriler</h2>
+                <p class="section-subtitle">En çok tercih edilen ürün kategorilerimiz</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            @if (isLoading)
+            {
+                <div class="col-12 text-center">
+                    <i class="fa fa-spinner fa-spin fa-2x"></i>
+                    <p class="mt-3">Kategoriler yükleniyor...</p>
+                </div>
+            }
+            else if (kategoriler.Any())
+            {
+                @foreach (var kategori in kategoriler.Take(6))
+                {
+                    <div class="col-lg-4 col-md-6">
+                        <div class="category-card" @onclick="() => GoToCategory(kategori.Id)">
+                            <div class="category-image">
+                                <img src="@(string.IsNullOrEmpty(kategori.ResimUrl) ? "/images/default-category.jpg" : kategori.ResimUrl)" 
+                                     alt="@kategori.KategoriAdi" class="img-fluid">
+                            </div>
+                            <div class="category-content">
+                                <h4>@kategori.KategoriAdi</h4>
+                                <p>@kategori.Aciklama</p>
+                                <span class="category-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured-products py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="section-title">Öne Çıkan Ürünler</h2>
+                <p class="section-subtitle">En popüler ve yeni ürünlerimiz</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            @if (isLoading)
+            {
+                <div class="col-12 text-center">
+                    <i class="fa fa-spinner fa-spin fa-2x"></i>
+                    <p class="mt-3">Ürünler yükleniyor...</p>
+                </div>
+            }
+            else if (onecikaranurunler.Any())
+            {
+                @foreach (var urun in onecikaranurunler)
+                {
+                    <div class="col-lg-3 col-md-6">
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="@(string.IsNullOrEmpty(urun.ResimUrl) ? "/images/default-product.jpg" : urun.ResimUrl)" 
+                                     alt="@urun.Ad" class="img-fluid">
+                                @if (urun.IndirimVarMi)
+                                {
+                                    var indirimYuzdesi = Math.Round(((urun.Fiyat - urun.GecerliFiyat) / urun.Fiyat) * 100);
+                                    <span class="product-badge sale">%@indirimYuzdesi İndirim</span>
+                                }
+                                else if (urun.YeniUrun)
+                                {
+                                    <span class="product-badge new">Yeni</span>
+                                }
+                                <div class="product-actions">
+                                    <button class="btn btn-sm btn-primary" @onclick="() => GoToProduct(urun.Id)">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h5>@urun.Ad</h5>
+                                <p class="product-description">@urun.KisaAciklama</p>
+                                <div class="product-price">
+                                    <span class="current-price">₺@urun.GecerliFiyat.ToString("N2")</span>
+                                    @if (urun.IndirimVarMi)
+                                    {
+                                        <span class="old-price">₺@urun.Fiyat.ToString("N2")</span>
+                                    }
+                                </div>
+                                <button class="btn btn-primary btn-sm w-100 mt-2">
+                                    <i class="fas fa-cart-plus me-1"></i>Sepete Ekle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        <div class="text-center mt-4">
+            <a href="/Magaza" class="btn btn-outline-primary btn-lg">
+                Tüm Ürünleri Görüntüle <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="section-title text-white">Hizmetlerimiz</h2>
+                <p class="section-subtitle text-white-50">Profesyonel kuaför hizmetlerimiz</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h4>Saç Kesimi</h4>
+                    <p>Yüz şeklinize uygun profesyonel saç kesimi</p>
+                    <div class="service-price">₺50'den başlayan fiyatlar</div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h4>Saç Boyama</h4>
+                    <p>Kaliteli boyalarla istediğiniz renkte saçlar</p>
+                    <div class="service-price">₺150'den başlayan fiyatlar</div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h4>Saç Bakımı</h4>
+                    <p>Özel bakım ürünleri ile saç sağlığı</p>
+                    <div class="service-price">₺80'den başlayan fiyatlar</div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="/randevu/al" class="btn btn-light btn-lg">
+                <i class="fas fa-calendar me-2"></i>Hemen Randevu Al
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h3>Kampanya ve Fırsatlardan Haberdar Olun</h3>
+                <p class="mb-4">E-posta adresinizi girerek özel indirimlerden ilk siz haberdar olun</p>
+                <div class="newsletter-form">
+                    <div class="input-group">
+                        <input type="email" class="form-control form-control-lg" placeholder="E-posta adresiniz" @bind="newsletterEmail">
+                        <button class="btn btn-primary btn-lg" @onclick="SubscribeNewsletter">
+                            <i class="fas fa-paper-plane me-1"></i>Abone Ol
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-overlay {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 100px 0;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+    }
+
+    .hero-subtitle {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+
+    .hero-buttons .btn {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        border-radius: 50px;
+    }
+
+    .hero-image img {
+        border-radius: 20px;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    .section-subtitle {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 3rem;
+    }
+
+    .feature-card {
+        padding: 2rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: white;
+    }
+
+    .category-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        cursor: pointer;
+        height: 100%;
+    }
+
+    .category-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .category-image {
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .category-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .category-card:hover .category-image img {
+        transform: scale(1.1);
+    }
+
+    .category-content {
+        padding: 1.5rem;
+        position: relative;
+    }
+
+    .category-arrow {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 40px;
+        height: 40px;
+        background: #667eea;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .category-card:hover .category-arrow {
+        opacity: 1;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .product-image {
+        position: relative;
+        height: 250px;
+        overflow: hidden;
+    }
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .product-badge.sale {
+        background: #dc3545;
+        color: white;
+    }
+
+    .product-badge.new {
+        background: #28a745;
+        color: white;
+    }
+
+    .product-actions {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .product-card:hover .product-actions {
+        opacity: 1;
+    }
+
+    .product-info {
+        padding: 1.5rem;
+    }
+
+    .product-description {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .product-price {
+        margin-bottom: 1rem;
+    }
+
+    .current-price {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #667eea;
+    }
+
+    .old-price {
+        font-size: 1rem;
+        color: #999;
+        text-decoration: line-through;
+        margin-left: 0.5rem;
+    }
+
+    .service-card {
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .service-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+    }
+
+    .service-price {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-top: 1rem;
+        color: #ffd700;
+    }
+
+    .newsletter-section {
+        background: #f8f9fa;
+    }
+
+    .newsletter-form .input-group {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    @@media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+        
+        .hero-buttons .btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+@code {
+    private List<KategoriDto> kategoriler = new();
+    private List<UrunListDto> onecikaranurunler = new();
+    private bool isLoading = true;
+    private string newsletterEmail = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadHomePageData();
+    }
+
+    private async Task LoadHomePageData()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            // Paralel olarak kategoriler ve öne çıkan ürünleri yükle
+            var kategoriTask = KategoriApiService.GetPopulerKategorilerAsync();
+            var urunTask = UrunApiService.GetUrunlerAsync(new UrunSearchDto 
+            { 
+                PopulerMi = true, 
+                PageSize = 8 
+            });
+
+            await Task.WhenAll(kategoriTask, urunTask);
+
+            var kategoriResponse = await kategoriTask;
+            var urunResponse = await urunTask;
+
+            if (kategoriResponse.Success && kategoriResponse.Data != null)
+            {
+                kategoriler = kategoriResponse.Data;
+            }
+
+            if (urunResponse.Success && urunResponse.Data != null)
+            {
+                onecikaranurunler = urunResponse.Data.Items;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading homepage data: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void GoToCategory(int kategoriId)
+    {
+        Navigation.NavigateTo($"/Magaza?kategori={kategoriId}");
+    }
+
+    private void GoToProduct(int urunId)
+    {
+        Navigation.NavigateTo($"/urunler/detay/{urunId}");
+    }
+
+    private async Task SubscribeNewsletter()
+    {
+        if (string.IsNullOrWhiteSpace(newsletterEmail))
+            return;
+
+        try
+        {
+            // Newsletter subscription API call
+            // await NewsletterApiService.SubscribeAsync(newsletterEmail);
+            
+            // Şimdilik sadece mesaj göster
+            await Task.Delay(500);
+            newsletterEmail = "";
+            // Success message göster
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Newsletter subscription error: {ex.Message}");
+        }
+    }
+}

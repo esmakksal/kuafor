@@ -1,0 +1,868 @@
+@page "/randevu/al"
+@page "/appointment/book"
+@using KuaforSistemi.Web.Services
+@using KuaforSistemi.Core.DTOs
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+@layout KuaforSistemi.Web.Areas.UI.Shared._UILayout
+
+<PageTitle>Randevu Al - Kuaför Sistemi</PageTitle>
+
+<KuaforSistemi.Web.Components.AuthGuard>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item active">Randevu Al</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header text-center mb-5">
+                <h1 class="page-title">
+                    <i class="fas fa-calendar-plus me-3"></i>Randevu Al
+                </h1>
+                <p class="page-subtitle">Profesyonel kuaförlerimizden randevu alın</p>
+            </div>
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="text-center py-5">
+            <i class="fa fa-spinner fa-spin fa-3x text-primary"></i>
+            <p class="mt-3">Randevu bilgileri yükleniyor...</p>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <!-- Randevu Formu -->
+            <div class="col-lg-8">
+                <EditForm Model="randevuModel" OnValidSubmit="HandleAppointment" class="appointment-form">
+                    <DataAnnotationsValidator />
+
+                    <!-- Salon Seçimi -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-store me-2"></i>Salon Seçimi
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="salon-selection">
+                                @foreach (var salon in salonlar)
+                                {
+                                    <div class="salon-card @(randevuModel.SalonId == salon.Id ? "selected" : "")" 
+                                         @onclick="() => SelectSalon(salon.Id)">
+                                        <div class="salon-image">
+                                            <img src="@(string.IsNullOrEmpty(salon.ResimUrl) ? "/images/default-salon.jpg" : salon.ResimUrl)" 
+                                                 alt="@salon.Ad" class="img-fluid">
+                                        </div>
+                                        <div class="salon-info">
+                                            <h6>@salon.Ad</h6>
+                                            <p class="text-muted">@salon.Adres</p>
+                                            <div class="salon-rating">
+                                                @for (int i = 1; i <= 5; i++)
+                                                {
+                                                    <i class="fas fa-star @(i <= salon.Puan ? "text-warning" : "text-muted")"></i>
+                                                }
+                                                <span class="ms-2">(@salon.YorumSayisi yorum)</span>
+                                            </div>
+                                            <div class="salon-hours">
+                                                <i class="fas fa-clock me-1"></i>
+                                                @salon.AcilisSaati - @salon.KapanisSaati
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            <ValidationMessage For="@(() => randevuModel.SalonId)" />
+                        </div>
+                    </div>
+
+                    <!-- Hizmet Seçimi -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-cut me-2"></i>Hizmet Seçimi
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="service-categories">
+                                @foreach (var kategori in hizmetKategorileri)
+                                {
+                                    <div class="service-category">
+                                        <h6 class="category-title">@kategori.Key</h6>
+                                        <div class="services-grid">
+                                            @foreach (var hizmet in kategori.Value)
+                                            {
+                                                <div class="service-card @(selectedHizmetler.Contains(hizmet.Id) ? "selected" : "")" 
+                                                     @onclick="() => ToggleService(hizmet.Id)">
+                                                    <div class="service-icon">
+                                                        <i class="@GetServiceIcon(hizmet.Kategori)"></i>
+                                                    </div>
+                                                    <div class="service-info">
+                                                        <h6>@hizmet.HizmetAdi</h6>
+                                                        <p class="service-description">@hizmet.Aciklama</p>
+                                                        <div class="service-details">
+                                                            <span class="service-price">₺@hizmet.Fiyat.ToString("N0")</span>
+                                                            <span class="service-duration">@hizmet.Sure dk</span>
+                                                        </div>
+                                                    </div>
+                                                    @if (selectedHizmetler.Contains(hizmet.Id))
+                                                    {
+                                                        <div class="selected-indicator">
+                                                            <i class="fas fa-check"></i>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            <ValidationMessage For="@(() => randevuModel.HizmetIds)" />
+                        </div>
+                    </div>
+
+                    <!-- Kuaför Seçimi -->
+                    @if (randevuModel.SalonId > 0)
+                    {
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-user me-2"></i>Kuaför Seçimi
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="hairdresser-selection">
+                                    <div class="hairdresser-card any-hairdresser @(randevuModel.KuaforId == 0 ? "selected" : "")" 
+                                         @onclick="() => SelectHairdresser(0)">
+                                        <div class="hairdresser-avatar">
+                                            <i class="fas fa-users fa-2x"></i>
+                                        </div>
+                                        <div class="hairdresser-info">
+                                            <h6>Fark Etmez</h6>
+                                            <p class="text-muted">Müsait olan kuaför</p>
+                                        </div>
+                                    </div>
+                                    @foreach (var kuafor in kuaforler)
+                                    {
+                                        <div class="hairdresser-card @(randevuModel.KuaforId == kuafor.Id ? "selected" : "")" 
+                                             @onclick="() => SelectHairdresser(kuafor.Id)">
+                                            <div class="hairdresser-avatar">
+                                                <img src="@(string.IsNullOrEmpty(kuafor.ProfilFotoUrl) ? "/images/default-avatar.jpg" : kuafor.ProfilFotoUrl)" 
+                                                     alt="@kuafor.AdSoyad" class="img-fluid">
+                                            </div>
+                                            <div class="hairdresser-info">
+                                                <h6>@kuafor.AdSoyad</h6>
+                                                <p class="text-muted">@kuafor.Uzmanlik</p>
+                                                <div class="hairdresser-rating">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        <i class="fas fa-star @(i <= kuafor.Puan ? "text-warning" : "text-muted")"></i>
+                                                    }
+                                                    <span class="ms-1">(@kuafor.Deneyim yıl)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Tarih ve Saat Seçimi -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-calendar me-2"></i>Tarih ve Saat Seçimi
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Tarih</label>
+                                    <InputDate @bind-Value="randevuModel.RandevuTarihi" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                                    <ValidationMessage For="@(() => randevuModel.RandevuTarihi)" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Saat</label>
+                                    <div class="time-slots">
+                                        @if (availableTimeSlots.Any())
+                                        {
+                                            @foreach (var slot in availableTimeSlots)
+                                            {
+                                                <button type="button" class="btn btn-outline-primary time-slot @(randevuModel.RandevuSaati == slot ? "active" : "")" 
+                                                        @onclick="() => SelectTimeSlot(slot)">
+                                                    @slot.ToString(@"HH\:mm")
+                                                </button>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <p class="text-muted">Seçilen tarih için müsait saat bulunmamaktadır.</p>
+                                        }
+                                    </div>
+                                    <ValidationMessage For="@(() => randevuModel.RandevuSaati)" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notlar -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-sticky-note me-2"></i>Özel Notlar (Opsiyonel)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <InputTextArea @bind-Value="randevuModel.MusteriNotu" class="form-control" rows="3" 
+                                         placeholder="Randevunuz hakkında özel bir notunuz varsa buraya yazabilirsiniz..." />
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success btn-lg px-5" disabled="@isProcessing">
+                            @if (isProcessing)
+                            {
+                                <i class="fa fa-spinner fa-spin me-2"></i>
+                                <span>Randevu Oluşturuluyor...</span>
+                            }
+                            else
+                            {
+                                <i class="fas fa-calendar-check me-2"></i>
+                                <span>Randevu Al</span>
+                            }
+                        </button>
+                    </div>
+                </EditForm>
+            </div>
+
+            <!-- Randevu Özeti -->
+            <div class="col-lg-4">
+                <div class="appointment-summary sticky-top">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-clipboard-list me-2"></i>Randevu Özeti
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            @if (randevuModel.SalonId > 0)
+                            {
+                                var selectedSalon = salonlar.FirstOrDefault(s => s.Id == randevuModel.SalonId);
+                                if (selectedSalon != null)
+                                {
+                                    <div class="summary-item">
+                                        <h6>Salon</h6>
+                                        <p>@selectedSalon.Ad</p>
+                                    </div>
+                                }
+                            }
+
+                            @if (selectedHizmetler.Any())
+                            {
+                                <div class="summary-item">
+                                    <h6>Hizmetler</h6>
+                                    @foreach (var hizmetId in selectedHizmetler)
+                                    {
+                                        var hizmet = allHizmetler.FirstOrDefault(h => h.Id == hizmetId);
+                                        if (hizmet != null)
+                                        {
+                                            <div class="selected-service">
+                                                <span>@hizmet.HizmetAdi</span>
+                                                <span class="float-end">₺@hizmet.Fiyat.ToString("N0")</span>
+                                            </div>
+                                        }
+                                    }
+                                </div>
+                            }
+
+                            @if (randevuModel.KuaforId > 0)
+                            {
+                                var selectedKuafor = kuaforler.FirstOrDefault(k => k.Id == randevuModel.KuaforId);
+                                if (selectedKuafor != null)
+                                {
+                                    <div class="summary-item">
+                                        <h6>Kuaför</h6>
+                                        <p>@selectedKuafor.AdSoyad</p>
+                                    </div>
+                                }
+                            }
+
+                            @if (randevuModel.RandevuTarihi != default)
+                            {
+                                <div class="summary-item">
+                                    <h6>Tarih</h6>
+                                    <p>@randevuModel.RandevuTarihi.ToString("dd MMMM yyyy, dddd")</p>
+                                </div>
+                            }
+
+                            @if (randevuModel.RandevuSaati != default)
+                            {
+                                <div class="summary-item">
+                                    <h6>Saat</h6>
+                                    <p>@randevuModel.RandevuSaati.ToString(@"HH\:mm")</p>
+                                </div>
+                            }
+
+                            <hr>
+                            
+                            <div class="summary-total">
+                                <div class="d-flex justify-content-between">
+                                    <span>Toplam Süre:</span>
+                                    <strong>@GetTotalDuration() dk</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>Toplam Ücret:</span>
+                                    <strong>₺@GetTotalPrice().ToString("N0")</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- İletişim Bilgileri -->
+                    <div class="contact-info mt-3">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h6>Yardıma mı ihtiyacınız var?</h6>
+                                <p class="text-muted small">Randevu konusunda destek için bizi arayın</p>
+                                <a href="tel:+902121234567" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-phone me-1"></i>0212 123 45 67
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+</KuaforSistemi.Web.Components.AuthGuard>
+
+<style>
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    .page-title {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    .appointment-form .card {
+        border: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+        margin-bottom: 1.5rem;
+    }
+
+    .appointment-form .card-header {
+        background: #f8f9fa;
+        border-bottom: 1px solid #e9ecef;
+        border-radius: 15px 15px 0 0 !important;
+    }
+
+    .salon-selection {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1rem;
+    }
+
+    .salon-card {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .salon-card:hover {
+        border-color: #007bff;
+        background: #f8f9ff;
+    }
+
+    .salon-card.selected {
+        border-color: #007bff;
+        background: #e7f3ff;
+    }
+
+    .salon-image {
+        width: 80px;
+        height: 80px;
+        flex-shrink: 0;
+    }
+
+    .salon-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .salon-info h6 {
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+
+    .salon-rating {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .salon-hours {
+        font-size: 0.85rem;
+        color: #666;
+    }
+
+    .service-category {
+        margin-bottom: 2rem;
+    }
+
+    .category-title {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+    }
+
+    .service-card {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .service-card:hover {
+        border-color: #007bff;
+        background: #f8f9ff;
+    }
+
+    .service-card.selected {
+        border-color: #28a745;
+        background: #e8f5e8;
+    }
+
+    .service-icon {
+        width: 50px;
+        height: 50px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #007bff;
+        flex-shrink: 0;
+    }
+
+    .service-card.selected .service-icon {
+        background: #28a745;
+        color: white;
+    }
+
+    .service-info h6 {
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+
+    .service-description {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .service-details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .service-price {
+        color: #28a745;
+        font-weight: 600;
+    }
+
+    .service-duration {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .selected-indicator {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 25px;
+        height: 25px;
+        background: #28a745;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.8rem;
+    }
+
+    .hairdresser-selection {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .hairdresser-card {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .hairdresser-card:hover {
+        border-color: #007bff;
+        background: #f8f9ff;
+    }
+
+    .hairdresser-card.selected {
+        border-color: #007bff;
+        background: #e7f3ff;
+    }
+
+    .hairdresser-avatar {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+    }
+
+    .hairdresser-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .any-hairdresser .hairdresser-avatar {
+        background: #007bff;
+        color: white;
+    }
+
+    .hairdresser-info h6 {
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+
+    .hairdresser-rating {
+        font-size: 0.85rem;
+    }
+
+    .time-slots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .time-slot {
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .appointment-summary .card {
+        border: none;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+    }
+
+    .summary-item {
+        margin-bottom: 1.5rem;
+    }
+
+    .summary-item h6 {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .summary-item p {
+        color: #333;
+        font-weight: 500;
+        margin-bottom: 0;
+    }
+
+    .selected-service {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 0.9rem;
+    }
+
+    .selected-service:last-child {
+        border-bottom: none;
+    }
+
+    .summary-total {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 8px;
+        font-size: 1.1rem;
+    }
+
+    .summary-total > div {
+        margin-bottom: 0.5rem;
+    }
+
+    .summary-total > div:last-child {
+        margin-bottom: 0;
+        font-size: 1.2rem;
+        color: #28a745;
+    }
+
+    .contact-info .card {
+        border: 1px solid #e9ecef;
+    }
+
+    .breadcrumb {
+        background: none;
+        padding: 0;
+        margin-bottom: 1rem;
+    }
+
+    .breadcrumb-item a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    .breadcrumb-item a:hover {
+        text-decoration: underline;
+    }
+
+    @@media (max-width: 768px) {
+        .salon-card,
+        .service-card {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .salon-image,
+        .service-icon {
+            margin-bottom: 1rem;
+        }
+        
+        .appointment-summary {
+            margin-top: 2rem;
+        }
+    }
+</style>
+
+@code {
+    private RandevuDto randevuModel = new() { RandevuTarihi = DateTime.Today.AddDays(1) };
+    private List<SalonDto> salonlar = new();
+    private List<HizmetDto> allHizmetler = new();
+    private Dictionary<string, List<HizmetDto>> hizmetKategorileri = new();
+    private List<KuaforDto> kuaforler = new();
+    private List<int> selectedHizmetler = new();
+    private List<TimeSpan> availableTimeSlots = new();
+    private bool isLoading = true;
+    private bool isProcessing = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAppointmentData();
+    }
+
+    private async Task LoadAppointmentData()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            // Demo data - gerçek uygulamada API'den gelecek
+            salonlar = GenerateDemoSalons();
+            allHizmetler = GenerateDemoServices();
+            hizmetKategorileri = allHizmetler.GroupBy(h => h.Kategori).ToDictionary(g => g.Key, g => g.ToList());
+            GenerateAvailableTimeSlots();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading appointment data: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void SelectSalon(int salonId)
+    {
+        randevuModel.SalonId = salonId;
+        // Salon seçildiğinde o salondaki kuaförleri yükle
+        kuaforler = GenerateDemoHairdressers(salonId);
+        StateHasChanged();
+    }
+
+    private void ToggleService(int hizmetId)
+    {
+        if (selectedHizmetler.Contains(hizmetId))
+        {
+            selectedHizmetler.Remove(hizmetId);
+        }
+        else
+        {
+            selectedHizmetler.Add(hizmetId);
+        }
+        randevuModel.HizmetIds = selectedHizmetler;
+        StateHasChanged();
+    }
+
+    private void SelectHairdresser(int kuaforId)
+    {
+        randevuModel.KuaforId = kuaforId;
+        StateHasChanged();
+    }
+
+    private void SelectTimeSlot(TimeSpan time)
+    {
+        randevuModel.RandevuSaati = time;
+        StateHasChanged();
+    }
+
+    private string GetServiceIcon(string kategori)
+    {
+        return kategori switch
+        {
+            "Saç Kesimi" => "fas fa-cut",
+            "Saç Boyama" => "fas fa-palette",
+            "Saç Bakımı" => "fas fa-spa",
+            "Makyaj" => "fas fa-magic",
+            "Cilt Bakımı" => "fas fa-leaf",
+            _ => "fas fa-scissors"
+        };
+    }
+
+    private int GetTotalDuration()
+    {
+        return selectedHizmetler.Sum(id => allHizmetler.FirstOrDefault(h => h.Id == id)?.Sure ?? 0);
+    }
+
+    private decimal GetTotalPrice()
+    {
+        return selectedHizmetler.Sum(id => allHizmetler.FirstOrDefault(h => h.Id == id)?.Fiyat ?? 0);
+    }
+
+    private void GenerateAvailableTimeSlots()
+    {
+        availableTimeSlots.Clear();
+        var startTime = new TimeSpan(9, 0, 0); // 09:00
+        var endTime = new TimeSpan(18, 0, 0);  // 18:00
+        var interval = new TimeSpan(0, 30, 0); // 30 dakika aralık
+
+        for (var time = startTime; time < endTime; time = time.Add(interval))
+        {
+            availableTimeSlots.Add(time);
+        }
+    }
+
+    private async Task HandleAppointment()
+    {
+        try
+        {
+            isProcessing = true;
+            StateHasChanged();
+
+            // Randevu oluşturma simülasyonu
+            await Task.Delay(2000);
+
+            // Başarılı randevu sonrası onay sayfasına yönlendir
+            var randevuId = new Random().Next(1000, 9999);
+            Navigation.NavigateTo($"/randevu-onay/{randevuId}");
+        }
+        catch (Exception ex)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Randevu oluşturulurken bir hata oluştu. Lütfen tekrar deneyin.");
+            Console.WriteLine($"Appointment error: {ex.Message}");
+        }
+        finally
+        {
+            isProcessing = false;
+            StateHasChanged();
+        }
+    }
+
+    private List<SalonDto> GenerateDemoSalons()
+    {
+        return new List<SalonDto>
+        {
+            new() { Id = 1, Ad = "Merkez Salon", Adres = "Kadıköy, İstanbul", Puan = 4.8m, YorumSayisi = 156, AcilisSaati = "09:00", KapanisSaati = "19:00" },
+            new() { Id = 2, Ad = "Şişli Şubesi", Adres = "Şişli, İstanbul", Puan = 4.6m, YorumSayisi = 89, AcilisSaati = "09:00", KapanisSaati = "18:00" },
+            new() { Id = 3, Ad = "Bostancı Salon", Adres = "Bostancı, İstanbul", Puan = 4.9m, YorumSayisi = 203, AcilisSaati = "10:00", KapanisSaati = "20:00" }
+        };
+    }
+
+    private List<HizmetDto> GenerateDemoServices()
+    {
+        return new List<HizmetDto>
+        {
+            new() { Id = 1, HizmetAdi = "Kadın Saç Kesimi", Kategori = "Saç Kesimi", Aciklama = "Profesyonel kadın saç kesimi", Fiyat = 80, Sure = 45 },
+            new() { Id = 2, HizmetAdi = "Erkek Saç Kesimi", Kategori = "Saç Kesimi", Aciklama = "Klasik erkek saç kesimi", Fiyat = 50, Sure = 30 },
+            new() { Id = 3, HizmetAdi = "Saç Boyama", Kategori = "Saç Boyama", Aciklama = "Kaliteli boyalarla saç boyama", Fiyat = 150, Sure = 120 },
+            new() { Id = 4, HizmetAdi = "Röfle", Kategori = "Saç Boyama", Aciklama = "Profesyonel röfle işlemi", Fiyat = 200, Sure = 180 },
+            new() { Id = 5, HizmetAdi = "Keratin Bakımı", Kategori = "Saç Bakımı", Aciklama = "Saç düzleştirici keratin bakımı", Fiyat = 300, Sure = 150 },
+            new() { Id = 6, HizmetAdi = "Saç Maskesi", Kategori = "Saç Bakımı", Aciklama = "Besleyici saç maskesi", Fiyat = 60, Sure = 30 },
+            new() { Id = 7, HizmetAdi = "Gelin Makyajı", Kategori = "Makyaj", Aciklama = "Özel gün makyajı", Fiyat = 250, Sure = 90 },
+            new() { Id = 8, HizmetAdi = "Günlük Makyaj", Kategori = "Makyaj", Aciklama = "Doğal günlük makyaj", Fiyat = 100, Sure = 45 }
+        };
+    }
+
+    private List<KuaforDto> GenerateDemoHairdressers(int salonId)
+    {
+        return new List<KuaforDto>
+        {
+            new() { Id = 1, AdSoyad = "Ayşe Yılmaz", Uzmanlik = "Saç Kesimi & Boyama", Puan = 4.9m, Deneyim = 8 },
+            new() { Id = 2, AdSoyad = "Mehmet Kaya", Uzmanlik = "Erkek Kuaförü", Puan = 4.7m, Deneyim = 5 },
+            new() { Id = 3, AdSoyad = "Zeynep Demir", Uzmanlik = "Saç Bakımı & Makyaj", Puan = 4.8m, Deneyim = 12 }
+        };
+    }
+}

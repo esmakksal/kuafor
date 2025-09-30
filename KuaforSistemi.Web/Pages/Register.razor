@@ -1,0 +1,462 @@
+@page "/signup"
+@layout KuaforSistemi.Web.Areas.UI.Shared._UILayout
+@using KuaforSistemi.Web.Services
+@using KuaforSistemi.Core.DTOs
+@inject IAuthApiService AuthApiService
+@inject IAuthStateService AuthStateService
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Kayıt Ol - Kuaför Sistemi</PageTitle>
+
+<div class="register-wrapper">
+    <div class="register-container">
+        <div class="register-header">
+            <h2>Hesap Oluştur</h2>
+            <p>Kuaför Sistemi'ne hoş geldiniz</p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert alert-danger">
+                <i class="fa fa-exclamation-triangle"></i>
+                @errorMessage
+            </div>
+        }
+
+        @if (!string.IsNullOrEmpty(successMessage))
+        {
+            <div class="alert alert-success">
+                <i class="fa fa-check-circle"></i>
+                @successMessage
+            </div>
+        }
+
+        <EditForm Model="registerModel" OnValidSubmit="HandleRegister" class="register-form">
+            <DataAnnotationsValidator />
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="firstName">Ad</label>
+                        <InputText id="firstName" @bind-Value="registerModel.FirstName" class="form-control" placeholder="Adınız" />
+                        <ValidationMessage For="@(() => registerModel.FirstName)" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="lastName">Soyad</label>
+                        <InputText id="lastName" @bind-Value="registerModel.LastName" class="form-control" placeholder="Soyadınız" />
+                        <ValidationMessage For="@(() => registerModel.LastName)" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-posta</label>
+                <InputText id="email" type="email" @bind-Value="registerModel.Email" class="form-control" placeholder="E-posta adresiniz" />
+                <ValidationMessage For="@(() => registerModel.Email)" />
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Telefon</label>
+                <InputText id="phone" @bind-Value="registerModel.Phone" class="form-control" placeholder="Telefon numaranız" />
+                <ValidationMessage For="@(() => registerModel.Phone)" />
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="password">Şifre</label>
+                        <div class="password-input">
+                            <InputText id="password" type="@(showPassword ? "text" : "password")" @bind-Value="registerModel.Password" class="form-control" placeholder="Şifreniz" />
+                            <button type="button" class="password-toggle" @onclick="TogglePassword">
+                                <i class="fa @(showPassword ? "fa-eye-slash" : "fa-eye")"></i>
+                            </button>
+                        </div>
+                        <ValidationMessage For="@(() => registerModel.Password)" />
+                        <div class="password-strength">
+                            <div class="strength-bar @GetPasswordStrengthClass()"></div>
+                            <small class="text-muted">@GetPasswordStrengthText()</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="confirmPassword">Şifre Tekrar</label>
+                        <InputText id="confirmPassword" type="password" @bind-Value="registerModel.ConfirmPassword" class="form-control" placeholder="Şifrenizi tekrar girin" />
+                        <ValidationMessage For="@(() => registerModel.ConfirmPassword)" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="birthDate">Doğum Tarihi</label>
+                        <InputDate id="birthDate" @bind-Value="registerModel.BirthDate" class="form-control" />
+                        <ValidationMessage For="@(() => registerModel.BirthDate)" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="gender">Cinsiyet</label>
+                        <InputSelect id="gender" @bind-Value="registerModel.Gender" class="form-control">
+                            <option value="">Seçiniz</option>
+                            <option value="Erkek">Erkek</option>
+                            <option value="Kadın">Kadın</option>
+                            <option value="Diğer">Diğer</option>
+                        </InputSelect>
+                        <ValidationMessage For="@(() => registerModel.Gender)" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-container">
+                    <InputCheckbox @bind-Value="registerModel.AcceptTerms" />
+                    <span class="checkmark"></span>
+                    <a href="/terms" target="_blank">Kullanım Şartları</a> ve <a href="/privacy" target="_blank">Gizlilik Politikası</a>'nı okudum ve kabul ediyorum
+                </label>
+                <ValidationMessage For="@(() => registerModel.AcceptTerms)" />
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-container">
+                    <InputCheckbox @bind-Value="registerModel.AcceptMarketing" />
+                    <span class="checkmark"></span>
+                    Kampanya ve fırsatlardan haberdar olmak istiyorum
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" disabled="@isLoading">
+                @if (isLoading)
+                {
+                    <i class="fa fa-spinner fa-spin"></i>
+                    <span>Hesap oluşturuluyor...</span>
+                }
+                else
+                {
+                    <span>Hesap Oluştur</span>
+                }
+            </button>
+        </EditForm>
+
+        <div class="register-footer">
+            <p>
+                Zaten hesabınız var mı? <a href="/login">Giriş yapın</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .register-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+    }
+
+    .register-container {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .register-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .register-header h2 {
+        color: #333;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .register-header p {
+        color: #666;
+        margin: 0;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e1e5e9;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .password-input {
+        position: relative;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #666;
+        cursor: pointer;
+        padding: 0;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .password-strength {
+        margin-top: 5px;
+    }
+
+    .strength-bar {
+        height: 4px;
+        border-radius: 2px;
+        transition: all 0.3s;
+        margin-bottom: 5px;
+    }
+
+    .strength-weak { background: #dc3545; width: 33%; }
+    .strength-medium { background: #ffc107; width: 66%; }
+    .strength-strong { background: #28a745; width: 100%; }
+
+    .checkbox-container {
+        display: flex;
+        align-items: flex-start;
+        cursor: pointer;
+        font-size: 14px;
+        color: #666;
+        line-height: 1.4;
+    }
+
+    .checkbox-container input {
+        margin-right: 8px;
+        margin-top: 2px;
+    }
+
+    .checkbox-container a {
+        color: #667eea;
+        text-decoration: none;
+    }
+
+    .checkbox-container a:hover {
+        text-decoration: underline;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .alert {
+        padding: 12px 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+    }
+
+    .alert-danger {
+        background: #fee;
+        border: 1px solid #fcc;
+        color: #c33;
+    }
+
+    .alert-success {
+        background: #efe;
+        border: 1px solid #cfc;
+        color: #3c3;
+    }
+
+    .alert i {
+        margin-right: 8px;
+    }
+
+    .register-footer {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+
+    .register-footer p {
+        margin: 0;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .register-footer a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .register-footer a:hover {
+        text-decoration: underline;
+    }
+
+    .validation-message {
+        color: #c33;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    @@media (max-width: 768px) {
+        .register-container {
+            padding: 30px 20px;
+        }
+    }
+</style>
+
+@code {
+    private RegisterDto registerModel = new();
+    private string? errorMessage;
+    private string? successMessage;
+    private bool isLoading = false;
+    private bool showPassword = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Zaten giriş yapmışsa ana sayfaya yönlendir
+        if (await AuthStateService.IsAuthenticatedAsync())
+        {
+            Navigation.NavigateTo("/");
+        }
+    }
+
+    private async Task HandleRegister()
+    {
+        try
+        {
+            isLoading = true;
+            errorMessage = null;
+            successMessage = null;
+            StateHasChanged();
+
+            var response = await AuthApiService.RegisterAsync(registerModel);
+
+            if (response.Success)
+            {
+                successMessage = "Hesabınız başarıyla oluşturuldu! E-posta adresinizi kontrol ederek hesabınızı onaylayın.";
+                
+                // 3 saniye sonra login sayfasına yönlendir
+                await Task.Delay(3000);
+                Navigation.NavigateTo("/login");
+            }
+            else
+            {
+                errorMessage = response.Message ?? "Kayıt işlemi sırasında bir hata oluştu";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Kayıt işlemi sırasında bir hata oluştu. Lütfen tekrar deneyin.";
+            Console.WriteLine($"Register error: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void TogglePassword()
+    {
+        showPassword = !showPassword;
+    }
+
+    private string GetPasswordStrengthClass()
+    {
+        var strength = GetPasswordStrength(registerModel.Password);
+        return strength switch
+        {
+            1 => "strength-weak",
+            2 => "strength-medium",
+            3 => "strength-strong",
+            _ => ""
+        };
+    }
+
+    private string GetPasswordStrengthText()
+    {
+        var strength = GetPasswordStrength(registerModel.Password);
+        return strength switch
+        {
+            1 => "Zayıf şifre",
+            2 => "Orta güçlükte şifre",
+            3 => "Güçlü şifre",
+            _ => "Şifre girin"
+        };
+    }
+
+    private int GetPasswordStrength(string password)
+    {
+        if (string.IsNullOrEmpty(password))
+            return 0;
+
+        int score = 0;
+        
+        if (password.Length >= 8) score++;
+        if (password.Any(char.IsUpper)) score++;
+        if (password.Any(char.IsLower)) score++;
+        if (password.Any(char.IsDigit)) score++;
+        if (password.Any(c => !char.IsLetterOrDigit(c))) score++;
+
+        return score switch
+        {
+            >= 4 => 3,
+            >= 2 => 2,
+            >= 1 => 1,
+            _ => 0
+        };
+    }
+}

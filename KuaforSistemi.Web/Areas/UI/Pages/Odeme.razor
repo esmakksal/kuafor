@@ -1,0 +1,695 @@
+@page "/odeme"
+@page "/checkout"
+@using KuaforSistemi.Web.Services
+@using KuaforSistemi.Core.DTOs
+@inject ISepetApiService SepetApiService
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+@layout KuaforSistemi.Web.Areas.UI.Shared._UILayout
+
+<PageTitle>Ödeme - Kuaför Sistemi</PageTitle>
+
+<KuaforSistemi.Web.Components.AuthGuard>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item"><a href="/sepet">Sepetim</a></li>
+                    <li class="breadcrumb-item active">Ödeme</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Checkout Steps -->
+    <div class="checkout-steps mb-4">
+        <div class="step completed">
+            <div class="step-number">1</div>
+            <div class="step-title">Sepet</div>
+        </div>
+        <div class="step active">
+            <div class="step-number">2</div>
+            <div class="step-title">Ödeme</div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-title">Onay</div>
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="text-center py-5">
+            <i class="fa fa-spinner fa-spin fa-3x text-primary"></i>
+            <p class="mt-3">Ödeme bilgileri yükleniyor...</p>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger">
+            <i class="fa fa-exclamation-triangle me-2"></i>
+            @errorMessage
+        </div>
+    }
+    else if (!sepetItems.Any())
+    {
+        <div class="alert alert-warning text-center">
+            <h4>Sepetiniz Boş</h4>
+            <p>Ödeme yapabilmek için sepetinizde ürün bulunmalıdır.</p>
+            <a href="/Magaza" class="btn btn-primary">Alışverişe Başla</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <!-- Ödeme Formu -->
+            <div class="col-lg-8">
+                <EditForm Model="odemeModel" OnValidSubmit="HandlePayment" class="checkout-form">
+                    <DataAnnotationsValidator />
+
+                    <!-- Teslimat Adresi -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-map-marker-alt me-2"></i>Teslimat Adresi
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Ad Soyad</label>
+                                        <InputText @bind-Value="odemeModel.TeslimatAdresi.AdSoyad" class="form-control" placeholder="Ad Soyad" />
+                                        <ValidationMessage For="@(() => odemeModel.TeslimatAdresi.AdSoyad)" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Telefon</label>
+                                        <InputText @bind-Value="odemeModel.TeslimatAdresi.Telefon" class="form-control" placeholder="Telefon" />
+                                        <ValidationMessage For="@(() => odemeModel.TeslimatAdresi.Telefon)" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Adres</label>
+                                <InputTextArea @bind-Value="odemeModel.TeslimatAdresi.Adres" class="form-control" rows="3" placeholder="Tam adres" />
+                                <ValidationMessage For="@(() => odemeModel.TeslimatAdresi.Adres)" />
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Şehir</label>
+                                        <InputText @bind-Value="odemeModel.TeslimatAdresi.Sehir" class="form-control" placeholder="Şehir" />
+                                        <ValidationMessage For="@(() => odemeModel.TeslimatAdresi.Sehir)" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>İlçe</label>
+                                        <InputText @bind-Value="odemeModel.TeslimatAdresi.Ilce" class="form-control" placeholder="İlçe" />
+                                        <ValidationMessage For="@(() => odemeModel.TeslimatAdresi.Ilce)" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Posta Kodu</label>
+                                        <InputText @bind-Value="odemeModel.TeslimatAdresi.PostaKodu" class="form-control" placeholder="Posta Kodu" />
+                                        <ValidationMessage For="@(() => odemeModel.TeslimatAdresi.PostaKodu)" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ödeme Yöntemi -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-credit-card me-2"></i>Ödeme Yöntemi
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="payment-methods">
+                                <div class="form-check payment-method">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" 
+                                           @onchange="@(() => odemeModel.OdemeYontemi = "KrediKarti")" checked="@(odemeModel.OdemeYontemi == "KrediKarti")">
+                                    <label class="form-check-label" for="creditCard">
+                                        <i class="fas fa-credit-card me-2"></i>
+                                        <span>Kredi/Banka Kartı</span>
+                                        <div class="card-logos">
+                                            <i class="fab fa-cc-visa"></i>
+                                            <i class="fab fa-cc-mastercard"></i>
+                                            <i class="fab fa-cc-amex"></i>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="form-check payment-method">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="bankTransfer" 
+                                           @onchange="@(() => odemeModel.OdemeYontemi = "HavaleEFT")">
+                                    <label class="form-check-label" for="bankTransfer">
+                                        <i class="fas fa-university me-2"></i>
+                                        <span>Havale/EFT</span>
+                                        <small class="text-muted d-block">%3 indirim</small>
+                                    </label>
+                                </div>
+                                <div class="form-check payment-method">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="cashOnDelivery" 
+                                           @onchange="@(() => odemeModel.OdemeYontemi = "KapidaOdeme")">
+                                    <label class="form-check-label" for="cashOnDelivery">
+                                        <i class="fas fa-hand-holding-usd me-2"></i>
+                                        <span>Kapıda Ödeme</span>
+                                        <small class="text-muted d-block">+₺5 ek ücret</small>
+                                    </label>
+                                </div>
+                            </div>
+
+                            @if (odemeModel.OdemeYontemi == "KrediKarti")
+                            {
+                                <div class="credit-card-form mt-4">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Kart Üzerindeki İsim</label>
+                                                <InputText @bind-Value="odemeModel.KartBilgileri.KartSahibi" class="form-control" placeholder="Kart üzerindeki isim" />
+                                                <ValidationMessage For="@(() => odemeModel.KartBilgileri.KartSahibi)" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="form-group">
+                                                <label>Kart Numarası</label>
+                                                <InputText @bind-Value="odemeModel.KartBilgileri.KartNumarasi" class="form-control" placeholder="1234 5678 9012 3456" />
+                                                <ValidationMessage For="@(() => odemeModel.KartBilgileri.KartNumarasi)" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>CVV</label>
+                                                <InputText @bind-Value="odemeModel.KartBilgileri.CVV" class="form-control" placeholder="123" />
+                                                <ValidationMessage For="@(() => odemeModel.KartBilgileri.CVV)" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Son Kullanma Ay</label>
+                                                <InputSelect @bind-Value="odemeModel.KartBilgileri.SonKullanmaAy" class="form-control">
+                                                    <option value="">Ay</option>
+                                                    @for (int i = 1; i <= 12; i++)
+                                                    {
+                                                        <option value="@i.ToString("D2")">@i.ToString("D2")</option>
+                                                    }
+                                                </InputSelect>
+                                                <ValidationMessage For="@(() => odemeModel.KartBilgileri.SonKullanmaAy)" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Son Kullanma Yıl</label>
+                                                <InputSelect @bind-Value="odemeModel.KartBilgileri.SonKullanmaYil" class="form-control">
+                                                    <option value="">Yıl</option>
+                                                    @for (int i = DateTime.Now.Year; i <= DateTime.Now.Year + 10; i++)
+                                                    {
+                                                        <option value="@i">@i</option>
+                                                    }
+                                                </InputSelect>
+                                                <ValidationMessage For="@(() => odemeModel.KartBilgileri.SonKullanmaYil)" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Sipariş Notu -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-sticky-note me-2"></i>Sipariş Notu (Opsiyonel)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <InputTextArea @bind-Value="odemeModel.SiparisNotu" class="form-control" rows="3" 
+                                         placeholder="Siparişiniz hakkında özel bir notunuz varsa buraya yazabilirsiniz..." />
+                        </div>
+                    </div>
+
+                    <!-- Sözleşmeler -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="form-check">
+                                <InputCheckbox @bind-Value="odemeModel.SozlesmeleriKabulEdiyorum" class="form-check-input" id="agreements" />
+                                <label class="form-check-label" for="agreements">
+                                    <a href="/terms" target="_blank">Kullanım Şartları</a>, 
+                                    <a href="/privacy" target="_blank">Gizlilik Politikası</a> ve 
+                                    <a href="/distance-selling" target="_blank">Mesafeli Satış Sözleşmesi</a>'ni okudum ve kabul ediyorum.
+                                </label>
+                                <ValidationMessage For="@(() => odemeModel.SozlesmeleriKabulEdiyorum)" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success btn-lg px-5" disabled="@isProcessing">
+                            @if (isProcessing)
+                            {
+                                <i class="fa fa-spinner fa-spin me-2"></i>
+                                <span>Ödeme İşleniyor...</span>
+                            }
+                            else
+                            {
+                                <i class="fas fa-lock me-2"></i>
+                                <span>Güvenli Ödeme Yap - ₺@GetTotal().ToString("N2")</span>
+                            }
+                        </button>
+                    </div>
+                </EditForm>
+            </div>
+
+            <!-- Sipariş Özeti -->
+            <div class="col-lg-4">
+                <div class="order-summary sticky-top">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-receipt me-2"></i>Sipariş Özeti
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="order-items">
+                                @foreach (var item in sepetItems)
+                                {
+                                    <div class="order-item">
+                                        <div class="item-image">
+                                            <img src="@(string.IsNullOrEmpty(item.UrunResimUrl) ? "/images/default-product.jpg" : item.UrunResimUrl)" 
+                                                 alt="@item.UrunAdi" class="img-fluid">
+                                        </div>
+                                        <div class="item-details">
+                                            <h6>@item.UrunAdi</h6>
+                                            <small class="text-muted">Adet: @item.Miktar</small>
+                                        </div>
+                                        <div class="item-price">
+                                            <strong>₺@item.ToplamFiyat.ToString("N2")</strong>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            
+                            <hr>
+                            
+                            <div class="summary-row">
+                                <span>Ara Toplam</span>
+                                <span>₺@GetSubTotal().ToString("N2")</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Kargo</span>
+                                <span>₺@GetShippingCost().ToString("N2")</span>
+                            </div>
+                            @if (GetDiscount() > 0)
+                            {
+                                <div class="summary-row text-success">
+                                    <span>İndirim</span>
+                                    <span>-₺@GetDiscount().ToString("N2")</span>
+                                </div>
+                            }
+                            <hr>
+                            <div class="summary-row total-row">
+                                <strong>Toplam</strong>
+                                <strong>₺@GetTotal().ToString("N2")</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Güvenlik Bilgileri -->
+                    <div class="security-info mt-3">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <div class="security-badges">
+                                    <i class="fas fa-shield-alt text-success fa-2x mb-2"></i>
+                                    <h6>Güvenli Ödeme</h6>
+                                    <small class="text-muted">
+                                        256-bit SSL şifreleme ile korumalı ödeme sistemi
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+</KuaforSistemi.Web.Components.AuthGuard>
+
+<style>
+    .checkout-steps {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 2rem;
+        background: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        flex: 1;
+        max-width: 150px;
+    }
+
+    .step:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 20px;
+        right: -50%;
+        width: 100%;
+        height: 2px;
+        background: #e9ecef;
+        z-index: 0;
+    }
+
+    .step.completed::after,
+    .step.active::after {
+        background: #28a745;
+    }
+
+    .step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e9ecef;
+        color: #6c757d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .step.completed .step-number {
+        background: #28a745;
+        color: white;
+    }
+
+    .step.active .step-number {
+        background: #007bff;
+        color: white;
+    }
+
+    .step-title {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #6c757d;
+    }
+
+    .step.completed .step-title,
+    .step.active .step-title {
+        color: #333;
+    }
+
+    .checkout-form .card {
+        border: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+    }
+
+    .checkout-form .card-header {
+        background: #f8f9fa;
+        border-bottom: 1px solid #e9ecef;
+        border-radius: 15px 15px 0 0 !important;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 0.75rem;
+        transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .payment-methods {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .payment-method {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 1rem;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+
+    .payment-method:hover {
+        border-color: #007bff;
+        background: #f8f9ff;
+    }
+
+    .payment-method .form-check-input:checked ~ .form-check-label {
+        color: #007bff;
+    }
+
+    .payment-method .form-check-input:checked {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .payment-method .form-check-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        cursor: pointer;
+        margin-bottom: 0;
+    }
+
+    .card-logos i {
+        font-size: 1.5rem;
+        margin-left: 0.5rem;
+        opacity: 0.7;
+    }
+
+    .credit-card-form {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 10px;
+    }
+
+    .order-summary .card {
+        border: none;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+    }
+
+    .order-item {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .order-item:last-child {
+        border-bottom: none;
+    }
+
+    .item-image {
+        width: 50px;
+        height: 50px;
+        margin-right: 1rem;
+    }
+
+    .item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 5px;
+    }
+
+    .item-details {
+        flex: 1;
+    }
+
+    .item-details h6 {
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+        color: #333;
+    }
+
+    .item-price {
+        font-weight: 600;
+        color: #007bff;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .total-row {
+        font-size: 1.2rem;
+        margin-bottom: 0;
+    }
+
+    .security-info .card {
+        border: 1px solid #e9ecef;
+    }
+
+    .breadcrumb {
+        background: none;
+        padding: 0;
+        margin-bottom: 1rem;
+    }
+
+    .breadcrumb-item a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    .breadcrumb-item a:hover {
+        text-decoration: underline;
+    }
+
+    @@media (max-width: 768px) {
+        .checkout-steps {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .step::after {
+            display: none;
+        }
+        
+        .order-summary {
+            margin-top: 2rem;
+        }
+    }
+</style>
+
+@code {
+    private List<SepetItemDto> sepetItems = new();
+    private OdemeDto odemeModel = new() { OdemeYontemi = "KrediKarti" };
+    private bool isLoading = true;
+    private bool isProcessing = false;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSepet();
+    }
+
+    private async Task LoadSepet()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            var response = await SepetApiService.GetSepetAsync();
+            
+            if (response.Success && response.Data != null)
+            {
+                sepetItems = response.Data;
+                errorMessage = null;
+            }
+            else
+            {
+                errorMessage = response.Message ?? "Sepet yüklenirken bir hata oluştu";
+                sepetItems = new List<SepetItemDto>();
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Sepet yüklenirken bir hata oluştu";
+            sepetItems = new List<SepetItemDto>();
+            Console.WriteLine($"Error loading cart: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task HandlePayment()
+    {
+        try
+        {
+            isProcessing = true;
+            StateHasChanged();
+
+            // Ödeme işlemi simülasyonu
+            await Task.Delay(3000);
+
+            // Başarılı ödeme sonrası sipariş onay sayfasına yönlendir
+            Navigation.NavigateTo($"/siparis-onay/{Guid.NewGuid()}");
+        }
+        catch (Exception ex)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Ödeme işlemi sırasında bir hata oluştu. Lütfen tekrar deneyin.");
+            Console.WriteLine($"Payment error: {ex.Message}");
+        }
+        finally
+        {
+            isProcessing = false;
+            StateHasChanged();
+        }
+    }
+
+    private decimal GetSubTotal()
+    {
+        return sepetItems.Sum(x => x.ToplamFiyat);
+    }
+
+    private decimal GetShippingCost()
+    {
+        if (odemeModel.OdemeYontemi == "KapidaOdeme")
+            return GetSubTotal() >= 100 ? 5 : 20; // Kapıda ödeme +5₺ ek ücret
+        
+        return GetSubTotal() >= 100 ? 0 : 15;
+    }
+
+    private decimal GetDiscount()
+    {
+        if (odemeModel.OdemeYontemi == "HavaleEFT")
+            return GetSubTotal() * 0.03m; // %3 indirim
+        
+        return 0;
+    }
+
+    private decimal GetTotal()
+    {
+        return GetSubTotal() + GetShippingCost() - GetDiscount();
+    }
+}

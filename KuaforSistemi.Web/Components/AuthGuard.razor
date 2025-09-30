@@ -1,0 +1,86 @@
+@using KuaforSistemi.Web.Services
+@inject IAuthStateService AuthStateService
+@inject NavigationManager Navigation
+
+@if (isLoading)
+{
+    <div class="auth-loading">
+        <div class="spinner">
+            <i class="fa fa-spinner fa-spin fa-2x"></i>
+        </div>
+        <p>Yetkilendirme kontrol ediliyor...</p>
+    </div>
+}
+else if (isAuthenticated)
+{
+    @ChildContent
+}
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string RedirectTo { get; set; } = "/login";
+
+    private bool isAuthenticated = false;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        AuthStateService.AuthStateChanged += OnAuthStateChanged;
+        await CheckAuthStatus();
+    }
+
+    private async Task CheckAuthStatus()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        isAuthenticated = await AuthStateService.IsAuthenticatedAsync();
+        
+        if (!isAuthenticated)
+        {
+            Navigation.NavigateTo(RedirectTo);
+            return;
+        }
+
+        isLoading = false;
+        StateHasChanged();
+    }
+
+    private async void OnAuthStateChanged(bool authenticated)
+    {
+        isAuthenticated = authenticated;
+        
+        if (!authenticated)
+        {
+            Navigation.NavigateTo(RedirectTo);
+        }
+        
+        await InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        AuthStateService.AuthStateChanged -= OnAuthStateChanged;
+    }
+}
+
+<style>
+    .auth-loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+        text-align: center;
+    }
+
+    .spinner {
+        margin-bottom: 20px;
+        color: #667eea;
+    }
+
+    .auth-loading p {
+        color: #666;
+        font-size: 14px;
+    }
+</style>

@@ -1,0 +1,300 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<!-- Dashboard Content -->
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+
+            <!-- start page title -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                        <h4 class="mb-sm-0 font-size-18">Dashboard</h4>
+
+                        <div class="page-title-right">
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item"><a href="javascript: void(0);">Kuaför Sistemi</a></li>
+                                <li class="breadcrumb-item active">Dashboard</li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- end page title -->
+
+            <div class="row">
+                <div class="col-xl-3 col-md-6">
+                    <!-- card -->
+                    <div class="card card-h-100">
+                        <!-- card body -->
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-6">
+                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Toplam Ürün</span>
+                                    <h4 class="mb-3">
+                                        <span class="counter-value" data-target="865">0</span>
+                                    </h4>
+                                </div>
+                                <div class="col-6">
+                                    <div id="mini-chart1" data-colors='["#5156be"]' class="apex-charts mb-2"></div>
+                                </div>
+                            </div>
+                            <div class="text-nowrap">
+                                <span class="badge badge-soft-success text-success">+$20.9k</span>
+                                <span class="ms-1 text-muted font-size-13">Bu Ay</span>
+                            </div>
+                        </div><!-- end card body -->
+                    </div><!-- end card -->
+                </div><!-- end col -->
+
+                <div class="col-xl-3 col-md-6">
+                    <!-- card -->
+                    <div class="card card-h-100">
+                        <!-- card body -->
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-6">
+                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Aktif Siparişler</span>
+                                    <h4 class="mb-3">
+                                        <span class="counter-value" data-target="248">0</span>
+                                    </h4>
+                                </div>
+                                <div class="col-6">
+                                    <div id="mini-chart2" data-colors='["#34c38f"]' class="apex-charts mb-2"></div>
+                                </div>
+                            </div>
+                            <div class="text-nowrap">
+                                <span class="badge badge-soft-danger text-danger">-29 Sipariş</span>
+                                <span class="ms-1 text-muted font-size-13">Bu Ay</span>
+                            </div>
+                        </div><!-- end card body -->
+                    </div><!-- end card -->
+                </div><!-- end col-->
+
+                <div class="col-xl-3 col-md-6">
+                    <!-- card -->
+                    <div class="card card-h-100">
+                        <!-- card body -->
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-6">
+                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Toplam Müşteri</span>
+                                    <h4 class="mb-3">
+                                        <span class="counter-value" data-target="1596">0</span>
+                                    </h4>
+                                </div>
+                                <div class="col-6">
+                                    <div id="mini-chart3" data-colors='["#f1b44c"]' class="apex-charts mb-2"></div>
+                                </div>
+                            </div>
+                            <div class="text-nowrap">
+                                <span class="badge badge-soft-success text-success">+ 1.8%</span>
+                                <span class="ms-1 text-muted font-size-13">Bu Ay</span>
+                            </div>
+                        </div><!-- end card body -->
+                    </div><!-- end card -->
+                </div><!-- end col -->
+
+                <div class="col-xl-3 col-md-6">
+                    <!-- card -->
+                    <div class="card card-h-100">
+                        <!-- card body -->
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-6">
+                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Aylık Gelir</span>
+                                    <h4 class="mb-3">
+                                        ₺<span class="counter-value" data-target="18745">0</span>
+                                    </h4>
+                                </div>
+                                <div class="col-6">
+                                    <div id="mini-chart4" data-colors='["#f46a6a"]' class="apex-charts mb-2"></div>
+                                </div>
+                            </div>
+                            <div class="text-nowrap">
+                                <span class="badge badge-soft-success text-success">+₺2.8k</span>
+                                <span class="ms-1 text-muted font-size-13">Bu Ay</span>
+                            </div>
+                        </div><!-- end card body -->
+                    </div><!-- end card -->
+                </div><!-- end col -->
+            </div><!-- end row-->
+
+            <div class="row">
+                <div class="col-xl-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title mb-0">Satış Grafiği</h4>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="lineChart" class="chartjs-chart" data-colors='["#5156be", "#34c38f"]'></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title mb-0">En Çok Satan Ürünler</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-centered table-nowrap table-hover mb-0">
+                                    <tbody>
+                                        <tr>
+                                            <td style="width: 60px;">
+                                                <div class="avatar-sm">
+                                                    <span class="avatar-title rounded-circle bg-primary bg-soft text-primary font-size-16">
+                                                        1
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <h6 class="mb-0">Şampuan Premium</h6>
+                                                <p class="text-muted font-size-13 mb-0">Saç Bakım</p>
+                                            </td>
+                                            <td>₺125.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="avatar-sm">
+                                                    <span class="avatar-title rounded-circle bg-primary bg-soft text-primary font-size-16">
+                                                        2
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <h6 class="mb-0">Saç Kremi Onarıcı</h6>
+                                                <p class="text-muted font-size-13 mb-0">Saç Bakım</p>
+                                            </td>
+                                            <td>₺89.50</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="avatar-sm">
+                                                    <span class="avatar-title rounded-circle bg-primary bg-soft text-primary font-size-16">
+                                                        3
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <h6 class="mb-0">Saç Boyası</h6>
+                                                <p class="text-muted font-size-13 mb-0">Renklendirme</p>
+                                            </td>
+                                            <td>₺245.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="avatar-sm">
+                                                    <span class="avatar-title rounded-circle bg-primary bg-soft text-primary font-size-16">
+                                                        4
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <h6 class="mb-0">Saç Spreyi</h6>
+                                                <p class="text-muted font-size-13 mb-0">Styling</p>
+                                            </td>
+                                            <td>₺67.25</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title mb-0">Son Siparişler</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table align-middle table-nowrap table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th scope="col" style="width: 70px;">#</th>
+                                            <th scope="col">Müşteri</th>
+                                            <th scope="col">Ürün</th>
+                                            <th scope="col">Tarih</th>
+                                            <th scope="col">Tutar</th>
+                                            <th scope="col">Durum</th>
+                                            <th scope="col">İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">
+                                                <div class="form-check font-size-16">
+                                                    <input class="form-check-input" type="checkbox" id="ordercheck1">
+                                                    <label class="form-check-label" for="ordercheck1"></label>
+                                                </div>
+                                            </th>
+                                            <td>
+                                                <img src="/assets/images/users/avatar-1.jpg" alt="" class="avatar-xs rounded-circle me-2">
+                                                <a href="#" class="text-body fw-bold">Ayşe Yılmaz</a>
+                                            </td>
+                                            <td>Şampuan Premium</td>
+                                            <td>
+                                                22 Eyl, 2025
+                                            </td>
+                                            <td>
+                                                ₺125.00
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-pill badge-soft-success font-size-11">Tamamlandı</span>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex gap-3">
+                                                    <a href="javascript:void(0);" class="text-success"><i class="mdi mdi-pencil font-size-18"></i></a>
+                                                    <a href="javascript:void(0);" class="text-danger"><i class="mdi mdi-delete font-size-18"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">
+                                                <div class="form-check font-size-16">
+                                                    <input class="form-check-input" type="checkbox" id="ordercheck2">
+                                                    <label class="form-check-label" for="ordercheck2"></label>
+                                                </div>
+                                            </th>
+                                            <td>
+                                                <img src="/assets/images/users/avatar-2.jpg" alt="" class="avatar-xs rounded-circle me-2">
+                                                <a href="#" class="text-body fw-bold">Mehmet Kaya</a>
+                                            </td>
+                                            <td>Saç Kremi Onarıcı</td>
+                                            <td>
+                                                21 Eyl, 2025
+                                            </td>
+                                            <td>
+                                                ₺89.50
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-pill badge-soft-warning font-size-11">Beklemede</span>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex gap-3">
+                                                    <a href="javascript:void(0);" class="text-success"><i class="mdi mdi-pencil font-size-18"></i></a>
+                                                    <a href="javascript:void(0);" class="text-danger"><i class="mdi mdi-delete font-size-18"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- container-fluid -->
+    </div>
+    <!-- End Page-content -->
+</div>
+<!-- end main content-->

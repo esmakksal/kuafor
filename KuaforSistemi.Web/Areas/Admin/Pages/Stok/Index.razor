@@ -1,0 +1,890 @@
+@page "/admin/stok"
+@layout KuaforSistemi.Web.Areas.Admin.Shared._AdminLayout
+@* Stok Yönetimi *@
+
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="page-title">Stok Yönetimi</h1>
+            <p class="page-subtitle">Ürün stoklarını takip edin ve yönetin</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/Admin">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Stok</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <div class="btn-group me-2" role="group">
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#stockInModal">
+                    <i class="fas fa-plus me-2"></i>Stok Girişi
+                </button>
+                <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#stockOutModal">
+                    <i class="fas fa-minus me-2"></i>Stok Çıkışı
+                </button>
+                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#stockCountModal">
+                    <i class="fas fa-clipboard-list me-2"></i>Stok Sayımı
+                </button>
+            </div>
+            <div class="btn-group" role="group">
+                <button class="btn btn-outline-primary" onclick="exportStockReport()">
+                    <i class="fas fa-file-excel me-1"></i>Rapor
+                </button>
+                <button class="btn btn-outline-secondary" onclick="printStockList()">
+                    <i class="fas fa-print me-1"></i>Yazdır
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Toplam Ürün
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">1,245</div>
+                        <div class="text-xs text-success">
+                            <i class="fas fa-arrow-up"></i> 156 aktif
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-boxes fa-2x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Toplam Stok Değeri
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">₺485,750</div>
+                        <div class="text-xs text-success">
+                            <i class="fas fa-arrow-up"></i> %8.2 artış
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-lira-sign fa-2x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Düşük Stok Uyarısı
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+                        <div class="text-xs text-warning">
+                            <i class="fas fa-exclamation-triangle"></i> Acil: 5
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-exclamation-triangle fa-2x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-danger shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                            Stokta Yok
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">7</div>
+                        <div class="text-xs text-danger">
+                            <i class="fas fa-times-circle"></i> Kritik
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-times-circle fa-2x text-danger"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Alerts -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <strong>Dikkat!</strong> 5 ürünün stok seviyesi kritik seviyede. 
+            <a href="#" class="alert-link" onclick="showCriticalStock()">Detayları görüntüle</a>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Filtreler ve Arama</h6>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="form-label">Ürün Adı/Kodu</label>
+                    <input type="text" class="form-control" id="searchProduct" placeholder="Ürün ara...">
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="form-label">Kategori</label>
+                    <select class="form-control" id="filterCategory">
+                        <option value="">Tüm Kategoriler</option>
+                        <option value="1">Saç Bakım</option>
+                        <option value="2">Saç Boyası</option>
+                        <option value="3">Cilt Bakım</option>
+                        <option value="4">Makyaj</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="form-label">Marka</label>
+                    <select class="form-control" id="filterBrand">
+                        <option value="">Tüm Markalar</option>
+                        <option value="1">L'Oreal</option>
+                        <option value="2">Wella</option>
+                        <option value="3">Schwarzkopf</option>
+                        <option value="4">Matrix</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="form-label">Stok Durumu</label>
+                    <select class="form-control" id="filterStockStatus">
+                        <option value="">Tümü</option>
+                        <option value="normal">Normal</option>
+                        <option value="low">Düşük Stok</option>
+                        <option value="out">Stokta Yok</option>
+                        <option value="high">Yüksek Stok</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="form-label">&nbsp;</label>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" onclick="filterStock()">
+                            <i class="fas fa-search me-1"></i>Filtrele
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearFilters()">
+                            <i class="fas fa-times me-1"></i>Temizle
+                        </button>
+                        <button class="btn btn-info" onclick="refreshStock()">
+                            <i class="fas fa-sync-alt me-1"></i>Yenile
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stock List -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">Stok Listesi</h6>
+        <div class="dropdown no-arrow">
+            <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right shadow">
+                <a class="dropdown-item" href="#" onclick="bulkStockUpdate()">
+                    <i class="fas fa-edit me-2"></i>Toplu Güncelleme
+                </a>
+                <a class="dropdown-item" href="#" onclick="exportToExcel()">
+                    <i class="fas fa-file-excel me-2"></i>Excel'e Aktar
+                </a>
+                <a class="dropdown-item" href="#" onclick="generateBarcode()">
+                    <i class="fas fa-barcode me-2"></i>Barkod Oluştur
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="stockTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>
+                            <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                        </th>
+                        <th>Ürün</th>
+                        <th>Kategori</th>
+                        <th>Marka</th>
+                        <th>Mevcut Stok</th>
+                        <th>Min. Stok</th>
+                        <th>Birim Fiyat</th>
+                        <th>Toplam Değer</th>
+                        <th>Durum</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="stock-checkbox" value="1">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img class="rounded me-3" src="/images/products/loreal-sampuan.jpg" 
+                                     style="width: 40px; height: 40px; object-fit: cover;" 
+                                     onerror="this.src='/images/default-product.jpg'">
+                                <div>
+                                    <div class="font-weight-bold">L'Oreal Şampuan</div>
+                                    <div class="text-muted small">LOR-SMP-001</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Saç Bakım</td>
+                        <td>L'Oreal</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <span class="font-weight-bold me-2">25</span>
+                                <div class="progress" style="width: 60px; height: 8px;">
+                                    <div class="progress-bar bg-success" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>10</td>
+                        <td>₺45.50</td>
+                        <td>₺1,137.50</td>
+                        <td><span class="badge bg-success">Normal</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-info" onclick="viewStockDetails(1)" title="Detay">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-success" onclick="addStock(1)" title="Stok Ekle">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="btn btn-sm btn-warning" onclick="removeStock(1)" title="Stok Çıkar">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <button class="btn btn-sm btn-secondary" onclick="editStock(1)" title="Düzenle">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="stock-checkbox" value="2">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img class="rounded me-3" src="/images/products/wella-boya.jpg" 
+                                     style="width: 40px; height: 40px; object-fit: cover;" 
+                                     onerror="this.src='/images/default-product.jpg'">
+                                <div>
+                                    <div class="font-weight-bold">Wella Saç Boyası</div>
+                                    <div class="text-muted small">WEL-BOY-002</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Saç Boyası</td>
+                        <td>Wella</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <span class="font-weight-bold me-2 text-warning">5</span>
+                                <div class="progress" style="width: 60px; height: 8px;">
+                                    <div class="progress-bar bg-warning" style="width: 33%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>15</td>
+                        <td>₺125.00</td>
+                        <td>₺625.00</td>
+                        <td><span class="badge bg-warning">Düşük Stok</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-info" onclick="viewStockDetails(2)" title="Detay">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-success" onclick="addStock(2)" title="Stok Ekle">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="btn btn-sm btn-warning" onclick="removeStock(2)" title="Stok Çıkar">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <button class="btn btn-sm btn-secondary" onclick="editStock(2)" title="Düzenle">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="stock-checkbox" value="3">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img class="rounded me-3" src="/images/products/schwarzkopf-maske.jpg" 
+                                     style="width: 40px; height: 40px; object-fit: cover;" 
+                                     onerror="this.src='/images/default-product.jpg'">
+                                <div>
+                                    <div class="font-weight-bold">Schwarzkopf Maske</div>
+                                    <div class="text-muted small">SCH-MSK-003</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Saç Bakım</td>
+                        <td>Schwarzkopf</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <span class="font-weight-bold me-2 text-danger">0</span>
+                                <div class="progress" style="width: 60px; height: 8px;">
+                                    <div class="progress-bar bg-danger" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>5</td>
+                        <td>₺85.00</td>
+                        <td>₺0.00</td>
+                        <td><span class="badge bg-danger">Stokta Yok</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-info" onclick="viewStockDetails(3)" title="Detay">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-success" onclick="addStock(3)" title="Stok Ekle">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="btn btn-sm btn-warning" onclick="removeStock(3)" title="Stok Çıkar" disabled>
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <button class="btn btn-sm btn-secondary" onclick="editStock(3)" title="Düzenle">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="stock-checkbox" value="4">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img class="rounded me-3" src="/images/products/matrix-serum.jpg" 
+                                     style="width: 40px; height: 40px; object-fit: cover;" 
+                                     onerror="this.src='/images/default-product.jpg'">
+                                <div>
+                                    <div class="font-weight-bold">Matrix Serum</div>
+                                    <div class="text-muted small">MTX-SRM-004</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Saç Bakım</td>
+                        <td>Matrix</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <span class="font-weight-bold me-2">45</span>
+                                <div class="progress" style="width: 60px; height: 8px;">
+                                    <div class="progress-bar bg-success" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>20</td>
+                        <td>₺95.00</td>
+                        <td>₺4,275.00</td>
+                        <td><span class="badge bg-success">Normal</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-info" onclick="viewStockDetails(4)" title="Detay">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-success" onclick="addStock(4)" title="Stok Ekle">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="btn btn-sm btn-warning" onclick="removeStock(4)" title="Stok Çıkar">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <button class="btn btn-sm btn-secondary" onclick="editStock(4)" title="Düzenle">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Bulk Actions -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <div id="bulkActionsPanel" style="display: none;">
+                <span class="me-3">
+                    <span id="selectedCount">0</span> ürün seçildi
+                </span>
+                <button class="btn btn-sm btn-success me-2" onclick="bulkAddStock()">
+                    <i class="fas fa-plus me-1"></i>Toplu Stok Girişi
+                </button>
+                <button class="btn btn-sm btn-warning me-2" onclick="bulkRemoveStock()">
+                    <i class="fas fa-minus me-1"></i>Toplu Stok Çıkışı
+                </button>
+                <button class="btn btn-sm btn-info me-2" onclick="bulkUpdatePrice()">
+                    <i class="fas fa-tag me-1"></i>Fiyat Güncelle
+                </button>
+                <button class="btn btn-sm btn-secondary" onclick="bulkExport()">
+                    <i class="fas fa-download me-1"></i>Seçilenleri Aktar
+                </button>
+            </div>
+            
+            <!-- Pagination -->
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center mb-0">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Önceki</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Sonraki</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Stock Movement History -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Son Stok Hareketleri</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Tarih/Saat</th>
+                        <th>Ürün</th>
+                        <th>Hareket Tipi</th>
+                        <th>Miktar</th>
+                        <th>Önceki Stok</th>
+                        <th>Yeni Stok</th>
+                        <th>Kullanıcı</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="font-weight-bold">26.02.2024</div>
+                            <small class="text-muted">14:30</small>
+                        </td>
+                        <td>L'Oreal Şampuan</td>
+                        <td><span class="badge bg-success">Giriş</span></td>
+                        <td class="text-success">+10</td>
+                        <td>15</td>
+                        <td>25</td>
+                        <td>Admin</td>
+                        <td>Yeni sevkiyat</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="font-weight-bold">26.02.2024</div>
+                            <small class="text-muted">11:15</small>
+                        </td>
+                        <td>Wella Saç Boyası</td>
+                        <td><span class="badge bg-warning">Çıkış</span></td>
+                        <td class="text-warning">-3</td>
+                        <td>8</td>
+                        <td>5</td>
+                        <td>Ayşe Y.</td>
+                        <td>Müşteri satışı</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="font-weight-bold">25.02.2024</div>
+                            <small class="text-muted">16:45</small>
+                        </td>
+                        <td>Schwarzkopf Maske</td>
+                        <td><span class="badge bg-danger">Çıkış</span></td>
+                        <td class="text-danger">-2</td>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>Mehmet K.</td>
+                        <td>Hizmet kullanımı</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="text-center">
+            <a href="/Admin/Stok/Hareketler" class="btn btn-outline-primary btn-sm">
+                Tüm Hareketleri Görüntüle
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Stock In Modal -->
+<div class="modal fade" id="stockInModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Stok Girişi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="stockInForm">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Ürün *</label>
+                        <select class="form-control" name="urunId" required>
+                            <option value="">Ürün Seçin</option>
+                            <option value="1">L'Oreal Şampuan</option>
+                            <option value="2">Wella Saç Boyası</option>
+                            <option value="3">Schwarzkopf Maske</option>
+                            <option value="4">Matrix Serum</option>
+                        </select>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Miktar *</label>
+                                <input type="number" class="form-control" name="miktar" min="1" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Birim Maliyet</label>
+                                <input type="number" class="form-control" name="birimMaliyet" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label">Referans No</label>
+                        <input type="text" class="form-control" name="referansNo" placeholder="Fatura/Sevkiyat No">
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label">Açıklama</label>
+                        <textarea class="form-control" name="aciklama" rows="3" placeholder="Stok giriş açıklaması..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-success" onclick="saveStockIn()">Stok Girişi Yap</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stock Out Modal -->
+<div class="modal fade" id="stockOutModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Stok Çıkışı</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="stockOutForm">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Ürün *</label>
+                        <select class="form-control" name="urunId" required onchange="showCurrentStock()">
+                            <option value="">Ürün Seçin</option>
+                            <option value="1" data-stock="25">L'Oreal Şampuan (Mevcut: 25)</option>
+                            <option value="2" data-stock="5">Wella Saç Boyası (Mevcut: 5)</option>
+                            <option value="4" data-stock="45">Matrix Serum (Mevcut: 45)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Miktar *</label>
+                                <input type="number" class="form-control" name="miktar" min="1" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Mevcut Stok</label>
+                                <input type="text" class="form-control" id="currentStock" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label">Çıkış Nedeni *</label>
+                        <select class="form-control" name="cikisNedeni" required>
+                            <option value="">Neden Seçin</option>
+                            <option value="Satış">Müşteri Satışı</option>
+                            <option value="Hizmet">Hizmet Kullanımı</option>
+                            <option value="Fire">Fire/Kayıp</option>
+                            <option value="Transfer">Transfer</option>
+                            <option value="İade">İade</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label">Açıklama</label>
+                        <textarea class="form-control" name="aciklama" rows="3" placeholder="Stok çıkış açıklaması..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-warning" onclick="saveStockOut()">Stok Çıkışı Yap</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+        // Filter and search functions
+        function filterStock() {
+            const search = document.getElementById('searchProduct').value;
+            const category = document.getElementById('filterCategory').value;
+            const brand = document.getElementById('filterBrand').value;
+            const status = document.getElementById('filterStockStatus').value;
+            
+            console.log('Filtering stock:', { search, category, brand, status });
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                showToast('Filtre uygulandı', 'success');
+            }, 1000);
+        }
+
+        function clearFilters() {
+            document.getElementById('searchProduct').value = '';
+            document.getElementById('filterCategory').value = '';
+            document.getElementById('filterBrand').value = '';
+            document.getElementById('filterStockStatus').value = '';
+            filterStock();
+        }
+
+        function refreshStock() {
+            showLoading();
+            setTimeout(() => {
+                hideLoading();
+                showToast('Stok listesi yenilendi', 'success');
+                location.reload();
+            }, 1500);
+        }
+
+        // Stock actions
+        function viewStockDetails(id) {
+            window.location.href = `/Admin/Stok/Detay/${id}`;
+        }
+
+        function addStock(id) {
+            // Pre-fill the stock in modal with selected product
+            const modal = new bootstrap.Modal(document.getElementById('stockInModal'));
+            document.querySelector('#stockInForm [name="urunId"]').value = id;
+            modal.show();
+        }
+
+        function removeStock(id) {
+            // Pre-fill the stock out modal with selected product
+            const modal = new bootstrap.Modal(document.getElementById('stockOutModal'));
+            document.querySelector('#stockOutForm [name="urunId"]').value = id;
+            showCurrentStock();
+            modal.show();
+        }
+
+        function editStock(id) {
+            window.location.href = `/Admin/Stok/Duzenle/${id}`;
+        }
+
+        // Bulk actions
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('selectAll');
+            const checkboxes = document.querySelectorAll('.stock-checkbox');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAll.checked;
+            });
+            
+            updateBulkActionsPanel();
+        }
+
+        function updateBulkActionsPanel() {
+            const checkedBoxes = document.querySelectorAll('.stock-checkbox:checked');
+            const panel = document.getElementById('bulkActionsPanel');
+            const count = document.getElementById('selectedCount');
+            
+            if (checkedBoxes.length > 0) {
+                panel.style.display = 'block';
+                count.textContent = checkedBoxes.length;
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        function bulkAddStock() {
+            const checkedBoxes = document.querySelectorAll('.stock-checkbox:checked');
+            if (checkedBoxes.length === 0) return;
+            
+            if (confirm(`${checkedBoxes.length} ürün için toplu stok girişi yapmak istediğinizden emin misiniz?`)) {
+                showToast(`${checkedBoxes.length} ürün için stok girişi başlatıldı`, 'info');
+                // Implement bulk stock in logic
+            }
+        }
+
+        function bulkRemoveStock() {
+            const checkedBoxes = document.querySelectorAll('.stock-checkbox:checked');
+            if (checkedBoxes.length === 0) return;
+            
+            if (confirm(`${checkedBoxes.length} ürün için toplu stok çıkışı yapmak istediğinizden emin misiniz?`)) {
+                showToast(`${checkedBoxes.length} ürün için stok çıkışı başlatıldı`, 'warning');
+                // Implement bulk stock out logic
+            }
+        }
+
+        // Modal functions
+        function showCurrentStock() {
+            const select = document.querySelector('#stockOutForm [name="urunId"]');
+            const currentStockInput = document.getElementById('currentStock');
+            const selectedOption = select.options[select.selectedIndex];
+            
+            if (selectedOption && selectedOption.dataset.stock) {
+                currentStockInput.value = selectedOption.dataset.stock;
+            } else {
+                currentStockInput.value = '';
+            }
+        }
+
+        function saveStockIn() {
+            const form = document.getElementById('stockInForm');
+            const formData = new FormData(form);
+            
+            if (!formData.get('urunId') || !formData.get('miktar')) {
+                showToast('Lütfen gerekli alanları doldurun', 'error');
+                return;
+            }
+            
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                document.getElementById('stockInModal').querySelector('.btn-close').click();
+                form.reset();
+                showToast('Stok girişi başarıyla kaydedildi', 'success');
+                refreshStock();
+            }, 2000);
+        }
+
+        function saveStockOut() {
+            const form = document.getElementById('stockOutForm');
+            const formData = new FormData(form);
+            
+            if (!formData.get('urunId') || !formData.get('miktar') || !formData.get('cikisNedeni')) {
+                showToast('Lütfen gerekli alanları doldurun', 'error');
+                return;
+            }
+            
+            const miktar = parseInt(formData.get('miktar'));
+            const mevcutStok = parseInt(document.getElementById('currentStock').value);
+            
+            if (miktar > mevcutStok) {
+                showToast('Çıkış miktarı mevcut stoktan fazla olamaz', 'error');
+                return;
+            }
+            
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                document.getElementById('stockOutModal').querySelector('.btn-close').click();
+                form.reset();
+                showToast('Stok çıkışı başarıyla kaydedildi', 'success');
+                refreshStock();
+            }, 2000);
+        }
+
+        // Alert functions
+        function showCriticalStock() {
+            showToast('Kritik stok seviyesindeki ürünler listelendi', 'warning');
+            document.getElementById('filterStockStatus').value = 'low';
+            filterStock();
+        }
+
+        // Export functions
+        function exportStockReport() {
+            showToast('Stok raporu hazırlanıyor...', 'info');
+            // Implement export logic
+        }
+
+        function exportToExcel() {
+            showToast('Excel dosyası indiriliyor...', 'info');
+            // Implement Excel export
+        }
+
+        function printStockList() {
+            window.print();
+        }
+
+        // Utility functions
+        function showLoading() {
+            document.body.style.cursor = 'wait';
+        }
+
+        function hideLoading() {
+            document.body.style.cursor = 'default';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show position-fixed`;
+            toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            toast.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 3000);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add checkbox event listeners
+            document.querySelectorAll('.stock-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', updateBulkActionsPanel);
+            });
+            
+            // Add search functionality
+            document.getElementById('searchProduct').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    filterStock();
+                }
+            });
+        });
+    </script>

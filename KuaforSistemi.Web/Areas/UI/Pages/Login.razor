@@ -1,0 +1,269 @@
+@page "/login"
+@layout KuaforSistemi.Web.Areas.UI.Shared._UILayout
+@using KuaforSistemi.Web.Services
+@using KuaforSistemi.Core.DTOs
+@inject IAuthApiService AuthApiService
+@inject IAuthStateService AuthStateService
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Giriş Yap - Kuaför Sistemi</PageTitle>
+
+<div class="login-wrapper">
+    <div class="login-container">
+        <div class="login-header">
+            <h2>Kuaför Sistemi</h2>
+            <p>Hesabınıza giriş yapın</p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert alert-danger">
+                <i class="fa fa-exclamation-triangle"></i>
+                @errorMessage
+            </div>
+        }
+
+        <EditForm Model="loginModel" OnValidSubmit="HandleLogin" class="login-form">
+            <DataAnnotationsValidator />
+            
+            <div class="form-group">
+                <label for="email">E-posta veya Kullanıcı Adı</label>
+                <InputText id="email" @bind-Value="loginModel.UserNameOrEmail" class="form-control" placeholder="E-posta adresinizi girin" />
+                <ValidationMessage For="@(() => loginModel.UserNameOrEmail)" />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Şifre</label>
+                <InputText id="password" type="password" @bind-Value="loginModel.Password" class="form-control" placeholder="Şifrenizi girin" />
+                <ValidationMessage For="@(() => loginModel.Password)" />
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-container">
+                    <InputCheckbox @bind-Value="loginModel.RememberMe" />
+                    <span class="checkmark"></span>
+                    Beni hatırla
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" disabled="@isLoading">
+                @if (isLoading)
+                {
+                    <i class="fa fa-spinner fa-spin"></i>
+                    <span>Giriş yapılıyor...</span>
+                }
+                else
+                {
+                    <span>Giriş Yap</span>
+                }
+            </button>
+        </EditForm>
+
+        <div class="login-footer">
+            <p>
+                <a href="/forgot-password">Şifrenizi mi unuttunuz?</a>
+            </p>
+            <p>
+                Hesabınız yok mu? <a href="/register">Kayıt olun</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .login-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+    }
+
+    .login-container {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-header h2 {
+        color: #333;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .login-header p {
+        color: #666;
+        margin: 0;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e1e5e9;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .checkbox-container {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .checkbox-container input {
+        margin-right: 8px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .alert {
+        padding: 12px 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+    }
+
+    .alert-danger {
+        background: #fee;
+        border: 1px solid #fcc;
+        color: #c33;
+    }
+
+    .alert i {
+        margin-right: 8px;
+    }
+
+    .login-footer {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+
+    .login-footer p {
+        margin: 10px 0;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .login-footer a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .login-footer a:hover {
+        text-decoration: underline;
+    }
+
+    .validation-message {
+        color: #c33;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+</style>
+
+@code {
+    private LoginDto loginModel = new();
+    private string? errorMessage;
+    private bool isLoading = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Zaten giriş yapmışsa ana sayfaya yönlendir
+        if (await AuthStateService.IsAuthenticatedAsync())
+        {
+            Navigation.NavigateTo("/");
+        }
+    }
+
+    private async Task HandleLogin()
+    {
+        try
+        {
+            isLoading = true;
+            errorMessage = null;
+            StateHasChanged();
+
+            var response = await AuthApiService.LoginAsync(loginModel);
+
+            if (response.Success && response.Data != null)
+            {
+                await AuthStateService.LoginAsync(response.Data);
+                
+                // Başarılı giriş sonrası ana sayfaya yönlendir
+                Navigation.NavigateTo("/");
+            }
+            else
+            {
+                errorMessage = response.Message ?? "Giriş yapılırken bir hata oluştu";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Giriş yapılırken bir hata oluştu. Lütfen tekrar deneyin.";
+            Console.WriteLine($"Login error: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+}

@@ -1,0 +1,515 @@
+@page "/sepet"
+@page "/cart"
+@using KuaforSistemi.Web.Services
+@using KuaforSistemi.Core.DTOs
+@inject ISepetApiService SepetApiService
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+@layout KuaforSistemi.Web.Areas.UI.Shared._UILayout
+
+<PageTitle>Sepetim - Kuaför Sistemi</PageTitle>
+
+<KuaforSistemi.Web.Components.AuthGuard>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item active">Sepetim</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <h1 class="page-title">
+                <i class="fas fa-shopping-cart me-3"></i>Sepetim
+                @if (sepetItems.Any())
+                {
+                    <span class="badge bg-primary ms-2">@sepetItems.Count ürün</span>
+                }
+            </h1>
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="text-center py-5">
+            <i class="fa fa-spinner fa-spin fa-3x text-primary"></i>
+            <p class="mt-3">Sepet yükleniyor...</p>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger">
+            <i class="fa fa-exclamation-triangle me-2"></i>
+            @errorMessage
+        </div>
+    }
+    else if (!sepetItems.Any())
+    {
+        <div class="empty-cart text-center py-5">
+            <div class="empty-cart-icon">
+                <i class="fas fa-shopping-cart fa-5x text-muted"></i>
+            </div>
+            <h3 class="mt-4">Sepetiniz Boş</h3>
+            <p class="text-muted mb-4">Henüz sepetinize ürün eklemediniz. Alışverişe başlamak için ürünlerimizi inceleyin.</p>
+            <a href="/Magaza" class="btn btn-primary btn-lg">
+                <i class="fas fa-shopping-bag me-2"></i>Alışverişe Başla
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <!-- Sepet Ürünleri -->
+            <div class="col-lg-8">
+                <div class="cart-items">
+                    @foreach (var item in sepetItems)
+                    {
+                        <div class="cart-item" data-item-id="@item.Id">
+                            <div class="row align-items-center">
+                                <div class="col-md-2">
+                                    <div class="product-image">
+                                        <img src="@(string.IsNullOrEmpty(item.UrunResimUrl) ? "/images/default-product.jpg" : item.UrunResimUrl)" 
+                                             alt="@item.UrunAdi" class="img-fluid rounded">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="product-info">
+                                        <h5 class="product-name">@item.UrunAdi</h5>
+                                        <p class="product-description text-muted">@item.UrunAciklama</p>
+                                        @if (!string.IsNullOrEmpty(item.MarkaAdi))
+                                        {
+                                            <small class="text-muted">Marka: @item.MarkaAdi</small>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="product-price">
+                                        <span class="current-price">₺@item.BirimFiyat.ToString("N2")</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="quantity-controls">
+                                        <div class="input-group">
+                                            <button class="btn btn-outline-secondary" type="button" @onclick="() => UpdateQuantity(item.Id, item.Miktar - 1)">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                            <input type="number" class="form-control text-center" value="@item.Miktar" min="1" 
+                                                   @onchange="@((e) => UpdateQuantity(item.Id, int.Parse(e.Value?.ToString() ?? "1")))">
+                                            <button class="btn btn-outline-secondary" type="button" @onclick="() => UpdateQuantity(item.Id, item.Miktar + 1)">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="product-total">
+                                        <strong>₺@item.ToplamFiyat.ToString("N2")</strong>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <button class="btn btn-outline-danger btn-sm" @onclick="() => RemoveItem(item.Id)" title="Sepetten Kaldır">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="cart-actions mt-4">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button class="btn btn-outline-secondary" @onclick="ClearCart">
+                                <i class="fas fa-trash me-2"></i>Sepeti Temizle
+                            </button>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <a href="/Magaza" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left me-2"></i>Alışverişe Devam Et
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sepet Özeti -->
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-calculator me-2"></i>Sipariş Özeti
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="summary-row">
+                                <span>Ara Toplam (@sepetItems.Count ürün)</span>
+                                <span>₺@GetSubTotal().ToString("N2")</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Kargo</span>
+                                <span class="text-success">
+                                    @if (GetSubTotal() >= 100)
+                                    {
+                                        <span>Ücretsiz</span>
+                                    }
+                                    else
+                                    {
+                                        <span>₺15.00</span>
+                                    }
+                                </span>
+                            </div>
+                            @if (GetSubTotal() < 100)
+                            {
+                                <div class="free-shipping-info">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        ₺@((100 - GetSubTotal()).ToString("N2")) daha alışveriş yapın, kargo ücretsiz!
+                                    </small>
+                                </div>
+                            }
+                            <hr>
+                            <div class="summary-row total-row">
+                                <strong>Toplam</strong>
+                                <strong>₺@GetTotal().ToString("N2")</strong>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary btn-lg w-100" @onclick="GoToCheckout">
+                                <i class="fas fa-credit-card me-2"></i>Ödemeye Geç
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Güvenli Alışveriş -->
+                    <div class="security-badges mt-3">
+                        <div class="text-center">
+                            <small class="text-muted d-block mb-2">Güvenli Alışveriş</small>
+                            <div class="badges">
+                                <i class="fas fa-shield-alt text-success me-2" title="SSL Güvenlik"></i>
+                                <i class="fas fa-lock text-success me-2" title="256-bit Şifreleme"></i>
+                                <i class="fas fa-credit-card text-success" title="Güvenli Ödeme"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+</KuaforSistemi.Web.Components.AuthGuard>
+
+<style>
+    .page-title {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .empty-cart {
+        background: white;
+        border-radius: 15px;
+        padding: 3rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .empty-cart-icon {
+        opacity: 0.3;
+    }
+
+    .cart-items {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-item {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+
+    .product-image img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+    }
+
+    .product-name {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .product-description {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .current-price {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #667eea;
+    }
+
+    .quantity-controls .input-group {
+        width: 120px;
+    }
+
+    .quantity-controls .form-control {
+        border-left: none;
+        border-right: none;
+    }
+
+    .quantity-controls .btn {
+        border: 1px solid #ced4da;
+        padding: 0.375rem 0.5rem;
+    }
+
+    .product-total {
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    .cart-actions {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-summary .card {
+        border: none;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+    }
+
+    .cart-summary .card-header {
+        background: #f8f9fa;
+        border-bottom: 1px solid #eee;
+        border-radius: 15px 15px 0 0 !important;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .total-row {
+        font-size: 1.2rem;
+        margin-bottom: 0;
+    }
+
+    .free-shipping-info {
+        background: #e8f5e8;
+        padding: 0.5rem;
+        border-radius: 5px;
+        margin: 0.75rem 0;
+    }
+
+    .security-badges {
+        background: white;
+        border-radius: 10px;
+        padding: 1rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .badges i {
+        font-size: 1.2rem;
+    }
+
+    .breadcrumb {
+        background: none;
+        padding: 0;
+        margin-bottom: 1rem;
+    }
+
+    .breadcrumb-item a {
+        color: #667eea;
+        text-decoration: none;
+    }
+
+    .breadcrumb-item a:hover {
+        text-decoration: underline;
+    }
+
+    @@media (max-width: 768px) {
+        .cart-item .row > div {
+            margin-bottom: 1rem;
+        }
+        
+        .cart-item .col-md-4 {
+            order: 1;
+        }
+        
+        .cart-item .col-md-2:first-of-type {
+            order: 0;
+        }
+        
+        .product-total,
+        .quantity-controls {
+            text-align: center;
+        }
+    }
+</style>
+
+@code {
+    private List<SepetItemDto> sepetItems = new();
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSepet();
+    }
+
+    private async Task LoadSepet()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            var response = await SepetApiService.GetSepetAsync();
+            
+            if (response.Success && response.Data != null)
+            {
+                sepetItems = response.Data;
+                errorMessage = null;
+            }
+            else
+            {
+                errorMessage = response.Message ?? "Sepet yüklenirken bir hata oluştu";
+                sepetItems = new List<SepetItemDto>();
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Sepet yüklenirken bir hata oluştu";
+            sepetItems = new List<SepetItemDto>();
+            Console.WriteLine($"Error loading cart: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task UpdateQuantity(int sepetId, int yeniMiktar)
+    {
+        if (yeniMiktar < 1)
+        {
+            await RemoveItem(sepetId);
+            return;
+        }
+
+        try
+        {
+            var response = await SepetApiService.UpdateSepetItemAsync(sepetId, yeniMiktar);
+            
+            if (response.Success)
+            {
+                await LoadSepet(); // Sepeti yeniden yükle
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("alert", response.Message ?? "Miktar güncellenirken bir hata oluştu");
+            }
+        }
+        catch (Exception ex)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Miktar güncellenirken bir hata oluştu");
+            Console.WriteLine($"Error updating quantity: {ex.Message}");
+        }
+    }
+
+    private async Task RemoveItem(int sepetId)
+    {
+        var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", "Bu ürünü sepetten kaldırmak istediğinizden emin misiniz?");
+        
+        if (!confirmed)
+            return;
+
+        try
+        {
+            var response = await SepetApiService.RemoveFromSepetAsync(sepetId);
+            
+            if (response.Success)
+            {
+                await LoadSepet(); // Sepeti yeniden yükle
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("alert", response.Message ?? "Ürün kaldırılırken bir hata oluştu");
+            }
+        }
+        catch (Exception ex)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Ürün kaldırılırken bir hata oluştu");
+            Console.WriteLine($"Error removing item: {ex.Message}");
+        }
+    }
+
+    private async Task ClearCart()
+    {
+        var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", "Sepetinizdeki tüm ürünleri kaldırmak istediğinizden emin misiniz?");
+        
+        if (!confirmed)
+            return;
+
+        try
+        {
+            var response = await SepetApiService.ClearSepetAsync();
+            
+            if (response.Success)
+            {
+                await LoadSepet(); // Sepeti yeniden yükle
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("alert", response.Message ?? "Sepet temizlenirken bir hata oluştu");
+            }
+        }
+        catch (Exception ex)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Sepet temizlenirken bir hata oluştu");
+            Console.WriteLine($"Error clearing cart: {ex.Message}");
+        }
+    }
+
+    private decimal GetSubTotal()
+    {
+        return sepetItems.Sum(x => x.ToplamFiyat);
+    }
+
+    private decimal GetShippingCost()
+    {
+        return GetSubTotal() >= 100 ? 0 : 15;
+    }
+
+    private decimal GetTotal()
+    {
+        return GetSubTotal() + GetShippingCost();
+    }
+
+    private void GoToCheckout()
+    {
+        Navigation.NavigateTo("/odeme");
+    }
+}

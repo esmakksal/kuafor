@@ -1,0 +1,390 @@
+﻿@inherits LayoutComponentBase
+
+<PageTitle>Kuaför Sistemi - Modern Kuaför Yönetim Platformu</PageTitle>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern kuaför yönetim sistemi" />
+    <meta name="keywords" content="kuaför, berber, randevu, yönetim" />
+    <link rel="icon" href="images/fav.png" type="image/png" sizes="16x16"> 
+    
+    <link rel="stylesheet" href="css/main.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/color.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- Loading Animation -->
+<div class="wavy-wraper">
+    <div class="wavy">
+        <span style="--i:1;">K</span>
+        <span style="--i:2;">u</span>
+        <span style="--i:3;">a</span>
+        <span style="--i:4;">f</span>
+        <span style="--i:5;">ö</span>
+        <span style="--i:6;">r</span>
+        <span style="--i:7;">.</span>
+        <span style="--i:8;">.</span>
+        <span style="--i:9;">.</span>
+    </div>
+</div>
+
+<div class="theme-layout">
+    
+    <!-- Responsive Header -->
+    <div class="responsive-header">
+        <div class="mh-head first Sticky">
+            <span class="mh-btns-left">
+                <a class="" href="#menu"><i class="fa fa-align-justify"></i></a>
+            </span>
+            <span class="mh-text">
+                <a href="/" title=""><img src="images/logo2.png" alt="Kuaför Sistemi"></a>
+            </span>
+            <span class="mh-btns-right">
+                <a class="fa fa-sliders" href="#shoppingbag"></a>
+            </span>
+        </div>
+        <div class="mh-head second">
+            <form class="mh-form">
+                <input placeholder="Ara..." />
+                <a href="#/" class="fa fa-search"></a>
+            </form>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <nav id="menu" class="res-menu">
+            <ul>
+                <li><span>Ana Sayfa</span> 
+                    <ul>
+                        <li><a href="/" title="">Dashboard</a></li>
+                        <li><a href="/randevular" title="">Randevular</a></li>
+                        <li><a href="/musteriler" title="">Müşteriler</a></li>
+                    </ul>
+                </li>
+                <li><span>İşletme</span> 
+                    <ul>
+                        <li><a href="/isletme" title="">İşletme Bilgileri</a></li>
+                        <li><a href="/hizmetler" title="">Hizmetler</a></li>
+                        <li><a href="/personel" title="">Personel</a></li>
+                    </ul>
+                </li>
+                <li><span>E-Ticaret</span>
+                    <ul>
+                        <li><a href="/urunler" title="">Ürünler</a></li>
+                        <li><a href="/stok" title="">Stok Yönetimi</a></li>
+                        <li><a href="/siparisler" title="">Siparişler</a></li>
+                    </ul>
+                </li>
+                <li><span>Raporlar</span>
+                    <ul>
+                        <li><a href="/raporlar/satis" title="">Satış Raporları</a></li>
+                        <li><a href="/raporlar/randevu" title="">Randevu Raporları</a></li>
+                        <li><a href="/raporlar/musteri" title="">Müşteri Raporları</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Settings Panel -->
+        <nav id="shoppingbag">
+            <div>
+                <div class="">
+                    <form method="post">
+                        <div class="setting-row">
+                            <span>Gece modu</span>
+                            <input type="checkbox" id="nightmode"/> 
+                            <label for="nightmode" data-on-label="AÇIK" data-off-label="KAPALI"></label>
+                        </div>
+                        <div class="setting-row">
+                            <span>Bildirimler</span>
+                            <input type="checkbox" id="switch2"/> 
+                            <label for="switch2" data-on-label="AÇIK" data-off-label="KAPALI"></label>
+                        </div>
+                        <div class="setting-row">
+                            <span>Bildirim sesi</span>
+                            <input type="checkbox" id="switch3"/> 
+                            <label for="switch3" data-on-label="AÇIK" data-off-label="KAPALI"></label>
+                        </div>
+                    </form>
+                    <h4 class="panel-title">Hesap Ayarları</h4>
+                    <form method="post">
+                        <div class="setting-row">
+                            <span>Otomatik yedekleme</span>
+                            <input type="checkbox" id="switch6" /> 
+                            <label for="switch6" data-on-label="AÇIK" data-off-label="KAPALI"></label>
+                        </div>
+                        <div class="setting-row">
+                            <span>SMS bildirimleri</span>
+                            <input type="checkbox" id="switch7" /> 
+                            <label for="switch7" data-on-label="AÇIK" data-off-label="KAPALI"></label>
+                        </div>
+                        <div class="setting-row">
+                            <span>E-posta bildirimleri</span>
+                            <input type="checkbox" id="switch8" /> 
+                            <label for="switch8" data-on-label="AÇIK" data-off-label="KAPALI"></label>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </div><!-- responsive header -->
+    
+    <!-- Top Bar -->
+    <div class="topbar stick">
+        <div class="logo">
+            <a title="" href="/"><img src="images/logo.png" alt="Kuaför Sistemi"></a>
+        </div>
+        <div class="top-area">
+            <div class="main-menu">
+                <span>
+                    <i class="fa fa-braille"></i>
+                </span>
+            </div>
+            <div class="top-search">
+                <form method="post" class="">
+                    <input type="text" placeholder="Müşteri, randevu, ürün ara...">
+                    <button data-ripple><i><svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1" viewBox="0 0 512 512" class="search-icon" height="15px" width="15px">
+                        <path d="M455 455a25 25 0 01-35.4 0l-81.3-81.2a32.2 32.2 0 01-.9-44.7 137 137 0 00-101-229.5h-.5a136 136 0 00-97 40.9 137.3 137.3 0 00.6 192.7 136.4 136.4 0 00139.2 33.6 25 25 0 0115.3 47.6 187 187 0 01-190-46 187.5 187.5 0 01-.8-263 185.6 185.6 0 01132.5-55.8h.8A187 187 0 01385 350l69.9 69.8a25 25 0 010 35.4z"></path>
+                        <path d="M0 0h512v512H0z" fill="none"></path>
+                    </svg></i></button>
+                </form>
+            </div>
+            <div class="page-name">
+                <span>Kuaför Yönetim Sistemi</span>
+            </div>
+            
+            <!-- Top Menu Icons -->
+            <ul class="setting-area float-left">
+                <li><a href="/" title="Ana Sayfa" data-ripple=""><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 458.5" class="" height="15px" fill="white">
+                    <path d="M507 185.7L315.7 20.9C283.6-6.7 236.8-7 204.3 20.2L7.2 185.5c-8.5 7.1-9.6 19.7-2.5 28.2 4 4.7 9.6 7.2 15.3 7.2s9.1-1.5 12.8-4.7l25.6-21.4v165.4c.9 54.4 45.4 98.4 100 98.4h197.2c54.6 0 99.1-44 100-98.4V194.3l25.4 21.8c8.4 7.2 21 6.3 28.2-2.1 7.2-8.4 6.3-21-2.1-28.2zM298.7 418.5h-83.5v-65.7c0-23 18.7-41.8 41.8-41.8s41.8 18.7 41.8 41.8v65.7zm116.8-60c0 33.1-26.9 60-60 60h-16.8v-65.7c0-45.1-36.7-81.8-81.8-81.8s-81.8 36.7-81.8 81.8v65.7h-16.8c-33.1 0-60-26.9-60-60V161.2L230 50.9c17.4-14.6 42.4-14.4 59.6.4l126 108.5v198.7z"></path>
+                </svg></i></a></li>
+                
+                <li>
+                    <a href="/randevular" title="Randevu İstekleri" data-ripple=""><em class="bg-red">3</em>
+                        <i><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-calendar">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg></i>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="/bildirimler" title="Bildirimler" data-ripple="">
+                        <i><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-bell">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg></i><em class="bg-purple">5</em>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="/mesajlar" title="Mesajlar" data-ripple=""><i><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg></i><em class="bg-blue">2</em></a>
+                </li>
+                
+                <li><a href="/yardim" title="Yardım" data-ripple=""><i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-help-circle"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></i></a>
+                </li>
+            </ul>
+            
+            <!-- User Profile -->
+            <div class="user-img">
+                <h5>Admin Kullanıcı</h5>
+                <img src="images/resources/admin.jpg" alt="">
+                <span class="status f-online"></span>
+                <div class="user-setting">
+                    <span class="seting-title">Durum <a href="#" title="">tümünü gör</a></span>
+                    <ul class="chat-setting">
+                        <li><a href="#" title=""><span class="status f-online"></span>çevrimiçi</a></li>
+                        <li><a href="#" title=""><span class="status f-away"></span>uzakta</a></li>
+                        <li><a href="#" title=""><span class="status f-off"></span>çevrimdışı</a></li>
+                    </ul>
+                    <span class="seting-title">Kullanıcı ayarları <a href="#" title="">tümünü gör</a></span>
+                    <ul class="log-out">
+                        <li><a href="/profil" title=""><i class="ti-user"></i> profili görüntüle</a></li>
+                        <li><a href="/ayarlar" title=""><i class="ti-pencil-alt"></i>profili düzenle</a></li>
+                        <li><a href="/aktivite" title=""><i class="ti-target"></i>aktivite günlüğü</a></li>
+                        <li><a href="/ayarlar" title=""><i class="ti-settings"></i>hesap ayarları</a></li>
+                        <li><a href="/cikis" title=""><i class="ti-power-off"></i>çıkış yap</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <span class="main-menu" data-ripple="">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sliders">
+                    <line x1="4" y1="21" x2="4" y2="14"></line>
+                    <line x1="4" y1="10" x2="4" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="3"></line>
+                    <line x1="20" y1="21" x2="20" y2="16"></line>
+                    <line x1="20" y1="12" x2="20" y2="3"></line>
+                    <line x1="1" y1="14" x2="7" y2="14"></line>
+                    <line x1="9" y1="8" x2="15" y2="8"></line>
+                    <line x1="17" y1="16" x2="23" y2="16"></line>
+                </svg>
+            </span>
+        </div>
+        
+        <!-- Main Navigation -->
+        <nav>
+            <ul class="nav-list">
+                <li><a class="" href="/" title=""><i class="fa fa-home"></i> Ana Sayfa</a></li>
+                <li><a class="" href="/randevular" title=""><i class="fa fa-calendar"></i> Randevular</a></li>
+                <li><a class="" href="/musteriler" title=""><i class="fa fa-users"></i> Müşteriler</a></li>
+                <li><a class="" href="/hizmetler" title=""><i class="fa fa-cut"></i> Hizmetler</a></li>
+                <li><a class="" href="/urunler" title=""><i class="fa fa-shopping-bag"></i> Ürünler</a>
+                    <ul>
+                        <li><a href="/urunler" title="">Ürün Listesi</a></li>
+                        <li><a href="/urunler/ekle" title="">Yeni Ürün</a></li>
+                        <li><a href="/stok" title="">Stok Yönetimi</a></li>
+                        <li><a href="/siparisler" title="">Siparişler</a></li>
+                    </ul>
+                </li>
+                <li><a class="" href="/raporlar" title=""><i class="fa fa-chart-bar"></i> Raporlar</a>
+                    <ul>
+                        <li><a href="/raporlar/satis" title="">Satış Raporları</a></li>
+                        <li><a href="/raporlar/randevu" title="">Randevu Raporları</a></li>
+                        <li><a href="/raporlar/musteri" title="">Müşteri Raporları</a></li>
+                        <li><a href="/raporlar/gelir" title="">Gelir Raporları</a></li>
+                    </ul>
+                </li>
+                <li><a class="" href="/ayarlar" title=""><i class="fa fa-cog"></i> Ayarlar</a>
+                    <ul>
+                        <li><a href="/ayarlar/isletme" title="">İşletme Ayarları</a></li>
+                        <li><a href="/ayarlar/kullanici" title="">Kullanıcı Ayarları</a></li>
+                        <li><a href="/ayarlar/sistem" title="">Sistem Ayarları</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav><!-- nav menu -->
+    </div><!-- topbar -->
+    
+    <!-- Left Sidebar -->
+    <div class="fixed-sidebar left">
+        <div class="menu-left">
+            <ul class="left-menu">
+                <li>
+                    <a class="menu-small" href="#" title="">
+                        <i class="ti-menu"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/" title="Ana Sayfa" data-toggle="tooltip" data-placement="right">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/randevular" title="Randevular" data-toggle="tooltip" data-placement="right">
+                        <i class="fa fa-calendar"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/musteriler" title="Müşteriler" data-toggle="tooltip" data-placement="right">
+                        <i class="fa fa-users"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hizmetler" title="Hizmetler" data-toggle="tooltip" data-placement="right">
+                        <i class="fa fa-cut"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/urunler" title="Ürünler" data-toggle="tooltip" data-placement="right">
+                        <i class="fa fa-shopping-bag"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/stok" title="Stok" data-toggle="tooltip" data-placement="right">
+                        <i class="fa fa-boxes"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/raporlar" title="Raporlar" data-toggle="tooltip" data-placement="right">
+                        <i class="fa fa-chart-bar"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/ayarlar" title="Ayarlar" data-toggle="tooltip" data-placement="right">
+                        <i class="fa fa-cog"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div><!-- left sidebar menu -->
+    
+    <!-- Main Content Area -->
+    <section>
+        <div class="gap2 gray-bg">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="row merged20" id="page-contents">
+                            @Body
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><!-- content -->
+    
+    <!-- Bottom Bar -->
+    <div class="bottombar">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <span class="copyright">© Kuaför Sistemi 2024. Tüm hakları saklıdır.</span>
+                </div>
+            </div>
+        </div>
+    </div><!-- bottom bar -->
+    
+</div>
+
+<!-- Side Panel -->
+<div class="side-panel">
+    <h4 class="panel-title">Genel Ayarlar</h4>
+    <form method="post">
+        <div class="setting-row">
+            <span>Gece modu kullan</span>
+            <input type="checkbox" id="nightmode1"/> 
+            <label for="nightmode1" data-on-label="AÇIK" data-off-label="KAPALI"></label>
+        </div>
+        <div class="setting-row">
+            <span>Bildirimler</span>
+            <input type="checkbox" id="switch22" /> 
+            <label for="switch22" data-on-label="AÇIK" data-off-label="KAPALI"></label>
+        </div>
+        <div class="setting-row">
+            <span>Bildirim sesi</span>
+            <input type="checkbox" id="switch33" /> 
+            <label for="switch33" data-on-label="AÇIK" data-off-label="KAPALI"></label>
+        </div>
+    </form>
+    <h4 class="panel-title">Hesap Ayarları</h4>
+    <form method="post">
+        <div class="setting-row">
+            <span>Otomatik yedekleme</span>
+            <input type="checkbox" id="switch66" /> 
+            <label for="switch66" data-on-label="AÇIK" data-off-label="KAPALI"></label>
+        </div>
+        <div class="setting-row">
+            <span>SMS bildirimleri</span>
+            <input type="checkbox" id="switch77" /> 
+            <label for="switch77" data-on-label="AÇIK" data-off-label="KAPALI"></label>
+        </div>
+    </form>
+</div><!-- side panel -->
+
+<!-- Scripts -->
+<script src="js/main.min.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

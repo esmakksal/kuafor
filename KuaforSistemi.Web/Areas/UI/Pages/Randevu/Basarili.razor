@@ -1,0 +1,461 @@
+@page "/Randevu/Basarili"
+@layout KuaforSistemi.Web.Areas.UI.Shared._UILayout
+@* Randevu Başarılı *@
+
+<!-- Success Section -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center mb-5">
+                    <div class="success-icon mb-4">
+                        <i class="fas fa-check-circle fa-5x text-success"></i>
+                    </div>
+                    <h1 class="display-4 fw-bold text-success mb-3">Randevunuz Oluşturuldu!</h1>
+                    <p class="lead text-muted">
+                        Randevunuz başarıyla kaydedildi. Kısa süre içinde size onay mesajı gönderilecektir.
+                    </p>
+                </div>
+
+                <!-- Appointment Details Card -->
+                <div class="card shadow-lg border-0 mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-calendar-check me-2"></i>Randevu Detayları
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="appointment-detail">
+                                    <div class="detail-icon">
+                                        <i class="fas fa-store text-primary"></i>
+                                    </div>
+                                    <div class="detail-content">
+                                        <strong>Kuaför</strong>
+                                        <p class="mb-0">Güzellik Merkezi Elit</p>
+                                        <small class="text-muted">Kadıköy, İstanbul</small>
+                                    </div>
+                                </div>
+
+                                <div class="appointment-detail">
+                                    <div class="detail-icon">
+                                        <i class="fas fa-cut text-primary"></i>
+                                    </div>
+                                    <div class="detail-content">
+                                        <strong>Hizmet</strong>
+                                        <p class="mb-0">Saç Kesimi</p>
+                                        <small class="text-muted">45 dakika • ₺50</small>
+                                    </div>
+                                </div>
+
+                                <div class="appointment-detail">
+                                    <div class="detail-icon">
+                                        <i class="fas fa-calendar text-primary"></i>
+                                    </div>
+                                    <div class="detail-content">
+                                        <strong>Tarih & Saat</strong>
+                                        <p class="mb-0">28 Şubat 2024, Çarşamba</p>
+                                        <small class="text-muted">14:30 - 15:15</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="appointment-detail">
+                                    <div class="detail-icon">
+                                        <i class="fas fa-user text-primary"></i>
+                                    </div>
+                                    <div class="detail-content">
+                                        <strong>Müşteri</strong>
+                                        <p class="mb-0">Ayşe Yılmaz</p>
+                                        <small class="text-muted">ayse@email.com</small>
+                                    </div>
+                                </div>
+
+                                <div class="appointment-detail">
+                                    <div class="detail-icon">
+                                        <i class="fas fa-phone text-primary"></i>
+                                    </div>
+                                    <div class="detail-content">
+                                        <strong>İletişim</strong>
+                                        <p class="mb-0">+90 532 123 45 67</p>
+                                        <small class="text-muted">SMS ile bilgilendirme</small>
+                                    </div>
+                                </div>
+
+                                <div class="appointment-detail">
+                                    <div class="detail-icon">
+                                        <i class="fas fa-hashtag text-primary"></i>
+                                    </div>
+                                    <div class="detail-content">
+                                        <strong>Randevu No</strong>
+                                        <p class="mb-0">#RND-2024-001</p>
+                                        <small class="text-muted">Referans numaranız</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Steps -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list-check me-2"></i>Sonraki Adımlar
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="next-steps">
+                            <div class="step-item">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h6>Onay Bekleyin</h6>
+                                    <p class="text-muted mb-0">Kuaför randevunuzu onayladığında size SMS ve e-posta ile bilgilendirme yapılacak.</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h6>Hatırlatma Alın</h6>
+                                    <p class="text-muted mb-0">Randevu saatinizden 1 saat önce size hatırlatma mesajı gönderilecek.</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h6>Randevunuza Gidin</h6>
+                                    <p class="text-muted mb-0">Belirlenen tarih ve saatte kuaföre giderek hizmet alın.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="text-center mb-4">
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <button class="btn btn-primary btn-lg" onclick="addToCalendar()">
+                            <i class="fas fa-calendar-plus me-2"></i>Takvime Ekle
+                        </button>
+                        <button class="btn btn-outline-primary btn-lg" onclick="printAppointment()">
+                            <i class="fas fa-print me-2"></i>Yazdır
+                        </button>
+                        <button class="btn btn-outline-secondary btn-lg" onclick="shareAppointment()">
+                            <i class="fas fa-share me-2"></i>Paylaş
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-calendar-alt fa-2x text-primary mb-3"></i>
+                                <h6>Randevularım</h6>
+                                <p class="text-muted small">Tüm randevularınızı görüntüleyin</p>
+                                <a href="/Randevularim" class="btn btn-outline-primary btn-sm">Görüntüle</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-plus fa-2x text-success mb-3"></i>
+                                <h6>Yeni Randevu</h6>
+                                <p class="text-muted small">Başka bir randevu alın</p>
+                                <a href="/Randevu/Al" class="btn btn-outline-success btn-sm">Randevu Al</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-shopping-bag fa-2x text-warning mb-3"></i>
+                                <h6>Ürün Alışverişi</h6>
+                                <p class="text-muted small">Güzellik ürünleri satın alın</p>
+                                <a href="/Magaza" class="btn btn-outline-warning btn-sm">Mağazaya Git</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="alert alert-info">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-info-circle fa-2x me-3"></i>
+                        <div>
+                            <h6 class="mb-1">Yardıma mı ihtiyacınız var?</h6>
+                            <p class="mb-0">
+                                Randevunuzla ilgili herhangi bir sorunuz varsa 
+                                <a href="tel:+902121234567" class="fw-bold">+90 212 123 45 67</a> numarasından 
+                                bizi arayabilir veya <a href="/Iletisim" class="fw-bold">iletişim sayfamızdan</a> 
+                                mesaj gönderebilirsiniz.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section bg-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="text-center mb-5">Müşterilerimiz Ne Diyor?</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <img src="/images/testimonials/customer1.jpg" class="rounded-circle mb-3" width="80" height="80"
+                             onerror="this.src='/images/default-avatar.jpg'">
+                        <div class="rating mb-2">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="text-muted">"Randevu alma sistemi çok pratik. Hizmet kalitesi mükemmel!"</p>
+                        <h6 class="mb-0">Zeynep K.</h6>
+                        <small class="text-muted">İstanbul</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <img src="/images/testimonials/customer2.jpg" class="rounded-circle mb-3" width="80" height="80"
+                             onerror="this.src='/images/default-avatar.jpg'">
+                        <div class="rating mb-2">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="text-muted">"Harika bir deneyim. Kesinlikle tavsiye ederim!"</p>
+                        <h6 class="mb-0">Mehmet Y.</h6>
+                        <small class="text-muted">Ankara</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <img src="/images/testimonials/customer3.jpg" class="rounded-circle mb-3" width="80" height="80"
+                             onerror="this.src='/images/default-avatar.jpg'">
+                        <div class="rating mb-2">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star-half-alt text-warning"></i>
+                        </div>
+                        <p class="text-muted">"Çok memnun kaldım. Tekrar gelmeyi planlıyorum."</p>
+                        <h6 class="mb-0">Ayşe D.</h6>
+                        <small class="text-muted">İzmir</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <script>
+        // Add to calendar
+        function addToCalendar() {
+            const startDate = new Date('2024-02-28T14:30:00');
+            const endDate = new Date('2024-02-28T15:15:00');
+            
+            const event = {
+                title: 'Kuaför Randevusu - Saç Kesimi',
+                start: startDate.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+                end: endDate.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+                description: 'Güzellik Merkezi Elit - Saç Kesimi Randevusu',
+                location: 'Kadıköy, İstanbul'
+            };
+            
+            const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${event.start}/${event.end}&details=${encodeURIComponent(event.description)}&location=${encodeURIComponent(event.location)}`;
+            
+            window.open(googleCalendarUrl, '_blank');
+        }
+
+        // Print appointment
+        function printAppointment() {
+            window.print();
+        }
+
+        // Share appointment
+        function shareAppointment() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Kuaför Randevum',
+                    text: 'Kuaför randevumu aldım! 28 Şubat 2024, 14:30 - Güzellik Merkezi Elit',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                const text = 'Kuaför randevumu aldım! 28 Şubat 2024, 14:30 - Güzellik Merkezi Elit';
+                
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        KuaforSistemi.showToast('Randevu bilgileri panoya kopyalandı!', 'success');
+                    });
+                } else {
+                    KuaforSistemi.showToast('Paylaşım özelliği desteklenmiyor', 'warning');
+                }
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to success icon
+            const successIcon = document.querySelector('.success-icon i');
+            if (successIcon) {
+                successIcon.style.transform = 'scale(0)';
+                successIcon.style.transition = 'transform 0.5s ease-out';
+                
+                setTimeout(() => {
+                    successIcon.style.transform = 'scale(1)';
+                }, 300);
+            }
+
+            // Add fade-in animation to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.5s ease-out';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 500 + (index * 100));
+            });
+        });
+    </script>
+
+    <style>
+        /* Success Animation */
+        .success-icon {
+            animation: successPulse 2s infinite;
+        }
+
+        @@keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Appointment Details */
+        .appointment-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 123, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .detail-content strong {
+            display: block;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Next Steps */
+        .next-steps {
+            position: relative;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .step-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            width: 2px;
+            height: calc(100% - 20px);
+            background-color: #e9ecef;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-content h6 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        /* Print Styles */
+        @@media print {
+            .btn, .alert, .section:last-child {
+                display: none !important;
+            }
+            
+            .card {
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+            }
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .appointment-detail {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .detail-icon {
+                margin: 0 auto 0.5rem auto;
+            }
+
+            .step-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .step-item::after {
+                display: none;
+            }
+
+            .step-number {
+                margin: 0 auto 0.5rem auto;
+            }
+        }
+    </style>
