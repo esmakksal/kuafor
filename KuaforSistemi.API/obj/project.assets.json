@@ -5701,11 +5701,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\KuaforSistemi\\KuaforSistemi.API\\KuaforSistemi.API.csproj",
+      "projectUniqueName": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.API\\KuaforSistemi.API.csproj",
       "projectName": "KuaforSistemi.API",
-      "projectPath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\KuaforSistemi\\KuaforSistemi.API\\KuaforSistemi.API.csproj",
+      "projectPath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.API\\KuaforSistemi.API.csproj",
       "packagesPath": "C:\\Users\\sahin\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\KuaforSistemi\\KuaforSistemi.API\\obj\\",
+      "outputPath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -5727,14 +5727,14 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\KuaforSistemi\\KuaforSistemi.Core\\KuaforSistemi.Core.csproj": {
-              "projectPath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\KuaforSistemi\\KuaforSistemi.Core\\KuaforSistemi.Core.csproj"
+            "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.Core\\KuaforSistemi.Core.csproj": {
+              "projectPath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.Core\\KuaforSistemi.Core.csproj"
             },
-            "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\KuaforSistemi\\KuaforSistemi.Data\\KuaforSistemi.Data.csproj": {
-              "projectPath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\KuaforSistemi\\KuaforSistemi.Data\\KuaforSistemi.Data.csproj"
+            "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.Data\\KuaforSistemi.Data.csproj": {
+              "projectPath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.Data\\KuaforSistemi.Data.csproj"
             },
-            "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\KuaforSistemi\\KuaforSistemi.Shared\\KuaforSistemi.Shared.csproj": {
-              "projectPath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\KuaforSistemi\\KuaforSistemi.Shared\\KuaforSistemi.Shared.csproj"
+            "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.Shared\\KuaforSistemi.Shared.csproj": {
+              "projectPath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.Shared\\KuaforSistemi.Shared.csproj"
             }
           }
         }

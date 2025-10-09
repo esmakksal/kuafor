@@ -1,0 +1,397 @@
+@page "/admin/hizmetler/detay/{id:int}"
+@layout KuaforSistemi.Web.Areas.Admin.Shared._AdminLayout
+@* Hizmet Detayı *@
+
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="page-title">Hizmet Detayı</h1>
+            <p class="page-subtitle">Hizmet bilgilerini görüntüleyin ve düzenleyin</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/Admin">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="/admin/hizmetler">Hizmetler</a></li>
+                    <li class="breadcrumb-item active">Hizmet Detayı</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <div class="btn-group me-2" role="group">
+                <button class="btn btn-primary" onclick="editService()">
+                    <i class="fas fa-edit me-2"></i>Düzenle
+                </button>
+                <button class="btn btn-success" onclick="duplicateService()">
+                    <i class="fas fa-copy me-2"></i>Kopyala
+                </button>
+            </div>
+            <div class="btn-group" role="group">
+                <button class="btn btn-outline-info" onclick="viewBookings()">
+                    <i class="fas fa-calendar me-1"></i>Randevular
+                </button>
+                <button class="btn btn-outline-warning" onclick="viewAnalytics()">
+                    <i class="fas fa-chart-bar me-1"></i>Analitik
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Service Info Card -->
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Hizmet Bilgileri</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="/images/services/kadin-sac-kesimi.jpg" class="img-fluid rounded" alt="Hizmet Resmi">
+                    </div>
+                    <div class="col-md-8">
+                        <h4>Kadın Saç Kesimi</h4>
+                        <p class="text-muted">Profesyonel kadın saç kesimi</p>
+                        
+                        <div class="row mt-3">
+                            <div class="col-sm-6">
+                                <strong>Kategori:</strong> <span class="badge bg-primary">Saç Kesimi</span>
+                            </div>
+                            <div class="col-sm-6">
+                                <strong>İşletme:</strong> Ana Salon
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-2">
+                            <div class="col-sm-6">
+                                <strong>Fiyat:</strong> <span class="text-success">₺150.00</span>
+                            </div>
+                            <div class="col-sm-6">
+                                <strong>İndirimli Fiyat:</strong> <span class="text-warning">₺120.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-2">
+                            <div class="col-sm-6">
+                                <strong>Süre:</strong> 45 dakika
+                            </div>
+                            <div class="col-sm-6">
+                                <strong>Hazırlık Süresi:</strong> 5 dakika
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-2">
+                            <div class="col-sm-6">
+                                <strong>Cinsiyet:</strong> <span class="badge bg-pink">Kadın</span>
+                            </div>
+                            <div class="col-sm-6">
+                                <strong>Yaş Aralığı:</strong> 12-80 yaş
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" checked disabled>
+                                    <label class="form-check-label">Popüler Hizmet</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" disabled>
+                                    <label class="form-check-label">Yeni Hizmet</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" checked disabled>
+                                    <label class="form-check-label">Online Rezervasyon</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h6>Açıklama</h6>
+                        <p>Deneyimli kuaförlerimiz tarafından modern tekniklerle yapılan kadın saç kesimi hizmeti. Saç tipinize ve yüz şeklinize uygun kesim önerileri sunulur.</p>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <h6>Detaylı Açıklama</h6>
+                        <p>Profesyonel kadın saç kesimi hizmetimizde, müşterilerimizin saç tipi, yüz şekli ve kişisel tercihleri göz önünde bulundurularak en uygun kesim stili belirlenir. Deneyimli kuaförlerimiz, modern kesim teknikleri kullanarak saçlarınızı şekillendirir ve size en uygun görünümü sağlar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <!-- Status Card -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Durum</h6>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <span class="badge bg-success fs-6">Aktif</span>
+                </div>
+                <div class="mb-3">
+                    <button class="btn btn-warning btn-sm" onclick="toggleStatus()">
+                        <i class="fas fa-toggle-off me-1"></i>Durumu Değiştir
+                    </button>
+                </div>
+                <div class="text-muted">
+                    <small>Son güncelleme: 15 Ocak 2025</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Hızlı İstatistikler</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="border-end">
+                            <h4 class="text-primary">156</h4>
+                            <small class="text-muted">Toplam Randevu</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-success">₺23,400</h4>
+                        <small class="text-muted">Toplam Gelir</small>
+                    </div>
+                </div>
+                <hr>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="border-end">
+                            <h4 class="text-info">4.8</h4>
+                            <small class="text-muted">Ortalama Puan</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-warning">12</h4>
+                        <small class="text-muted">Bu Ay</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Hızlı İşlemler</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary" onclick="editService()">
+                        <i class="fas fa-edit me-2"></i>Hizmeti Düzenle
+                    </button>
+                    <button class="btn btn-outline-success" onclick="duplicateService()">
+                        <i class="fas fa-copy me-2"></i>Hizmeti Kopyala
+                    </button>
+                    <button class="btn btn-outline-info" onclick="viewBookings()">
+                        <i class="fas fa-calendar me-2"></i>Randevuları Görüntüle
+                    </button>
+                    <button class="btn btn-outline-warning" onclick="viewAnalytics()">
+                        <i class="fas fa-chart-bar me-2"></i>Analitikleri Görüntüle
+                    </button>
+                    <button class="btn btn-outline-danger" onclick="deleteService()">
+                        <i class="fas fa-trash me-2"></i>Hizmeti Sil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Bookings -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Son Randevular</h6>
+        <button class="btn btn-sm btn-outline-primary" onclick="viewAllBookings()">
+            Tümünü Görüntüle
+        </button>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Tarih</th>
+                        <th>Müşteri</th>
+                        <th>Kuaför</th>
+                        <th>Saat</th>
+                        <th>Durum</th>
+                        <th>Tutar</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>15 Ocak 2025</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="/images/customers/ayse-yilmaz.jpg" class="rounded-circle me-2" width="30" height="30" alt="Müşteri">
+                                <div>
+                                    <strong>Ayşe Yılmaz</strong>
+                                    <br><small class="text-muted">ayse.yilmaz@email.com</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Ayşe Demir</td>
+                        <td>14:00</td>
+                        <td><span class="badge bg-success">Tamamlandı</span></td>
+                        <td>₺150.00</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-info" onclick="viewBooking(1)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>14 Ocak 2025</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="/images/customers/zeynep-kaya.jpg" class="rounded-circle me-2" width="30" height="30" alt="Müşteri">
+                                <div>
+                                    <strong>Zeynep Kaya</strong>
+                                    <br><small class="text-muted">zeynep.kaya@email.com</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Fatma Kaya</td>
+                        <td>10:30</td>
+                        <td><span class="badge bg-success">Tamamlandı</span></td>
+                        <td>₺150.00</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-info" onclick="viewBooking(2)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>13 Ocak 2025</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="/images/customers/elif-demir.jpg" class="rounded-circle me-2" width="30" height="30" alt="Müşteri">
+                                <div>
+                                    <strong>Elif Demir</strong>
+                                    <br><small class="text-muted">elif.demir@email.com</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Ayşe Demir</td>
+                        <td>16:15</td>
+                        <td><span class="badge bg-warning">Beklemede</span></td>
+                        <td>₺150.00</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-info" onclick="viewBooking(3)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Analytics Chart -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Aylık Randevu Trendi</h6>
+    </div>
+    <div class="card-body">
+        <canvas id="bookingChart" width="400" height="100"></canvas>
+    </div>
+</div>
+
+<style>
+.badge.bg-pink {
+    background-color: #e91e63 !important;
+    color: white;
+}
+
+.border-end {
+    border-right: 1px solid #dee2e6 !important;
+}
+</style>
+
+<script>
+// Service Detail Functions
+function editService() {
+    console.log('Edit service');
+    // Implement edit functionality
+}
+
+function duplicateService() {
+    console.log('Duplicate service');
+    // Implement duplicate functionality
+}
+
+function viewBookings() {
+    console.log('View bookings');
+    // Implement view bookings functionality
+}
+
+function viewAllBookings() {
+    console.log('View all bookings');
+    // Implement view all bookings functionality
+}
+
+function viewBooking(id) {
+    console.log('View booking:', id);
+    // Implement view booking functionality
+}
+
+function viewAnalytics() {
+    console.log('View analytics');
+    // Implement view analytics functionality
+}
+
+function toggleStatus() {
+    console.log('Toggle status');
+    // Implement toggle status functionality
+}
+
+function deleteService() {
+    if (confirm('Bu hizmeti silmek istediğinizden emin misiniz?')) {
+        console.log('Delete service');
+        // Implement delete functionality
+    }
+}
+
+// Chart initialization
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('bookingChart').getContext('2d');
+    
+    // Sample chart data
+    const chartData = {
+        labels: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran'],
+        datasets: [{
+            label: 'Randevu Sayısı',
+            data: [12, 19, 15, 25, 22, 18],
+            borderColor: 'rgb(75, 192, 192)',
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            tension: 0.1
+        }]
+    };
+    
+    // Initialize chart (you'll need Chart.js library)
+    // new Chart(ctx, {
+    //     type: 'line',
+    //     data: chartData,
+    //     options: {
+    //         responsive: true,
+    //         scales: {
+    //             y: {
+    //                 beginAtZero: true
+    //             }
+    //         }
+    //     }
+    // });
+});
+</script>

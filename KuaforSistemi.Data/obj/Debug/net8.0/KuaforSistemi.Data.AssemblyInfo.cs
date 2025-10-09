@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KuaforSistemi.Data")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c8ac098892cb698ff226fafa76e248c5b057f974")]
 [assembly: System.Reflection.AssemblyProductAttribute("KuaforSistemi.Data")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KuaforSistemi.Data")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

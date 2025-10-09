@@ -1,0 +1,676 @@
+@page "/admin/kampanyalar"
+@layout KuaforSistemi.Web.Areas.Admin.Shared._AdminLayout
+@* Kampanya Yönetimi *@
+
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="page-title">Kampanya Yönetimi</h1>
+            <p class="page-subtitle">Kampanyaları yönetin ve düzenleyin</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/Admin">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Kampanyalar</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <div class="btn-group me-2" role="group">
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#campaignModal">
+                    <i class="fas fa-plus me-2"></i>Yeni Kampanya
+                </button>
+                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#templateModal">
+                    <i class="fas fa-copy me-2"></i>Şablon Kullan
+                </button>
+            </div>
+            <div class="btn-group" role="group">
+                <button class="btn btn-outline-primary" onclick="exportCampaigns()">
+                    <i class="fas fa-file-excel me-1"></i>Dışa Aktar
+                </button>
+                <button class="btn btn-outline-warning" onclick="duplicateCampaign()">
+                    <i class="fas fa-clone me-1"></i>Kopyala
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Toplam Kampanya
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">40</div>
+                        <div class="text-xs text-success">
+                            <i class="fas fa-arrow-up"></i> %8.2 artış
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-tags fa-2x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Aktif Kampanya
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">32</div>
+                        <div class="text-xs text-success">
+                            <i class="fas fa-check"></i> %80.0 aktif
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-check-circle fa-2x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                            Ortalama İndirim
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">%22.5</div>
+                        <div class="text-xs text-info">
+                            <i class="fas fa-percentage"></i> Kampanya başına
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-percentage fa-2x text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Toplam Kazanç
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">₺45,250</div>
+                        <div class="text-xs text-warning">
+                            <i class="fas fa-lira-sign"></i> Bu ay
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-lira-sign fa-2x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Filtreler</h6>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="form-label">Kampanya Tipi</label>
+                <select class="form-select" id="campaignTypeFilter">
+                    <option value="">Tüm Tipler</option>
+                    <option value="Genel">Genel</option>
+                    <option value="Ürün">Ürün Kategorisi</option>
+                    <option value="Marka">Marka</option>
+                    <option value="Müşteri">Müşteri Tipi</option>
+                    <option value="Miktar">Miktar</option>
+                    <option value="Özel Gün">Özel Gün</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Durum</label>
+                <select class="form-select" id="statusFilter">
+                    <option value="">Tüm Durumlar</option>
+                    <option value="1">Aktif</option>
+                    <option value="0">Pasif</option>
+                    <option value="upcoming">Yaklaşan</option>
+                    <option value="expired">Süresi Dolmuş</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">İndirim Aralığı</label>
+                <select class="form-select" id="discountFilter">
+                    <option value="">Tüm İndirimler</option>
+                    <option value="0-10">%0-10</option>
+                    <option value="10-20">%10-20</option>
+                    <option value="20-30">%20-30</option>
+                    <option value="30+">%30+</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Arama</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="searchInput" placeholder="Kampanya adı...">
+                    <button class="btn btn-outline-secondary" type="button" onclick="searchCampaigns()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-12">
+                <button class="btn btn-primary me-2" onclick="applyFilters()">
+                    <i class="fas fa-filter me-1"></i>Filtrele
+                </button>
+                <button class="btn btn-outline-secondary" onclick="clearFilters()">
+                    <i class="fas fa-times me-1"></i>Temizle
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Campaigns Table -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Kampanya Listesi</h6>
+        <div class="btn-group" role="group">
+            <button class="btn btn-sm btn-outline-primary" onclick="refreshCampaigns()">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-info" onclick="toggleView()">
+                <i class="fas fa-th"></i>
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="campaignsTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>
+                            <input type="checkbox" class="form-check-input" id="selectAll">
+                        </th>
+                        <th>ID</th>
+                        <th>Kampanya Adı</th>
+                        <th>Tip</th>
+                        <th>İndirim</th>
+                        <th>Başlangıç</th>
+                        <th>Bitiş</th>
+                        <th>Min. Tutar</th>
+                        <th>Durum</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Sample Data -->
+                    <tr>
+                        <td><input type="checkbox" class="form-check-input"></td>
+                        <td>1</td>
+                        <td>
+                            <div>
+                                <strong>Yeni Yıl Kampanyası</strong>
+                                <br><small class="text-muted">Yeni yıla özel %20 indirim!</small>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-primary">Genel</span></td>
+                        <td><span class="text-success"><strong>%20</strong></span></td>
+                        <td>15 Oca 2025</td>
+                        <td>31 Oca 2025</td>
+                        <td>₺100</td>
+                        <td><span class="badge bg-success">Aktif</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editCampaign(1)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="viewCampaign(1)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning" onclick="duplicateCampaign(1)">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteCampaign(1)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" class="form-check-input"></td>
+                        <td>2</td>
+                        <td>
+                            <div>
+                                <strong>Sevgililer Günü Özel</strong>
+                                <br><small class="text-muted">Sevgililer gününe özel %15 indirim</small>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-info">Özel Gün</span></td>
+                        <td><span class="text-success"><strong>%15</strong></span></td>
+                        <td>10 Şub 2025</td>
+                        <td>17 Şub 2025</td>
+                        <td>₺150</td>
+                        <td><span class="badge bg-warning">Yaklaşan</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editCampaign(2)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="viewCampaign(2)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning" onclick="duplicateCampaign(2)">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteCampaign(2)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" class="form-check-input"></td>
+                        <td>3</td>
+                        <td>
+                            <div>
+                                <strong>Şampuan Kampanyası</strong>
+                                <br><small class="text-muted">Tüm şampuanlarda %15 indirim</small>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-warning">Ürün</span></td>
+                        <td><span class="text-success"><strong>%15</strong></span></td>
+                        <td>01 Oca 2025</td>
+                        <td>31 Oca 2025</td>
+                        <td>₺50</td>
+                        <td><span class="badge bg-success">Aktif</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editCampaign(3)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="viewCampaign(3)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning" onclick="duplicateCampaign(3)">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteCampaign(3)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" class="form-check-input"></td>
+                        <td>4</td>
+                        <td>
+                            <div>
+                                <strong>VIP Müşteri Özel</strong>
+                                <br><small class="text-muted">VIP müşteriler için %30 indirim</small>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-success">Müşteri</span></td>
+                        <td><span class="text-success"><strong>%30</strong></span></td>
+                        <td>01 Oca 2025</td>
+                        <td>31 Ara 2025</td>
+                        <td>₺200</td>
+                        <td><span class="badge bg-success">Aktif</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editCampaign(4)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="viewCampaign(4)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning" onclick="duplicateCampaign(4)">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteCampaign(4)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" class="form-check-input"></td>
+                        <td>5</td>
+                        <td>
+                            <div>
+                                <strong>Mega İndirim</strong>
+                                <br><small class="text-muted">Mega indirim kampanyası %50 indirim</small>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-danger">Genel</span></td>
+                        <td><span class="text-success"><strong>%50</strong></span></td>
+                        <td>01 Tem 2025</td>
+                        <td>07 Tem 2025</td>
+                        <td>₺300</td>
+                        <td><span class="badge bg-secondary">Gelecek</span></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editCampaign(5)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="viewCampaign(5)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning" onclick="duplicateCampaign(5)">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteCampaign(5)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Campaign Modal -->
+<div class="modal fade" id="campaignModal" tabindex="-1" aria-labelledby="campaignModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="campaignModalLabel">Yeni Kampanya Ekle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="campaignForm">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="campaignName" class="form-label">Kampanya Adı *</label>
+                                <input type="text" class="form-control" id="campaignName" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="campaignType" class="form-label">Kampanya Tipi *</label>
+                                <select class="form-select" id="campaignType" required>
+                                    <option value="">Tip Seçin</option>
+                                    <option value="Genel">Genel</option>
+                                    <option value="Ürün">Ürün Kategorisi</option>
+                                    <option value="Marka">Marka</option>
+                                    <option value="Müşteri">Müşteri Tipi</option>
+                                    <option value="Miktar">Miktar</option>
+                                    <option value="Özel Gün">Özel Gün</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="campaignDescription" class="form-label">Açıklama</label>
+                        <textarea class="form-control" id="campaignDescription" rows="3"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="discountType" class="form-label">İndirim Tipi *</label>
+                                <select class="form-select" id="discountType" required>
+                                    <option value="">Tip Seçin</option>
+                                    <option value="percentage">Yüzde (%)</option>
+                                    <option value="amount">Tutar (₺)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="discountValue" class="form-label">İndirim Değeri *</label>
+                                <input type="number" class="form-control" id="discountValue" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="minimumAmount" class="form-label">Minimum Tutar (₺)</label>
+                                <input type="number" class="form-control" id="minimumAmount" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="startDate" class="form-label">Başlangıç Tarihi *</label>
+                                <input type="date" class="form-control" id="startDate" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="endDate" class="form-label">Bitiş Tarihi *</label>
+                                <input type="date" class="form-control" id="endDate" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="targetProducts" class="form-label">Hedef Ürünler</label>
+                                <select class="form-select" id="targetProducts" multiple>
+                                    <option value="all">Tüm Ürünler</option>
+                                    <option value="shampoo">Şampuanlar</option>
+                                    <option value="conditioner">Saç Kremleri</option>
+                                    <option value="hair-color">Saç Boyaları</option>
+                                    <option value="skin-care">Cilt Bakımı</option>
+                                    <option value="makeup">Makiyaj</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="targetCustomers" class="form-label">Hedef Müşteriler</label>
+                                <select class="form-select" id="targetCustomers" multiple>
+                                    <option value="all">Tüm Müşteriler</option>
+                                    <option value="vip">VIP Müşteriler</option>
+                                    <option value="new">Yeni Müşteriler</option>
+                                    <option value="loyal">Sadık Müşteriler</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="campaignActive" checked>
+                                <label class="form-check-label" for="campaignActive">
+                                    Aktif
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="campaignEmailNotification">
+                                <label class="form-check-label" for="campaignEmailNotification">
+                                    Email Bildirimi
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="campaignSmsNotification">
+                                <label class="form-check-label" for="campaignSmsNotification">
+                                    SMS Bildirimi
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-primary" onclick="saveCampaign()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Template Modal -->
+<div class="modal fade" id="templateModal" tabindex="-1" aria-labelledby="templateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="templateModalLabel">Kampanya Şablonu Seç</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">Yeni Yıl Kampanyası</h6>
+                                <p class="card-text">Yeni yıla özel %20 indirim kampanyası şablonu.</p>
+                                <button class="btn btn-primary btn-sm" onclick="useTemplate('newyear')">Kullan</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">Sevgililer Günü</h6>
+                                <p class="card-text">Sevgililer günü özel %15 indirim kampanyası.</p>
+                                <button class="btn btn-primary btn-sm" onclick="useTemplate('valentine')">Kullan</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">VIP Müşteri Özel</h6>
+                                <p class="card-text">VIP müşteriler için %30 indirim kampanyası.</p>
+                                <button class="btn btn-primary btn-sm" onclick="useTemplate('vip')">Kullan</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">Ürün Kategorisi</h6>
+                                <p class="card-text">Belirli ürün kategorisi için indirim kampanyası.</p>
+                                <button class="btn btn-primary btn-sm" onclick="useTemplate('category')">Kullan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.border-left-primary {
+    border-left: 0.25rem solid #4e73df !important;
+}
+
+.border-left-success {
+    border-left: 0.25rem solid #1cc88a !important;
+}
+
+.border-left-info {
+    border-left: 0.25rem solid #36b9cc !important;
+}
+
+.border-left-warning {
+    border-left: 0.25rem solid #f6c23e !important;
+}
+</style>
+
+<script>
+// Campaign Management Functions
+function editCampaign(id) {
+    console.log('Edit campaign:', id);
+    // Implement edit functionality
+}
+
+function viewCampaign(id) {
+    console.log('View campaign:', id);
+    // Implement view functionality
+}
+
+function duplicateCampaign(id) {
+    console.log('Duplicate campaign:', id);
+    // Implement duplicate functionality
+}
+
+function deleteCampaign(id) {
+    if (confirm('Bu kampanyayı silmek istediğinizden emin misiniz?')) {
+        console.log('Delete campaign:', id);
+        // Implement delete functionality
+    }
+}
+
+function saveCampaign() {
+    console.log('Save campaign');
+    // Implement save functionality
+}
+
+function useTemplate(templateType) {
+    console.log('Use template:', templateType);
+    // Implement template functionality
+}
+
+function exportCampaigns() {
+    console.log('Export campaigns');
+    // Implement export functionality
+}
+
+function searchCampaigns() {
+    const searchTerm = document.getElementById('searchInput').value;
+    console.log('Search campaigns:', searchTerm);
+    // Implement search functionality
+}
+
+function applyFilters() {
+    const campaignType = document.getElementById('campaignTypeFilter').value;
+    const status = document.getElementById('statusFilter').value;
+    const discount = document.getElementById('discountFilter').value;
+    
+    console.log('Apply filters:', { campaignType, status, discount });
+    // Implement filter functionality
+}
+
+function clearFilters() {
+    document.getElementById('campaignTypeFilter').value = '';
+    document.getElementById('statusFilter').value = '';
+    document.getElementById('discountFilter').value = '';
+    document.getElementById('searchInput').value = '';
+    console.log('Clear filters');
+    // Implement clear filters functionality
+}
+
+function refreshCampaigns() {
+    console.log('Refresh campaigns');
+    // Implement refresh functionality
+}
+
+function toggleView() {
+    console.log('Toggle view');
+    // Implement toggle view functionality
+}
+
+// Select All functionality
+document.getElementById('selectAll').addEventListener('change', function() {
+    const checkboxes = document.querySelectorAll('#campaignsTable tbody input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+        checkbox.checked = this.checked;
+    });
+});
+</script>

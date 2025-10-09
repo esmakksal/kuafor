@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "s8p00GogesQ=",
+  "dgSpecHash": "AF3TaqVEKyE=",
   "success": true,
-  "projectFilePath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\KuaforSistemi\\KuaforSistemi.Core\\KuaforSistemi.Core.csproj",
+  "projectFilePath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.Core\\KuaforSistemi.Core.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\sahin\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
     "C:\\Users\\sahin\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
@@ -24,15 +24,16 @@
     "C:\\Users\\sahin\\.nuget\\packages\\microsoft.identitymodel.jsonwebtokens\\7.0.0\\microsoft.identitymodel.jsonwebtokens.7.0.0.nupkg.sha512",
     "C:\\Users\\sahin\\.nuget\\packages\\microsoft.identitymodel.logging\\7.0.0\\microsoft.identitymodel.logging.7.0.0.nupkg.sha512",
     "C:\\Users\\sahin\\.nuget\\packages\\microsoft.identitymodel.tokens\\7.0.0\\microsoft.identitymodel.tokens.7.0.0.nupkg.sha512",
-    "C:\\Users\\sahin\\.nuget\\packages\\system.identitymodel.tokens.jwt\\7.0.0\\system.identitymodel.tokens.jwt.7.0.0.nupkg.sha512",
-    "C:\\Users\\sahin\\.nuget\\packages\\microsoft.net.sdk.compilers.toolset\\9.0.301\\microsoft.net.sdk.compilers.toolset.9.0.301.nupkg.sha512"
+    "C:\\Users\\sahin\\.nuget\\packages\\system.identitymodel.tokens.jwt\\7.0.0\\system.identitymodel.tokens.jwt.7.0.0.nupkg.sha512"
   ],
   "logs": [
     {
       "code": "NU1902",
       "level": "Warning",
+      "message": "'System.IdentityModel.Tokens.Jwt' 7.0.0 paketinde önem derecesi orta olan bilinen bir https://github.com/advisories/GHSA-59j7-ghrg-fj52 güvenlik açığı var",
+      "projectPath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.Core\\KuaforSistemi.Core.csproj",
       "warningLevel": 1,
-      "message": "Package 'System.IdentityModel.Tokens.Jwt' 7.0.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-59j7-ghrg-fj52",
+      "filePath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.Core\\KuaforSistemi.Core.csproj",
       "libraryId": "System.IdentityModel.Tokens.Jwt",
       "targetGraphs": [
         "net8.0"

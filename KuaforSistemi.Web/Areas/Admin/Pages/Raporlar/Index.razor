@@ -1,0 +1,914 @@
+@page "/admin/raporlar"
+@layout KuaforSistemi.Web.Areas.Admin.Shared._AdminLayout
+@* Raporlar Yönetimi *@
+
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="page-title">Raporlar</h1>
+            <p class="page-subtitle">İşletme performansını analiz edin ve raporları görüntüleyin</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/Admin">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Raporlar</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <div class="btn-group me-2" role="group">
+                <button class="btn btn-success" onclick="exportReport()">
+                    <i class="fas fa-file-excel me-2"></i>Excel'e Aktar
+                </button>
+                <button class="btn btn-info" onclick="printReport()">
+                    <i class="fas fa-print me-2"></i>Yazdır
+                </button>
+            </div>
+            <div class="btn-group" role="group">
+                <button class="btn btn-outline-primary" onclick="refreshReports()">
+                    <i class="fas fa-sync-alt me-1"></i>Yenile
+                </button>
+                <button class="btn btn-outline-secondary" onclick="scheduleReport()">
+                    <i class="fas fa-clock me-1"></i>Zamanla
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Report Navigation -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Rapor Türleri</h6>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 report-card" onclick="showReport('dashboard')">
+                    <div class="card-body text-center">
+                        <i class="fas fa-tachometer-alt fa-3x text-primary mb-3"></i>
+                        <h6>Dashboard</h6>
+                        <small class="text-muted">Genel istatistikler</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 report-card" onclick="showReport('gelir')">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                        <h6>Gelir Raporu</h6>
+                        <small class="text-muted">Aylık gelir analizi</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 report-card" onclick="showReport('musteri')">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-3x text-info mb-3"></i>
+                        <h6>Müşteri Analizi</h6>
+                        <small class="text-muted">Müşteri davranışları</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 report-card" onclick="showReport('hizmet')">
+                    <div class="card-body text-center">
+                        <i class="fas fa-cut fa-3x text-warning mb-3"></i>
+                        <h6>Hizmet Performansı</h6>
+                        <small class="text-muted">Hizmet analizi</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 report-card" onclick="showReport('urun')">
+                    <div class="card-body text-center">
+                        <i class="fas fa-box fa-3x text-secondary mb-3"></i>
+                        <h6>Ürün Satışları</h6>
+                        <small class="text-muted">Satış performansı</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 report-card" onclick="showReport('stok')">
+                    <div class="card-body text-center">
+                        <i class="fas fa-warehouse fa-3x text-danger mb-3"></i>
+                        <h6>Stok Durumu</h6>
+                        <small class="text-muted">Stok analizi</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 report-card" onclick="showReport('randevu')">
+                    <div class="card-body text-center">
+                        <i class="fas fa-calendar-alt fa-3x text-primary mb-3"></i>
+                        <h6>Randevu Analizi</h6>
+                        <small class="text-muted">Randevu istatistikleri</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 report-card" onclick="showReport('kampanya')">
+                    <div class="card-body text-center">
+                        <i class="fas fa-tags fa-3x text-success mb-3"></i>
+                        <h6>Kampanya Performansı</h6>
+                        <small class="text-muted">Kampanya analizi</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Report Content Area -->
+<div id="reportContent">
+    <!-- Dashboard Report -->
+    <div id="dashboardReport" class="report-section" style="display: none;">
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Toplam Müşteri
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalCustomers">2,456</div>
+                                <div class="text-xs text-success">
+                                    <i class="fas fa-arrow-up"></i> %12.5 artış
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-users fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    Toplam Gelir
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalRevenue">₺485,750</div>
+                                <div class="text-xs text-success">
+                                    <i class="fas fa-arrow-up"></i> %8.2 artış
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-lira-sign fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                    Toplam Randevu
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalAppointments">1,234</div>
+                                <div class="text-xs text-info">
+                                    <i class="fas fa-calendar"></i> Bu ay
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-calendar-alt fa-2x text-info"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                    Aktif Kampanya
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" id="activeCampaigns">32</div>
+                                <div class="text-xs text-warning">
+                                    <i class="fas fa-tags"></i> Devam eden
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-tags fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Revenue Report -->
+    <div id="gelirReport" class="report-section" style="display: none;">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Aylık Gelir Raporu</h6>
+                <div class="btn-group" role="group">
+                    <select class="form-select form-select-sm" id="yearSelect" onchange="loadRevenueReport()">
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body">
+                <canvas id="revenueChart" width="400" height="100"></canvas>
+            </div>
+        </div>
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Aylık Detaylar</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="revenueTable">
+                        <thead>
+                            <tr>
+                                <th>Ay</th>
+                                <th>Toplam Gelir</th>
+                                <th>Sipariş Sayısı</th>
+                                <th>Ortalama Sipariş Tutarı</th>
+                            </tr>
+                        </thead>
+                        <tbody id="revenueTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Analysis Report -->
+    <div id="musteriReport" class="report-section" style="display: none;">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Müşteri İstatistikleri</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="border-end">
+                                    <h4 class="text-primary" id="totalCustomersCount">2,456</h4>
+                                    <small class="text-muted">Toplam Müşteri</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <h4 class="text-success" id="activeCustomersCount">2,234</h4>
+                                <small class="text-muted">Aktif Müşteri</small>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="border-end">
+                                    <h4 class="text-info" id="vipCustomersCount">156</h4>
+                                    <small class="text-muted">VIP Müşteri</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <h4 class="text-warning" id="newCustomersCount">89</h4>
+                                <small class="text-muted">Yeni Müşteri</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Şehir Dağılımı</h6>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="cityChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Performance Report -->
+    <div id="hizmetReport" class="report-section" style="display: none;">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Hizmet Performans Raporu</h6>
+                <div class="btn-group" role="group">
+                    <input type="date" class="form-control form-control-sm" id="serviceStartDate" onchange="loadServiceReport()">
+                    <input type="date" class="form-control form-control-sm" id="serviceEndDate" onchange="loadServiceReport()">
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="serviceTable">
+                        <thead>
+                            <tr>
+                                <th>Hizmet Adı</th>
+                                <th>Kategori</th>
+                                <th>Fiyat</th>
+                                <th>Randevu Sayısı</th>
+                                <th>Toplam Gelir</th>
+                                <th>Ortalama Puan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="serviceTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Sales Report -->
+    <div id="urunReport" class="report-section" style="display: none;">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Ürün Satış Raporu</h6>
+                <div class="btn-group" role="group">
+                    <input type="date" class="form-control form-control-sm" id="productStartDate" onchange="loadProductReport()">
+                    <input type="date" class="form-control form-control-sm" id="productEndDate" onchange="loadProductReport()">
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="productTable">
+                        <thead>
+                            <tr>
+                                <th>Ürün Adı</th>
+                                <th>Kategori</th>
+                                <th>Marka</th>
+                                <th>Satış Fiyatı</th>
+                                <th>Satılan Miktar</th>
+                                <th>Toplam Gelir</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stock Status Report -->
+    <div id="stokReport" class="report-section" style="display: none;">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Stok Durumu Raporu</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="stockTable">
+                        <thead>
+                            <tr>
+                                <th>Ürün Adı</th>
+                                <th>Mevcut Stok</th>
+                                <th>Rezerve Stok</th>
+                                <th>Kullanılabilir</th>
+                                <th>Son Giriş</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Analysis Report -->
+    <div id="randevuReport" class="report-section" style="display: none;">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Randevu İstatistikleri</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="border-end">
+                                    <h4 class="text-primary" id="totalAppointmentsCount">1,234</h4>
+                                    <small class="text-muted">Toplam Randevu</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <h4 class="text-success" id="completedAppointmentsCount">1,100</h4>
+                                <small class="text-muted">Tamamlanan</small>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="border-end">
+                                    <h4 class="text-danger" id="cancelledAppointmentsCount">89</h4>
+                                    <small class="text-muted">İptal Edilen</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <h4 class="text-warning" id="pendingAppointmentsCount">45</h4>
+                                <small class="text-muted">Bekleyen</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Günlük Dağılım</h6>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="appointmentChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campaign Performance Report -->
+    <div id="kampanyaReport" class="report-section" style="display: none;">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Kampanya Performans Raporu</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="campaignTable">
+                        <thead>
+                            <tr>
+                                <th>Kampanya Adı</th>
+                                <th>İndirim Oranı</th>
+                                <th>Başlangıç</th>
+                                <th>Bitiş</th>
+                                <th>Durum</th>
+                                <th>Kullanım Sayısı</th>
+                                <th>Toplam Tasarruf</th>
+                            </tr>
+                        </thead>
+                        <tbody id="campaignTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.report-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.report-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.report-section {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.border-left-primary {
+    border-left: 0.25rem solid #4e73df !important;
+}
+
+.border-left-success {
+    border-left: 0.25rem solid #1cc88a !important;
+}
+
+.border-left-info {
+    border-left: 0.25rem solid #36b9cc !important;
+}
+
+.border-left-warning {
+    border-left: 0.25rem solid #f6c23e !important;
+}
+
+.border-end {
+    border-right: 1px solid #dee2e6 !important;
+}
+</style>
+
+<script>
+let currentReport = 'dashboard';
+let charts = {};
+
+// Report Management Functions
+function showReport(reportType) {
+    // Hide all report sections
+    document.querySelectorAll('.report-section').forEach(section => {
+        section.style.display = 'none';
+    });
+    
+    // Remove active class from all cards
+    document.querySelectorAll('.report-card').forEach(card => {
+        card.classList.remove('border-primary');
+    });
+    
+    // Show selected report
+    const reportSection = document.getElementById(reportType + 'Report');
+    if (reportSection) {
+        reportSection.style.display = 'block';
+        currentReport = reportType;
+        
+        // Add active class to clicked card
+        event.currentTarget.classList.add('border-primary');
+        
+        // Load report data
+        loadReportData(reportType);
+    }
+}
+
+function loadReportData(reportType) {
+    switch(reportType) {
+        case 'dashboard':
+            loadDashboardData();
+            break;
+        case 'gelir':
+            loadRevenueReport();
+            break;
+        case 'musteri':
+            loadCustomerReport();
+            break;
+        case 'hizmet':
+            loadServiceReport();
+            break;
+        case 'urun':
+            loadProductReport();
+            break;
+        case 'stok':
+            loadStockReport();
+            break;
+        case 'randevu':
+            loadAppointmentReport();
+            break;
+        case 'kampanya':
+            loadCampaignReport();
+            break;
+    }
+}
+
+// API Functions
+async function loadDashboardData() {
+    try {
+        const response = await fetch('/api/admin/raporlar/dashboard');
+        const data = await response.json();
+        
+        if (data.success) {
+            document.getElementById('totalCustomers').textContent = data.data.toplamMusteri.toLocaleString();
+            document.getElementById('totalRevenue').textContent = '₺' + data.data.toplamGelir.toLocaleString();
+            document.getElementById('totalAppointments').textContent = data.data.toplamRandevu.toLocaleString();
+            document.getElementById('activeCampaigns').textContent = data.data.aktifKampanya;
+        }
+    } catch (error) {
+        console.error('Dashboard verileri yüklenirken hata:', error);
+    }
+}
+
+async function loadRevenueReport() {
+    try {
+        const year = document.getElementById('yearSelect').value;
+        const response = await fetch(`/api/admin/raporlar/gelir/aylik?yil=${year}`);
+        const data = await response.json();
+        
+        if (data.success) {
+            updateRevenueChart(data.data);
+            updateRevenueTable(data.data);
+        }
+    } catch (error) {
+        console.error('Gelir raporu yüklenirken hata:', error);
+    }
+}
+
+async function loadCustomerReport() {
+    try {
+        const response = await fetch('/api/admin/raporlar/musteri/analiz');
+        const data = await response.json();
+        
+        if (data.success) {
+            document.getElementById('totalCustomersCount').textContent = data.data.toplamMusteri.toLocaleString();
+            document.getElementById('activeCustomersCount').textContent = data.data.aktifMusteri.toLocaleString();
+            document.getElementById('vipCustomersCount').textContent = data.data.vipMusteri.toLocaleString();
+            document.getElementById('newCustomersCount').textContent = data.data.yeniMusteri.toLocaleString();
+            
+            updateCityChart(data.data.sehirDagilimi);
+        }
+    } catch (error) {
+        console.error('Müşteri raporu yüklenirken hata:', error);
+    }
+}
+
+async function loadServiceReport() {
+    try {
+        const startDate = document.getElementById('serviceStartDate').value;
+        const endDate = document.getElementById('serviceEndDate').value;
+        const response = await fetch(`/api/admin/raporlar/hizmet/performans?baslangicTarihi=${startDate}&bitisTarihi=${endDate}`);
+        const data = await response.json();
+        
+        if (data.success) {
+            updateServiceTable(data.data);
+        }
+    } catch (error) {
+        console.error('Hizmet raporu yüklenirken hata:', error);
+    }
+}
+
+async function loadProductReport() {
+    try {
+        const startDate = document.getElementById('productStartDate').value;
+        const endDate = document.getElementById('productEndDate').value;
+        const response = await fetch(`/api/admin/raporlar/urun/satis?baslangicTarihi=${startDate}&bitisTarihi=${endDate}`);
+        const data = await response.json();
+        
+        if (data.success) {
+            updateProductTable(data.data);
+        }
+    } catch (error) {
+        console.error('Ürün raporu yüklenirken hata:', error);
+    }
+}
+
+async function loadStockReport() {
+    try {
+        const response = await fetch('/api/admin/raporlar/stok/durum');
+        const data = await response.json();
+        
+        if (data.success) {
+            updateStockTable(data.data);
+        }
+    } catch (error) {
+        console.error('Stok raporu yüklenirken hata:', error);
+    }
+}
+
+async function loadAppointmentReport() {
+    try {
+        const response = await fetch('/api/admin/raporlar/randevu/analiz');
+        const data = await response.json();
+        
+        if (data.success) {
+            document.getElementById('totalAppointmentsCount').textContent = data.data.toplamRandevu.toLocaleString();
+            document.getElementById('completedAppointmentsCount').textContent = data.data.tamamlananRandevu.toLocaleString();
+            document.getElementById('cancelledAppointmentsCount').textContent = data.data.iptalEdilenRandevu.toLocaleString();
+            document.getElementById('pendingAppointmentsCount').textContent = data.data.bekleyenRandevu.toLocaleString();
+            
+            updateAppointmentChart(data.data.gunlukDagilim);
+        }
+    } catch (error) {
+        console.error('Randevu raporu yüklenirken hata:', error);
+    }
+}
+
+async function loadCampaignReport() {
+    try {
+        const response = await fetch('/api/admin/raporlar/kampanya/performans');
+        const data = await response.json();
+        
+        if (data.success) {
+            updateCampaignTable(data.data);
+        }
+    } catch (error) {
+        console.error('Kampanya raporu yüklenirken hata:', error);
+    }
+}
+
+// Chart Functions
+function updateRevenueChart(data) {
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+    
+    if (charts.revenue) {
+        charts.revenue.destroy();
+    }
+    
+    charts.revenue = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.map(d => d.ayAdi),
+            datasets: [{
+                label: 'Gelir (₺)',
+                data: data.map(d => d.toplamGelir),
+                borderColor: 'rgb(75, 192, 192)',
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                tension: 0.1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
+
+function updateCityChart(data) {
+    const ctx = document.getElementById('cityChart').getContext('2d');
+    
+    if (charts.city) {
+        charts.city.destroy();
+    }
+    
+    charts.city = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: data.map(d => d.sehir),
+            datasets: [{
+                data: data.map(d => d.musteriSayisi),
+                backgroundColor: [
+                    '#FF6384',
+                    '#36A2EB',
+                    '#FFCE56',
+                    '#4BC0C0',
+                    '#9966FF'
+                ]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+}
+
+function updateAppointmentChart(data) {
+    const ctx = document.getElementById('appointmentChart').getContext('2d');
+    
+    if (charts.appointment) {
+        charts.appointment.destroy();
+    }
+    
+    charts.appointment = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: data.map(d => d.tarih.toLocaleDateString()),
+            datasets: [{
+                label: 'Randevu Sayısı',
+                data: data.map(d => d.randevuSayisi),
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
+
+// Table Update Functions
+function updateRevenueTable(data) {
+    const tbody = document.getElementById('revenueTableBody');
+    tbody.innerHTML = '';
+    
+    data.forEach(item => {
+        const row = tbody.insertRow();
+        row.insertCell(0).textContent = item.ayAdi;
+        row.insertCell(1).textContent = '₺' + item.toplamGelir.toLocaleString();
+        row.insertCell(2).textContent = item.siparisSayisi.toLocaleString();
+        row.insertCell(3).textContent = '₺' + item.ortalamaSiparisTutari.toFixed(2);
+    });
+}
+
+function updateServiceTable(data) {
+    const tbody = document.getElementById('serviceTableBody');
+    tbody.innerHTML = '';
+    
+    data.forEach(item => {
+        const row = tbody.insertRow();
+        row.insertCell(0).textContent = item.hizmetAdi;
+        row.insertCell(1).textContent = item.kategori;
+        row.insertCell(2).textContent = '₺' + item.fiyat.toFixed(2);
+        row.insertCell(3).textContent = item.randevuSayisi;
+        row.insertCell(4).textContent = '₺' + item.toplamGelir.toLocaleString();
+        row.insertCell(5).textContent = item.ortalamaPuan.toFixed(1);
+    });
+}
+
+function updateProductTable(data) {
+    const tbody = document.getElementById('productTableBody');
+    tbody.innerHTML = '';
+    
+    data.forEach(item => {
+        const row = tbody.insertRow();
+        row.insertCell(0).textContent = item.urunAdi;
+        row.insertCell(1).textContent = item.kategori;
+        row.insertCell(2).textContent = item.marka;
+        row.insertCell(3).textContent = '₺' + item.satisFiyati.toFixed(2);
+        row.insertCell(4).textContent = item.satilanMiktar;
+        row.insertCell(5).textContent = '₺' + item.toplamGelir.toLocaleString();
+    });
+}
+
+function updateStockTable(data) {
+    const tbody = document.getElementById('stockTableBody');
+    tbody.innerHTML = '';
+    
+    data.forEach(item => {
+        const row = tbody.insertRow();
+        row.insertCell(0).textContent = item.urunAdi;
+        row.insertCell(1).textContent = item.mevcutStok;
+        row.insertCell(2).textContent = item.rezerveStok;
+        row.insertCell(3).textContent = item.kullanilabilirStok;
+        row.insertCell(4).textContent = item.sonGirisTarihi ? new Date(item.sonGirisTarihi).toLocaleDateString() : '-';
+        
+        const statusCell = row.insertCell(5);
+        const statusBadge = document.createElement('span');
+        statusBadge.className = 'badge';
+        
+        if (item.durum === 'Düşük') {
+            statusBadge.className += ' bg-danger';
+        } else if (item.durum === 'Orta') {
+            statusBadge.className += ' bg-warning';
+        } else {
+            statusBadge.className += ' bg-success';
+        }
+        
+        statusBadge.textContent = item.durum;
+        statusCell.appendChild(statusBadge);
+    });
+}
+
+function updateCampaignTable(data) {
+    const tbody = document.getElementById('campaignTableBody');
+    tbody.innerHTML = '';
+    
+    data.forEach(item => {
+        const row = tbody.insertRow();
+        row.insertCell(0).textContent = item.kampanyaAdi;
+        row.insertCell(1).textContent = item.indirimOrani ? '%' + item.indirimOrani : '₺' + item.indirimTutari;
+        row.insertCell(2).textContent = new Date(item.baslangicTarihi).toLocaleDateString();
+        row.insertCell(3).textContent = new Date(item.bitisTarihi).toLocaleDateString();
+        
+        const statusCell = row.insertCell(4);
+        const statusBadge = document.createElement('span');
+        statusBadge.className = 'badge ' + (item.aktif ? 'bg-success' : 'bg-secondary');
+        statusBadge.textContent = item.aktif ? 'Aktif' : 'Pasif';
+        statusCell.appendChild(statusBadge);
+        
+        row.insertCell(5).textContent = item.kullanilmaSayisi;
+        row.insertCell(6).textContent = '₺' + item.toplamTasarruf.toLocaleString();
+    });
+}
+
+// Utility Functions
+function exportReport() {
+    console.log('Export report:', currentReport);
+    // Implement export functionality
+}
+
+function printReport() {
+    console.log('Print report:', currentReport);
+    window.print();
+}
+
+function refreshReports() {
+    loadReportData(currentReport);
+}
+
+function scheduleReport() {
+    console.log('Schedule report:', currentReport);
+    // Implement scheduling functionality
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    // Set default dates
+    const today = new Date();
+    const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+    
+    document.getElementById('serviceStartDate').value = lastMonth.toISOString().split('T')[0];
+    document.getElementById('serviceEndDate').value = today.toISOString().split('T')[0];
+    document.getElementById('productStartDate').value = lastMonth.toISOString().split('T')[0];
+    document.getElementById('productEndDate').value = today.toISOString().split('T')[0];
+    
+    // Load initial data
+    loadDashboardData();
+});
+</script>

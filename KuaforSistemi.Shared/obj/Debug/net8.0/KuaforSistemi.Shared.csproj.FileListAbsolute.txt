@@ -9,3 +9,15 @@ C:\Users\sahin\OneDrive\Masaüstü\esma\KuaforSistemi\KuaforSistemi.Shared\obj\D
 C:\Users\sahin\OneDrive\Masaüstü\esma\KuaforSistemi\KuaforSistemi.Shared\obj\Debug\net8.0\refint\KuaforSistemi.Shared.dll
 C:\Users\sahin\OneDrive\Masaüstü\esma\KuaforSistemi\KuaforSistemi.Shared\obj\Debug\net8.0\KuaforSistemi.Shared.pdb
 C:\Users\sahin\OneDrive\Masaüstü\esma\KuaforSistemi\KuaforSistemi.Shared\obj\Debug\net8.0\ref\KuaforSistemi.Shared.dll
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\bin\Debug\net8.0\KuaforSistemi.Shared.deps.json
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\bin\Debug\net8.0\KuaforSistemi.Shared.dll
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\bin\Debug\net8.0\KuaforSistemi.Shared.pdb
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\obj\Debug\net8.0\KuaforSistemi.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\obj\Debug\net8.0\KuaforSistemi.Shared.AssemblyInfoInputs.cache
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\obj\Debug\net8.0\KuaforSistemi.Shared.AssemblyInfo.cs
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\obj\Debug\net8.0\KuaforSistemi.Shared.csproj.CoreCompileInputs.cache
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\obj\Debug\net8.0\KuaforSistemi.Shared.sourcelink.json
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\obj\Debug\net8.0\KuaforSistemi.Shared.dll
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\obj\Debug\net8.0\refint\KuaforSistemi.Shared.dll
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\obj\Debug\net8.0\KuaforSistemi.Shared.pdb
+C:\Users\sahin\OneDrive\Masaüstü\esma\kuafor\kuafor\KuaforSistemi.Shared\obj\Debug\net8.0\ref\KuaforSistemi.Shared.dll

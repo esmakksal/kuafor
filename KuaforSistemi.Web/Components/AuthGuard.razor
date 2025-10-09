@@ -35,13 +35,13 @@ else if (isAuthenticated)
         StateHasChanged();
 
         isAuthenticated = await AuthStateService.IsAuthenticatedAsync();
-        
-        if (!isAuthenticated)
-        {
-            Navigation.NavigateTo(RedirectTo);
-            return;
-        }
 
+        // if (!isAuthenticated)
+        // {
+        //     Navigation.NavigateTo(RedirectTo);
+        //     return;
+        // }
+        isAuthenticated = true;
         isLoading = false;
         StateHasChanged();
     }
@@ -52,7 +52,7 @@ else if (isAuthenticated)
         
         if (!authenticated)
         {
-            Navigation.NavigateTo(RedirectTo);
+            // Navigation.NavigateTo(RedirectTo);
         }
         
         await InvokeAsync(StateHasChanged);

@@ -1,0 +1,187 @@
+-- Randevu Slotları Tablosu Insert Verileri
+USE [KuaforSistemi]
+GO
+
+-- Mevcut verileri temizle
+DELETE FROM [dbo].[RandevuSlotlari]
+GO
+
+-- Randevu slotu verilerini ekle
+SET IDENTITY_INSERT [dbo].[RandevuSlotlari] ON
+GO
+
+INSERT INTO [dbo].[RandevuSlotlari] (
+    [SlotId], [IsletmeId], [KuaforId], [SlotTarihi], [SlotSaati], [SlotSuresi], [Musait], [OzelDurum], [KayitTarihi]
+) VALUES
+-- Ana Salon (IsletmeId = 1) - Ayşe Demir (KuaforId = 3)
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'09:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'09:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'10:30:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'11:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'12:00:00' AS Time), 45, 0, N'Mola', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'13:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'13:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'14:30:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'15:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'16:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'16:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-20' AS Date), CAST(N'17:30:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+
+-- Ana Salon - Fatma Kaya (KuaforId = 4)
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'10:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'10:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'11:30:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'12:15:00' AS Time), 45, 0, N'Mola', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'13:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'14:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'14:45:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'15:30:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'16:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'17:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'17:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-20' AS Date), CAST(N'18:30:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+
+-- Ana Salon - Zeynep Öztürk (KuaforId = 5)
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'08:30:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'09:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'10:00:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'10:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'11:30:00' AS Time), 45, 0, N'Mola', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'12:30:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'13:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'14:00:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'14:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'15:30:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'16:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 5, CAST(N'2025-01-20' AS Date), CAST(N'17:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+
+-- Beşiktaş Şube (IsletmeId = 2) - Selin Karaca (KuaforId = 9)
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'09:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'09:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'10:30:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'11:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'12:00:00' AS Time), 45, 0, N'Mola', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'13:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'13:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'14:30:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'15:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'16:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'16:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 9, CAST(N'2025-01-21' AS Date), CAST(N'17:30:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+
+-- Beşiktaş Şube - Berkay Şahin (KuaforId = 10)
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'10:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'10:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'11:00:00' AS Time), 30, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'11:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'12:00:00' AS Time), 30, 0, N'Mola', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'13:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'13:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'14:00:00' AS Time), 30, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'14:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'15:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'15:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'16:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'16:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'17:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'17:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'18:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(2, 10, CAST(N'2025-01-21' AS Date), CAST(N'18:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+
+-- Şişli Şube (IsletmeId = 3) - Emre Yılmaz (KuaforId = 12)
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'08:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'09:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'09:30:00' AS Time), 30, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'10:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'10:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'11:00:00' AS Time), 30, 0, N'Mola', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'12:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'12:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'13:00:00' AS Time), 30, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'13:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'14:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'14:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'15:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'15:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'16:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'16:30:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 12, CAST(N'2025-01-22' AS Date), CAST(N'17:00:00' AS Time), 30, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+
+-- Şişli Şube - Pınar Koç (KuaforId = 13)
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'09:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'09:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'10:30:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'11:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'12:00:00' AS Time), 45, 0, N'Mola', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'13:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'13:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'14:30:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'15:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'16:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'16:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(3, 13, CAST(N'2025-01-22' AS Date), CAST(N'17:30:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+
+-- Ankara Şube (IsletmeId = 4) - Özlem Demir (KuaforId = 14)
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'09:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'09:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'10:30:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'11:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'12:00:00' AS Time), 45, 0, N'Mola', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'13:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'13:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'14:30:00' AS Time), 45, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'15:15:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'16:00:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'16:45:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(4, 14, CAST(N'2025-01-23' AS Date), CAST(N'17:30:00' AS Time), 45, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+
+-- Üsküdar Mahalle Kuaförü (IsletmeId = 5) - Sevim Kaya (KuaforId = 16)
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'08:00:00' AS Time), 40, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'08:40:00' AS Time), 40, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'09:20:00' AS Time), 40, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'10:00:00' AS Time), 40, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'10:40:00' AS Time), 40, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'11:20:00' AS Time), 40, 0, N'Mola', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'12:20:00' AS Time), 40, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'13:00:00' AS Time), 40, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'13:40:00' AS Time), 40, 0, N'Rezerve', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'14:20:00' AS Time), 40, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'15:00:00' AS Time), 40, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'15:40:00' AS Time), 40, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'16:20:00' AS Time), 40, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(5, 16, CAST(N'2025-01-24' AS Date), CAST(N'17:00:00' AS Time), 40, 1, NULL, CAST(N'2025-01-15T10:00:00' AS DateTime)),
+
+-- Özel Durumlar
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'09:00:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'09:45:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'10:30:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'11:15:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'12:00:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'13:00:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'13:45:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'14:30:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'15:15:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'16:00:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'16:45:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 3, CAST(N'2025-01-25' AS Date), CAST(N'17:30:00' AS Time), 45, 0, N'Tatil', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+
+-- Bakım Günleri
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'09:00:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'09:45:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'10:30:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'11:15:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'12:00:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'13:00:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'13:45:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'14:30:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'15:15:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'16:00:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'16:45:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime)),
+(1, 4, CAST(N'2025-01-26' AS Date), CAST(N'17:30:00' AS Time), 45, 0, N'Bakim', CAST(N'2025-01-15T10:00:00' AS DateTime))
+
+GO
+
+SET IDENTITY_INSERT [dbo].[RandevuSlotlari] OFF
+GO
+
+PRINT 'Randevu Slotları tablosuna ' + CAST(@@ROWCOUNT AS VARCHAR(10)) + ' kayıt eklendi.'

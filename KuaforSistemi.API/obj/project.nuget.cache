@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "UcFdSu2DGJg=",
+  "dgSpecHash": "NbaaAnb4Dfo=",
   "success": true,
-  "projectFilePath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\KuaforSistemi\\KuaforSistemi.API\\KuaforSistemi.API.csproj",
+  "projectFilePath": "C:\\Users\\sahin\\OneDrive\\Masaüstü\\esma\\kuafor\\kuafor\\KuaforSistemi.API\\KuaforSistemi.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\sahin\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
     "C:\\Users\\sahin\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.1\\automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
